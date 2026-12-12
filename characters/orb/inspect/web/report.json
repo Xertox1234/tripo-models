@@ -2,16 +2,16 @@
   "model": "/Users/williamtower/projects/tripo-models/characters/orb/export/orb_web.glb",
   "blender": "5.3.0",
   "summary": {
-    "triangles": 26510,
+    "triangles": 25946,
     "stray_objects": [],
-    "mesh_objects": 40,
+    "mesh_objects": 39,
     "armatures": 0,
     "bones": 0,
-    "actions": 14,
+    "actions": 16,
     "shape_keys": [],
-    "materials": 3,
+    "materials": 2,
     "textures": 0,
-    "symmetry_score": 0.914
+    "symmetry_score": 0.905
   },
   "dimensions_m": {
     "width_x": 0.53,
@@ -30,7 +30,7 @@
   },
   "budgets": {
     "triangles": {
-      "value": 26510,
+      "value": 25946,
       "max": 30000,
       "ok": true
     },
@@ -45,45 +45,55 @@
       "ok": true
     },
     "file_mb": {
-      "value": 0.39,
+      "value": 0.41,
       "max": 1.0,
       "ok": true
     }
   },
   "all_budgets_ok": true,
   "learning_studio": {
-    "standard_clips_missing": [
-      "idle",
-      "wave",
-      "think",
-      "point",
-      "nod",
-      "happy_hop",
-      "turn_point_up"
-    ],
+    "standard_clips_missing": [],
     "face": "screen",
-    "face_screen_material": false,
-    "face_ok": false,
-    "app_ready": false
+    "face_screen_material": true,
+    "face_screen_uvs": true,
+    "layout_file": "/Users/williamtower/projects/tripo-models/characters/orb/export/orb.layout.json",
+    "face_ok": true,
+    "app_ready": true
   },
   "warnings": [
-    "Missing standard clips (the tutor plays these exact names): idle, wave, think, point, nod, happy_hop, turn_point_up; clips with near-matching names: orb_idle, orb_nod, orb_point, orb_think, orb_wave",
-    "No 'FaceScreen' material: the tutor draws the screen face on it (materials: OrbBody, OrbEye, OrbGlass)"
+    "OrbHeadShell: 1 non-manifold edges"
   ],
   "objects": [
     {
       "name": "OrbHeadShell",
-      "tris": 17487,
-      "faces": 17487,
+      "tris": 14433,
+      "faces": 14433,
       "quads": 0,
       "ngons": 0,
-      "verts": 14888,
-      "non_manifold_edges": 0,
-      "open_boundary_edges": 11891,
+      "verts": 10446,
+      "non_manifold_edges": 1,
+      "open_boundary_edges": 7982,
       "loose_verts": 0,
       "materials": [
-        "OrbBody",
-        "OrbGlass"
+        "OrbBody"
+      ],
+      "shape_keys": [],
+      "max_bone_influences": 0,
+      "verts_over_4_influences": 0,
+      "unapplied_transform": false
+    },
+    {
+      "name": "FaceScreen",
+      "tris": 2878,
+      "faces": 2878,
+      "quads": 0,
+      "ngons": 0,
+      "verts": 2287,
+      "non_manifold_edges": 0,
+      "open_boundary_edges": 2096,
+      "loose_verts": 0,
+      "materials": [
+        "FaceScreen"
       ],
       "shape_keys": [],
       "max_bone_influences": 0,
@@ -132,9 +142,9 @@
       "faces": 406,
       "quads": 0,
       "ngons": 0,
-      "verts": 510,
+      "verts": 506,
       "non_manifold_edges": 0,
-      "open_boundary_edges": 596,
+      "open_boundary_edges": 584,
       "loose_verts": 0,
       "materials": [
         "OrbBody"
@@ -150,9 +160,9 @@
       "faces": 405,
       "quads": 0,
       "ngons": 0,
-      "verts": 512,
+      "verts": 501,
       "non_manifold_edges": 0,
-      "open_boundary_edges": 607,
+      "open_boundary_edges": 585,
       "loose_verts": 0,
       "materials": [
         "OrbBody"
@@ -168,9 +178,9 @@
       "faces": 403,
       "quads": 0,
       "ngons": 0,
-      "verts": 526,
+      "verts": 518,
       "non_manifold_edges": 0,
-      "open_boundary_edges": 617,
+      "open_boundary_edges": 587,
       "loose_verts": 0,
       "materials": [
         "OrbBody"
@@ -188,7 +198,7 @@
       "ngons": 0,
       "verts": 514,
       "non_manifold_edges": 0,
-      "open_boundary_edges": 601,
+      "open_boundary_edges": 597,
       "loose_verts": 0,
       "materials": [
         "OrbBody"
@@ -240,9 +250,9 @@
       "faces": 354,
       "quads": 0,
       "ngons": 0,
-      "verts": 568,
+      "verts": 539,
       "non_manifold_edges": 0,
-      "open_boundary_edges": 668,
+      "open_boundary_edges": 632,
       "loose_verts": 0,
       "materials": [
         "OrbBody"
@@ -258,9 +268,9 @@
       "faces": 354,
       "quads": 0,
       "ngons": 0,
-      "verts": 518,
+      "verts": 535,
       "non_manifold_edges": 0,
-      "open_boundary_edges": 598,
+      "open_boundary_edges": 624,
       "loose_verts": 0,
       "materials": [
         "OrbBody"
@@ -307,24 +317,6 @@
       "unapplied_transform": false
     },
     {
-      "name": "OrbEye.L",
-      "tris": 202,
-      "faces": 202,
-      "quads": 0,
-      "ngons": 0,
-      "verts": 116,
-      "non_manifold_edges": 0,
-      "open_boundary_edges": 28,
-      "loose_verts": 0,
-      "materials": [
-        "OrbEye"
-      ],
-      "shape_keys": [],
-      "max_bone_influences": 0,
-      "verts_over_4_influences": 0,
-      "unapplied_transform": false
-    },
-    {
       "name": "OrbUpperArm.L",
       "tris": 194,
       "faces": 194,
@@ -354,24 +346,6 @@
       "loose_verts": 0,
       "materials": [
         "OrbBody"
-      ],
-      "shape_keys": [],
-      "max_bone_influences": 0,
-      "verts_over_4_influences": 0,
-      "unapplied_transform": false
-    },
-    {
-      "name": "OrbEye.R",
-      "tris": 186,
-      "faces": 186,
-      "quads": 0,
-      "ngons": 0,
-      "verts": 108,
-      "non_manifold_edges": 0,
-      "open_boundary_edges": 28,
-      "loose_verts": 0,
-      "materials": [
-        "OrbEye"
       ],
       "shape_keys": [],
       "max_bone_influences": 0,
@@ -796,6 +770,24 @@
   "textures": [],
   "actions": [
     {
+      "name": "happy_hop",
+      "start": 1,
+      "end": 37,
+      "frames": 37
+    },
+    {
+      "name": "idle",
+      "start": 1,
+      "end": 73,
+      "frames": 73
+    },
+    {
+      "name": "nod",
+      "start": 1,
+      "end": 37,
+      "frames": 37
+    },
+    {
       "name": "orb_cheer",
       "start": 1,
       "end": 49,
@@ -826,34 +818,16 @@
       "frames": 35
     },
     {
-      "name": "orb_idle",
-      "start": 1,
-      "end": 73,
-      "frames": 73
-    },
-    {
       "name": "orb_no",
       "start": 1,
       "end": 43,
       "frames": 43
     },
     {
-      "name": "orb_nod",
-      "start": 1,
-      "end": 37,
-      "frames": 37
-    },
-    {
       "name": "orb_oops",
       "start": 1,
       "end": 58,
       "frames": 58
-    },
-    {
-      "name": "orb_point",
-      "start": 1,
-      "end": 67,
-      "frames": 67
     },
     {
       "name": "orb_shrug",
@@ -868,13 +842,25 @@
       "frames": 55
     },
     {
-      "name": "orb_think",
+      "name": "point",
+      "start": 1,
+      "end": 67,
+      "frames": 67
+    },
+    {
+      "name": "think",
       "start": 1,
       "end": 73,
       "frames": 73
     },
     {
-      "name": "orb_wave",
+      "name": "turn_point_up",
+      "start": 1,
+      "end": 73,
+      "frames": 73
+    },
+    {
+      "name": "wave",
       "start": 1,
       "end": 49,
       "frames": 49

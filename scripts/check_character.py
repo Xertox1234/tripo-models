@@ -57,8 +57,11 @@ else:
 
 scene = bpy.context.scene
 deps = bpy.context.evaluated_depsgraph_get()
-meshes = [o for o in scene.objects if o.type == "MESH"]
 arms = [o for o in scene.objects if o.type == "ARMATURE"]
+# Blender's glTF importer makes an Icosphere to draw skinned bones with (a bone custom shape). It is
+# not in the file: leave it out of every count.
+bone_shapes = {pb.custom_shape for a in arms if a.pose for pb in a.pose.bones if pb.custom_shape}
+meshes = [o for o in scene.objects if o.type == "MESH" and o not in bone_shapes]
 
 # Stray objects: when the model has a rig, a mesh that is neither parented nor skinned and has no
 # material is almost always a leftover (a default cube or sphere). Report it and leave it out of framing.

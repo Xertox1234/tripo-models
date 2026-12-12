@@ -3,7 +3,9 @@
 # Usage: scripts/optimize.sh [--plain] in.glb [out.glb] [texture-size]
 # Defaults: out = <in>_web.glb, textures capped at 1024 px, WebP textures, meshopt geometry.
 # --plain: no geometry compression (no EXT_meshopt_compression), for a loader with no
-#   MeshoptDecoder (Learning Studio's, as of Dec 2026). Everything else is the same.
+#   MeshoptDecoder (Learning Studio's, as of Dec 2026: its CSP blocks WebAssembly). Instead the
+#   vertex data is quantized (KHR_mesh_quantization: 16/8-bit integers, read natively by three.js,
+#   no decoder), which roughly halves a skinned body. Everything else is the same.
 # Note: this does not cut triangles much on its own. Reduce heavy parts in Blender first.
 set -e
 COMPRESS=meshopt
@@ -23,6 +25,9 @@ gt optimize "$IN" "$OUT" \
 # --prune-attributes false keeps UVs that no texture in the file uses. The FaceScreen's UVs are only
 # used by the face texture the tutor adds at runtime, so pruning would strip them and break the face.
 # Defaults kept on: weld, simplify (small error), resample animations, prune unused data.
+if [ "$COMPRESS" = false ]; then
+  gt quantize "$OUT" "$OUT"
+fi
 
 echo "\n== Size =="
 ls -lh "$IN" "$OUT" | awk '{print $5, $9}'
