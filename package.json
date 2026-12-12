@@ -1,0 +1,12 @@
+{
+  "name": "tripo-models",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Character workshop tooling. Only dev tools here: esbuild bundles the tutor viewer (scripts/viewer).",
+  "scripts": {
+    "build:viewer": "bash scripts/viewer/build.sh"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

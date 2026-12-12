@@ -1,0 +1,23 @@
+# Environments and system files
+.venv/
+node_modules/
+.DS_Store
+__pycache__/
+
+# Claude Code local settings
+.claude/settings.local.json
+
+# Large binary model and image files: keep them out of git (use LFS later if history is needed)
+*.blend
+*.blend[0-9]*
+*.glb
+*.gltf
+*.bin
+*.fbx
+*.png
+*.jpg
+*.jpeg
+*.webp
+
+# Built tutor viewer bundle (bash scripts/viewer/build.sh)
+scripts/viewer/viewer.js

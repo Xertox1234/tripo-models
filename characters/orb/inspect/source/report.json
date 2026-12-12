@@ -1,0 +1,887 @@
+{
+  "model": "/Users/williamtower/projects/tripo-models/characters/orb/source/orb.glb",
+  "blender": "5.3.0",
+  "summary": {
+    "triangles": 168928,
+    "stray_objects": [
+      "Icosphere"
+    ],
+    "mesh_objects": 40,
+    "armatures": 1,
+    "bones": 25,
+    "actions": 14,
+    "shape_keys": [],
+    "materials": 4,
+    "textures": 0,
+    "symmetry_score": 0.918
+  },
+  "dimensions_m": {
+    "width_x": 0.53,
+    "depth_y": 0.52,
+    "height_z": 0.999,
+    "min": [
+      -0.265,
+      -0.26,
+      -0.0
+    ],
+    "max": [
+      0.265,
+      0.26,
+      0.998
+    ]
+  },
+  "budgets": {
+    "triangles": {
+      "value": 168928,
+      "max": 30000,
+      "ok": false
+    },
+    "largest_texture": {
+      "value": 0,
+      "max": 2048,
+      "ok": true
+    },
+    "bones": {
+      "value": 25,
+      "max": 60,
+      "ok": true
+    },
+    "file_mb": {
+      "value": 4.03,
+      "max": 1.0,
+      "ok": false
+    }
+  },
+  "all_budgets_ok": false,
+  "warnings": [
+    "Stray object (unparented, no material, left out of framing): Icosphere",
+    "Over budget: triangles = 168928 (max 30000)",
+    "Over budget: file_mb = 4.03 (max 1.0)"
+  ],
+  "objects": [
+    {
+      "name": "OrbHeadShell",
+      "tris": 116780,
+      "faces": 116780,
+      "quads": 0,
+      "ngons": 0,
+      "verts": 65848,
+      "non_manifold_edges": 0,
+      "open_boundary_edges": 14628,
+      "loose_verts": 0,
+      "materials": [
+        "OrbShell",
+        "OrbGlass"
+      ],
+      "shape_keys": [],
+      "max_bone_influences": 0,
+      "verts_over_4_influences": 0,
+      "unapplied_transform": false
+    },
+    {
+      "name": "OrbTorso",
+      "tris": 8652,
+      "faces": 8652,
+      "quads": 0,
+      "ngons": 0,
+      "verts": 5820,
+      "non_manifold_edges": 0,
+      "open_boundary_edges": 2242,
+      "loose_verts": 0,
+      "materials": [
+        "OrbBody"
+      ],
+      "shape_keys": [],
+      "max_bone_influences": 0,
+      "verts_over_4_influences": 0,
+      "unapplied_transform": false
+    },
+    {
+      "name": "OrbShin.L",
+      "tris": 2708,
+      "faces": 2708,
+      "quads": 0,
+      "ngons": 0,
+      "verts": 1987,
+      "non_manifold_edges": 0,
+      "open_boundary_edges": 908,
+      "loose_verts": 0,
+      "materials": [
+        "OrbBody"
+      ],
+      "shape_keys": [],
+      "max_bone_influences": 0,
+      "verts_over_4_influences": 0,
+      "unapplied_transform": false
+    },
+    {
+      "name": "OrbShin.R",
+      "tris": 2708,
+      "faces": 2708,
+      "quads": 0,
+      "ngons": 0,
+      "verts": 1987,
+      "non_manifold_edges": 0,
+      "open_boundary_edges": 908,
+      "loose_verts": 0,
+      "materials": [
+        "OrbBody"
+      ],
+      "shape_keys": [],
+      "max_bone_influences": 0,
+      "verts_over_4_influences": 0,
+      "unapplied_transform": false
+    },
+    {
+      "name": "OrbLeg.L",
+      "tris": 2700,
+      "faces": 2700,
+      "quads": 0,
+      "ngons": 0,
+      "verts": 1898,
+      "non_manifold_edges": 0,
+      "open_boundary_edges": 820,
+      "loose_verts": 0,
+      "materials": [
+        "OrbBody"
+      ],
+      "shape_keys": [],
+      "max_bone_influences": 0,
+      "verts_over_4_influences": 0,
+      "unapplied_transform": false
+    },
+    {
+      "name": "OrbLeg.R",
+      "tris": 2700,
+      "faces": 2700,
+      "quads": 0,
+      "ngons": 0,
+      "verts": 1897,
+      "non_manifold_edges": 0,
+      "open_boundary_edges": 820,
+      "loose_verts": 0,
+      "materials": [
+        "OrbBody"
+      ],
+      "shape_keys": [],
+      "max_bone_influences": 0,
+      "verts_over_4_influences": 0,
+      "unapplied_transform": false
+    },
+    {
+      "name": "OrbForearm.L",
+      "tris": 2360,
+      "faces": 2360,
+      "quads": 0,
+      "ngons": 0,
+      "verts": 1670,
+      "non_manifold_edges": 0,
+      "open_boundary_edges": 728,
+      "loose_verts": 0,
+      "materials": [
+        "OrbBody"
+      ],
+      "shape_keys": [],
+      "max_bone_influences": 0,
+      "verts_over_4_influences": 0,
+      "unapplied_transform": false
+    },
+    {
+      "name": "OrbForearm.R",
+      "tris": 2360,
+      "faces": 2360,
+      "quads": 0,
+      "ngons": 0,
+      "verts": 1670,
+      "non_manifold_edges": 0,
+      "open_boundary_edges": 728,
+      "loose_verts": 0,
+      "materials": [
+        "OrbBody"
+      ],
+      "shape_keys": [],
+      "max_bone_influences": 0,
+      "verts_over_4_influences": 0,
+      "unapplied_transform": false
+    },
+    {
+      "name": "OrbBoot.L",
+      "tris": 2176,
+      "faces": 2176,
+      "quads": 0,
+      "ngons": 0,
+      "verts": 1090,
+      "non_manifold_edges": 0,
+      "open_boundary_edges": 0,
+      "loose_verts": 0,
+      "materials": [
+        "OrbBody"
+      ],
+      "shape_keys": [],
+      "max_bone_influences": 0,
+      "verts_over_4_influences": 0,
+      "unapplied_transform": false
+    },
+    {
+      "name": "OrbBoot.R",
+      "tris": 2176,
+      "faces": 2176,
+      "quads": 0,
+      "ngons": 0,
+      "verts": 1090,
+      "non_manifold_edges": 0,
+      "open_boundary_edges": 0,
+      "loose_verts": 0,
+      "materials": [
+        "OrbBody"
+      ],
+      "shape_keys": [],
+      "max_bone_influences": 0,
+      "verts_over_4_influences": 0,
+      "unapplied_transform": false
+    },
+    {
+      "name": "OrbUpperArm.L",
+      "tris": 1296,
+      "faces": 1296,
+      "quads": 0,
+      "ngons": 0,
+      "verts": 650,
+      "non_manifold_edges": 0,
+      "open_boundary_edges": 0,
+      "loose_verts": 0,
+      "materials": [
+        "OrbBody"
+      ],
+      "shape_keys": [],
+      "max_bone_influences": 0,
+      "verts_over_4_influences": 0,
+      "unapplied_transform": false
+    },
+    {
+      "name": "OrbUpperArm.R",
+      "tris": 1296,
+      "faces": 1296,
+      "quads": 0,
+      "ngons": 0,
+      "verts": 650,
+      "non_manifold_edges": 0,
+      "open_boundary_edges": 0,
+      "loose_verts": 0,
+      "materials": [
+        "OrbBody"
+      ],
+      "shape_keys": [],
+      "max_bone_influences": 0,
+      "verts_over_4_influences": 0,
+      "unapplied_transform": false
+    },
+    {
+      "name": "OrbPelvis",
+      "tris": 1216,
+      "faces": 1216,
+      "quads": 0,
+      "ngons": 0,
+      "verts": 610,
+      "non_manifold_edges": 0,
+      "open_boundary_edges": 0,
+      "loose_verts": 0,
+      "materials": [
+        "OrbBody"
+      ],
+      "shape_keys": [],
+      "max_bone_influences": 0,
+      "verts_over_4_influences": 0,
+      "unapplied_transform": false
+    },
+    {
+      "name": "OrbHipBall.L",
+      "tris": 960,
+      "faces": 960,
+      "quads": 0,
+      "ngons": 0,
+      "verts": 482,
+      "non_manifold_edges": 0,
+      "open_boundary_edges": 0,
+      "loose_verts": 0,
+      "materials": [
+        "OrbBody"
+      ],
+      "shape_keys": [],
+      "max_bone_influences": 0,
+      "verts_over_4_influences": 0,
+      "unapplied_transform": false
+    },
+    {
+      "name": "OrbKneeBall.L",
+      "tris": 960,
+      "faces": 960,
+      "quads": 0,
+      "ngons": 0,
+      "verts": 482,
+      "non_manifold_edges": 0,
+      "open_boundary_edges": 0,
+      "loose_verts": 0,
+      "materials": [
+        "OrbBody"
+      ],
+      "shape_keys": [],
+      "max_bone_influences": 0,
+      "verts_over_4_influences": 0,
+      "unapplied_transform": false
+    },
+    {
+      "name": "OrbHipBall.R",
+      "tris": 960,
+      "faces": 960,
+      "quads": 0,
+      "ngons": 0,
+      "verts": 482,
+      "non_manifold_edges": 0,
+      "open_boundary_edges": 0,
+      "loose_verts": 0,
+      "materials": [
+        "OrbBody"
+      ],
+      "shape_keys": [],
+      "max_bone_influences": 0,
+      "verts_over_4_influences": 0,
+      "unapplied_transform": false
+    },
+    {
+      "name": "OrbKneeBall.R",
+      "tris": 960,
+      "faces": 960,
+      "quads": 0,
+      "ngons": 0,
+      "verts": 482,
+      "non_manifold_edges": 0,
+      "open_boundary_edges": 0,
+      "loose_verts": 0,
+      "materials": [
+        "OrbBody"
+      ],
+      "shape_keys": [],
+      "max_bone_influences": 0,
+      "verts_over_4_influences": 0,
+      "unapplied_transform": false
+    },
+    {
+      "name": "OrbPalm.L",
+      "tris": 960,
+      "faces": 960,
+      "quads": 0,
+      "ngons": 0,
+      "verts": 482,
+      "non_manifold_edges": 0,
+      "open_boundary_edges": 0,
+      "loose_verts": 0,
+      "materials": [
+        "OrbBody"
+      ],
+      "shape_keys": [],
+      "max_bone_influences": 0,
+      "verts_over_4_influences": 0,
+      "unapplied_transform": false
+    },
+    {
+      "name": "OrbElbowBall.L",
+      "tris": 960,
+      "faces": 960,
+      "quads": 0,
+      "ngons": 0,
+      "verts": 482,
+      "non_manifold_edges": 0,
+      "open_boundary_edges": 0,
+      "loose_verts": 0,
+      "materials": [
+        "OrbBody"
+      ],
+      "shape_keys": [],
+      "max_bone_influences": 0,
+      "verts_over_4_influences": 0,
+      "unapplied_transform": false
+    },
+    {
+      "name": "OrbShoulderBall.L",
+      "tris": 960,
+      "faces": 960,
+      "quads": 0,
+      "ngons": 0,
+      "verts": 482,
+      "non_manifold_edges": 0,
+      "open_boundary_edges": 0,
+      "loose_verts": 0,
+      "materials": [
+        "OrbBody"
+      ],
+      "shape_keys": [],
+      "max_bone_influences": 0,
+      "verts_over_4_influences": 0,
+      "unapplied_transform": false
+    },
+    {
+      "name": "OrbPalm.R",
+      "tris": 960,
+      "faces": 960,
+      "quads": 0,
+      "ngons": 0,
+      "verts": 482,
+      "non_manifold_edges": 0,
+      "open_boundary_edges": 0,
+      "loose_verts": 0,
+      "materials": [
+        "OrbBody"
+      ],
+      "shape_keys": [],
+      "max_bone_influences": 0,
+      "verts_over_4_influences": 0,
+      "unapplied_transform": false
+    },
+    {
+      "name": "OrbElbowBall.R",
+      "tris": 960,
+      "faces": 960,
+      "quads": 0,
+      "ngons": 0,
+      "verts": 482,
+      "non_manifold_edges": 0,
+      "open_boundary_edges": 0,
+      "loose_verts": 0,
+      "materials": [
+        "OrbBody"
+      ],
+      "shape_keys": [],
+      "max_bone_influences": 0,
+      "verts_over_4_influences": 0,
+      "unapplied_transform": false
+    },
+    {
+      "name": "OrbShoulderBall.R",
+      "tris": 960,
+      "faces": 960,
+      "quads": 0,
+      "ngons": 0,
+      "verts": 482,
+      "non_manifold_edges": 0,
+      "open_boundary_edges": 0,
+      "loose_verts": 0,
+      "materials": [
+        "OrbBody"
+      ],
+      "shape_keys": [],
+      "max_bone_influences": 0,
+      "verts_over_4_influences": 0,
+      "unapplied_transform": false
+    },
+    {
+      "name": "OrbLegBand.L",
+      "tris": 720,
+      "faces": 720,
+      "quads": 0,
+      "ngons": 0,
+      "verts": 400,
+      "non_manifold_edges": 0,
+      "open_boundary_edges": 80,
+      "loose_verts": 0,
+      "materials": [
+        "OrbBody"
+      ],
+      "shape_keys": [],
+      "max_bone_influences": 0,
+      "verts_over_4_influences": 0,
+      "unapplied_transform": false
+    },
+    {
+      "name": "OrbLegBand.R",
+      "tris": 720,
+      "faces": 720,
+      "quads": 0,
+      "ngons": 0,
+      "verts": 400,
+      "non_manifold_edges": 0,
+      "open_boundary_edges": 80,
+      "loose_verts": 0,
+      "materials": [
+        "OrbBody"
+      ],
+      "shape_keys": [],
+      "max_bone_influences": 0,
+      "verts_over_4_influences": 0,
+      "unapplied_transform": false
+    },
+    {
+      "name": "OrbFinger0.L",
+      "tris": 648,
+      "faces": 648,
+      "quads": 0,
+      "ngons": 0,
+      "verts": 326,
+      "non_manifold_edges": 0,
+      "open_boundary_edges": 0,
+      "loose_verts": 0,
+      "materials": [
+        "OrbBody"
+      ],
+      "shape_keys": [],
+      "max_bone_influences": 0,
+      "verts_over_4_influences": 0,
+      "unapplied_transform": false
+    },
+    {
+      "name": "OrbFinger1.L",
+      "tris": 648,
+      "faces": 648,
+      "quads": 0,
+      "ngons": 0,
+      "verts": 326,
+      "non_manifold_edges": 0,
+      "open_boundary_edges": 0,
+      "loose_verts": 0,
+      "materials": [
+        "OrbBody"
+      ],
+      "shape_keys": [],
+      "max_bone_influences": 0,
+      "verts_over_4_influences": 0,
+      "unapplied_transform": false
+    },
+    {
+      "name": "OrbFinger2.L",
+      "tris": 648,
+      "faces": 648,
+      "quads": 0,
+      "ngons": 0,
+      "verts": 326,
+      "non_manifold_edges": 0,
+      "open_boundary_edges": 0,
+      "loose_verts": 0,
+      "materials": [
+        "OrbBody"
+      ],
+      "shape_keys": [],
+      "max_bone_influences": 0,
+      "verts_over_4_influences": 0,
+      "unapplied_transform": false
+    },
+    {
+      "name": "OrbFinger3.L",
+      "tris": 648,
+      "faces": 648,
+      "quads": 0,
+      "ngons": 0,
+      "verts": 326,
+      "non_manifold_edges": 0,
+      "open_boundary_edges": 0,
+      "loose_verts": 0,
+      "materials": [
+        "OrbBody"
+      ],
+      "shape_keys": [],
+      "max_bone_influences": 0,
+      "verts_over_4_influences": 0,
+      "unapplied_transform": false
+    },
+    {
+      "name": "OrbThumb.L",
+      "tris": 648,
+      "faces": 648,
+      "quads": 0,
+      "ngons": 0,
+      "verts": 326,
+      "non_manifold_edges": 0,
+      "open_boundary_edges": 0,
+      "loose_verts": 0,
+      "materials": [
+        "OrbBody"
+      ],
+      "shape_keys": [],
+      "max_bone_influences": 0,
+      "verts_over_4_influences": 0,
+      "unapplied_transform": false
+    },
+    {
+      "name": "OrbFinger0.R",
+      "tris": 648,
+      "faces": 648,
+      "quads": 0,
+      "ngons": 0,
+      "verts": 326,
+      "non_manifold_edges": 0,
+      "open_boundary_edges": 0,
+      "loose_verts": 0,
+      "materials": [
+        "OrbBody"
+      ],
+      "shape_keys": [],
+      "max_bone_influences": 0,
+      "verts_over_4_influences": 0,
+      "unapplied_transform": false
+    },
+    {
+      "name": "OrbFinger1.R",
+      "tris": 648,
+      "faces": 648,
+      "quads": 0,
+      "ngons": 0,
+      "verts": 326,
+      "non_manifold_edges": 0,
+      "open_boundary_edges": 0,
+      "loose_verts": 0,
+      "materials": [
+        "OrbBody"
+      ],
+      "shape_keys": [],
+      "max_bone_influences": 0,
+      "verts_over_4_influences": 0,
+      "unapplied_transform": false
+    },
+    {
+      "name": "OrbFinger2.R",
+      "tris": 648,
+      "faces": 648,
+      "quads": 0,
+      "ngons": 0,
+      "verts": 326,
+      "non_manifold_edges": 0,
+      "open_boundary_edges": 0,
+      "loose_verts": 0,
+      "materials": [
+        "OrbBody"
+      ],
+      "shape_keys": [],
+      "max_bone_influences": 0,
+      "verts_over_4_influences": 0,
+      "unapplied_transform": false
+    },
+    {
+      "name": "OrbFinger3.R",
+      "tris": 648,
+      "faces": 648,
+      "quads": 0,
+      "ngons": 0,
+      "verts": 326,
+      "non_manifold_edges": 0,
+      "open_boundary_edges": 0,
+      "loose_verts": 0,
+      "materials": [
+        "OrbBody"
+      ],
+      "shape_keys": [],
+      "max_bone_influences": 0,
+      "verts_over_4_influences": 0,
+      "unapplied_transform": false
+    },
+    {
+      "name": "OrbThumb.R",
+      "tris": 648,
+      "faces": 648,
+      "quads": 0,
+      "ngons": 0,
+      "verts": 326,
+      "non_manifold_edges": 0,
+      "open_boundary_edges": 0,
+      "loose_verts": 0,
+      "materials": [
+        "OrbBody"
+      ],
+      "shape_keys": [],
+      "max_bone_influences": 0,
+      "verts_over_4_influences": 0,
+      "unapplied_transform": false
+    },
+    {
+      "name": "OrbShoulderPad.L",
+      "tris": 576,
+      "faces": 576,
+      "quads": 0,
+      "ngons": 0,
+      "verts": 290,
+      "non_manifold_edges": 0,
+      "open_boundary_edges": 0,
+      "loose_verts": 0,
+      "materials": [
+        "OrbBody"
+      ],
+      "shape_keys": [],
+      "max_bone_influences": 0,
+      "verts_over_4_influences": 0,
+      "unapplied_transform": false
+    },
+    {
+      "name": "OrbShoulderPad.R",
+      "tris": 576,
+      "faces": 576,
+      "quads": 0,
+      "ngons": 0,
+      "verts": 290,
+      "non_manifold_edges": 0,
+      "open_boundary_edges": 0,
+      "loose_verts": 0,
+      "materials": [
+        "OrbBody"
+      ],
+      "shape_keys": [],
+      "max_bone_influences": 0,
+      "verts_over_4_influences": 0,
+      "unapplied_transform": false
+    },
+    {
+      "name": "OrbNeck",
+      "tris": 432,
+      "faces": 432,
+      "quads": 0,
+      "ngons": 0,
+      "verts": 218,
+      "non_manifold_edges": 0,
+      "open_boundary_edges": 0,
+      "loose_verts": 0,
+      "materials": [
+        "OrbBody"
+      ],
+      "shape_keys": [],
+      "max_bone_influences": 0,
+      "verts_over_4_influences": 0,
+      "unapplied_transform": false
+    },
+    {
+      "name": "OrbEye.L",
+      "tris": 308,
+      "faces": 308,
+      "quads": 0,
+      "ngons": 0,
+      "verts": 169,
+      "non_manifold_edges": 0,
+      "open_boundary_edges": 28,
+      "loose_verts": 0,
+      "materials": [
+        "OrbEye"
+      ],
+      "shape_keys": [],
+      "max_bone_influences": 0,
+      "verts_over_4_influences": 0,
+      "unapplied_transform": false
+    },
+    {
+      "name": "OrbEye.R",
+      "tris": 308,
+      "faces": 308,
+      "quads": 0,
+      "ngons": 0,
+      "verts": 169,
+      "non_manifold_edges": 0,
+      "open_boundary_edges": 28,
+      "loose_verts": 0,
+      "materials": [
+        "OrbEye"
+      ],
+      "shape_keys": [],
+      "max_bone_influences": 0,
+      "verts_over_4_influences": 0,
+      "unapplied_transform": false
+    },
+    {
+      "name": "Icosphere",
+      "tris": 80,
+      "faces": 80,
+      "quads": 0,
+      "ngons": 0,
+      "verts": 42,
+      "non_manifold_edges": 0,
+      "open_boundary_edges": 0,
+      "loose_verts": 0,
+      "materials": [],
+      "shape_keys": [],
+      "max_bone_influences": 0,
+      "verts_over_4_influences": 0,
+      "unapplied_transform": false
+    }
+  ],
+  "textures": [],
+  "actions": [
+    {
+      "name": "orb_cheer",
+      "start": 1,
+      "end": 49,
+      "frames": 49
+    },
+    {
+      "name": "orb_clap",
+      "start": 1,
+      "end": 47,
+      "frames": 47
+    },
+    {
+      "name": "orb_curious",
+      "start": 1,
+      "end": 67,
+      "frames": 67
+    },
+    {
+      "name": "orb_dance",
+      "start": 1,
+      "end": 67,
+      "frames": 67
+    },
+    {
+      "name": "orb_hop",
+      "start": 1,
+      "end": 35,
+      "frames": 35
+    },
+    {
+      "name": "orb_idle",
+      "start": 1,
+      "end": 73,
+      "frames": 73
+    },
+    {
+      "name": "orb_no",
+      "start": 1,
+      "end": 43,
+      "frames": 43
+    },
+    {
+      "name": "orb_nod",
+      "start": 1,
+      "end": 37,
+      "frames": 37
+    },
+    {
+      "name": "orb_oops",
+      "start": 1,
+      "end": 58,
+      "frames": 58
+    },
+    {
+      "name": "orb_point",
+      "start": 1,
+      "end": 67,
+      "frames": 67
+    },
+    {
+      "name": "orb_shrug",
+      "start": 1,
+      "end": 39,
+      "frames": 39
+    },
+    {
+      "name": "orb_spin",
+      "start": 1,
+      "end": 55,
+      "frames": 55
+    },
+    {
+      "name": "orb_think",
+      "start": 1,
+      "end": 73,
+      "frames": 73
+    },
+    {
+      "name": "orb_wave",
+      "start": 1,
+      "end": 49,
+      "frames": 49
+    }
+  ]
+}
