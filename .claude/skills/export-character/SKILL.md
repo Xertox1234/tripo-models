@@ -41,19 +41,19 @@ Track these as todos.
 1. Run the check from `inspect-character` on the web file (label `web`), with the sandbox off so the contact sheet renders:
    `Blender -b --factory-startup -P scripts/check_character.py -- characters/<name>/export/<name>_web.glb --out characters/<name>/inspect/web --face <screen|none> [--layout characters/<name>/export/<name>.layout.json]`
    Check the contact sheet's timestamp before reading it.
-2. Compare with `inspect/source`: triangles under 30,000, file under 1 MB, the same clip names, the same named parts, the contact sheets side by side. `learning_studio.app_ready` must be true (`standard_clips_missing` empty and `face_ok` true). A file under budget but not `app_ready` is not ready.
-3. Ask the `model-reviewer` subagent to review `inspect/web` against `inspect/source`. Fix the blocking issues and re-check until it returns PASS, or explain to the person why a FAIL item is acceptable and get their yes.
+2. Compare with the stage 5 report (`inspect/source` for an imported model, `inspect/gen_v<n>` or `inspect/work` for a generated one): triangles under 30,000, file under 1 MB, the same clip names, the same named parts, the contact sheets side by side. `learning_studio.app_ready` must be true (`standard_clips_missing` empty and `face_ok` true). A file under budget but not `app_ready` is not ready.
+3. Ask the `model-reviewer` subagent to review `inspect/web` against the stage 5 report. Fix the blocking issues and re-check until it returns PASS, or explain to the person why a FAIL item is acceptable and get their yes.
 4. Set row 11 `done` with the numbers and the reviewer's verdict (`26,510 tris, app_ready, reviewer PASS`).
 
 ### Stage 12: viewer
 
-1. Build the viewer if `scripts/viewer/viewer.js` is missing: `bash scripts/viewer/build.sh`. It uses Learning Studio's own three and tutor code, so what works here works in the app's scene.
+1. Build the viewer, every time: `bash scripts/viewer/build.sh` (a few seconds). It bundles Learning Studio's own three and tutor code, so what works here works in the app's scene; an old build would miss changes made there since.
 2. Serve the repo root with `python3 -m http.server 8765` and open `http://localhost:8765/scripts/viewer/index.html?glb=/characters/<name>/export/<name>_web.glb&layout=/characters/<name>/export/<name>.layout.json` (leave `layout` out for face `none`). Headless Chrome needs the sandbox off; `tests/test_viewer.sh` shows the call.
 3. Read the `#status` JSON the viewer writes: `ready` true, `missing` empty, and for face `screen` `faceMaterials` at least 1. Click every gesture and, with a face, every expression and speak.
 4. Save a screenshot to `characters/<name>/inspect/web/viewer.png` (the reviewer reads `inspect/**/viewer*.png`) and look at it: the whole character is in frame and the face is drawn on the screen, not just a dark material.
 5. **Check `extensionsRequired` in the status.** Learning Studio's loader (`avatarScene.ts`) has no `MeshoptDecoder`; check with `grep -n setMeshoptDecoder ~/projects/learning_studio/frontend/src/components/tutor/avatarScene.ts`. If the file requires `EXT_meshopt_compression` and the app has no decoder, the app cannot load it. Tell the person and let them choose, in the hand-over question below:
    - the app gets `setMeshoptDecoder(MeshoptDecoder)` on its GLTFLoader: a Learning Studio code change, made only if they say so, never committed; or
-   - hand over an uncompressed file: re-run optimize's command with `--compress false` in place of `--compress meshopt` into `export/<name>_web_plain.glb`, then check it again (stage 11 steps 1 and 2, and still under 1 MB) and in the viewer (`extensionsRequired` must not list `EXT_meshopt_compression`).
+   - hand over an uncompressed file: `scripts/optimize.sh --plain characters/<name>/work/<name>_reduced.glb characters/<name>/export/<name>_web_plain.glb` (the same optimize with no meshopt compression), then check it again (stage 11 steps 1 and 2, and still under 1 MB) and in the viewer (`extensionsRequired` must not list `EXT_meshopt_compression`).
 
 ### Approval stop: hand-over
 

@@ -46,6 +46,14 @@ if run_hook garbled "$FX/garbled"; then
   has garbled "next ?" && pass garbled || fail garbled "missing field not shown as ?"
 fi
 
+# ctrl: a STATUS.md with control characters JSON can't carry raw (\x01, ESC, \x1f) must still give valid JSON.
+mkdir -p "$T/ctrl/characters/zap"
+printf 'Stage: 6 clean\001up\033[0m\nNext: slim-mesh\037\nWaiting for: nothing\nCurrent file: work/zap.blend\n' \
+  > "$T/ctrl/characters/zap/STATUS.md"
+if run_hook ctrl "$T/ctrl"; then
+  has ctrl "next slim-mesh, waiting for nothing" && pass ctrl || fail ctrl "status line missing"
+fi
+
 # real: no argument and no CLAUDE_PROJECT_DIR, so the hook finds the repo from its own path.
 if run_hook real; then
   has real "orb: stage complete" && pass real || fail real "orb line missing"

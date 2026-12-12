@@ -75,10 +75,20 @@ for i in "${!order[@]}"; do
   done
 
   entry="$(section "$f" "Entry check")"
-  if grep -qF "STATUS.md" <<<"$entry" && grep -q '`todo`' <<<"$entry" && grep -q '`doing`' <<<"$entry"; then
-    pass "$s: Entry check reads STATUS.md and stops on earlier todo/doing"
+  # One line must carry the whole rule: an earlier row that is `todo` or `doing` sends the session
+  # back (stop, invoke that stage's skill). The first stage has no earlier row and must say so.
+  if [ "$i" -eq 0 ]; then
+    rule="$(grep -F 'no earlier row' <<<"$entry" | grep -F '`todo`' | grep -F '`doing`')"
   else
-    fail "$s: Entry check must name STATUS.md and earlier \`todo\` / \`doing\` rows"
+    rule="$(grep -F 'earlier row' <<<"$entry" | grep -F '`todo`' | grep -F '`doing`' | grep -F 'stop' | grep -F "invoke that stage's skill")"
+  fi
+  if grep -qF "STATUS.md" <<<"$entry" && [ -n "$rule" ]; then
+    pass "$s: Entry check reads STATUS.md and routes back on an earlier todo/doing row"
+  else
+    fail "$s: Entry check must name STATUS.md and, on one line, an earlier \`todo\` / \`doing\` row -> stop and invoke that stage's skill"
+  fi
+  if grep -q '`reopened' <<<"$entry"; then
+    fail "$s: Entry check stops on \`reopened\` rows (they belong to the stage that reopened them)"
   fi
 
   exit_s="$(section "$f" "Exit")"
@@ -115,6 +125,22 @@ E="$SKILLS/export-character/SKILL.md"
 if [ -f "$E" ]; then
   section "$E" "Entry check" | grep -qF "first of rows 10 to 12" && pass "export-character: resumes at the first unfinished of rows 10 to 12" || fail "export-character: Entry must resume at the first of rows 10 to 12 not done"
 fi
+if [ -f "$E" ]; then
+  s11="$(awk '/^### Stage 11/{on=1; next} on && /^###? /{exit} on' "$E")"
+  grep -qF "stage 5 report" <<<"$s11" && pass "export-character: stage 11 compares with the stage 5 report" || fail "export-character: stage 11 must compare with the stage 5 report (only imported models have inspect/source)"
+  grep -qF "against \`inspect/source\`" <<<"$s11" && fail "export-character: stage 11 reviews against inspect/source" || pass "export-character: stage 11 review is not tied to inspect/source"
+  grep -qF "optimize.sh --plain" "$E" && pass "export-character: plain copy uses optimize.sh --plain" || fail "export-character: plain copy must use optimize.sh --plain"
+  grep -qF -- "--compress false" "$E" && fail "export-character: hand-copies optimize's command (--compress false)" || pass "export-character: no hand-copied optimize command"
+fi
+bad=$(grep -nE -- '--layout `?work/|for example `work/<name>\.layout' "$SKILLS"/*/SKILL.md || true)
+[ -z "$bad" ] && pass "skills: --layout paths are from the repo root" || fail "skills: relative --layout path (the check runs from the repo root): $bad"
+bad=$(grep -nE 'viewer\.js`? is missing' "$SKILLS"/*/SKILL.md || true)
+[ -z "$bad" ] && pass "skills: viewer rebuilt every time" || fail "skills: viewer built only when missing (stale after tutor-code changes): $bad"
+grep -qF "once, or after viewer.ts changes" "$REPO/README.md" && fail "README: viewer built only after viewer.ts changes" || pass "README: viewer rebuilt every time"
+B="$SKILLS/character-brief/SKILL.md"
+section "$B" "Entry check" | grep -F 'row 1' | grep -qF '`skipped' && pass "character-brief: Entry treats a skipped row 1 as finished" || fail "character-brief: Entry must treat \`skipped (imported)\` row 1 as finished"
+grep -qF "new_character.sh --imported" "$R" && pass "using-workshop: intake runs new_character.sh --imported" || fail "using-workshop: intake must run new_character.sh --imported"
+grep -qF '`Next: intake`' "$R" && pass "using-workshop: routes Next: intake back to the intake" || fail "using-workshop: must route \`Next: intake\` (an interrupted intake)"
 grep -qF "Stage 5, stage 11" "$REPO/CLAUDE.md" && fail "CLAUDE.md: says stage 5 needs a reviewer PASS (it only records the verdict)" || pass "CLAUDE.md: stage 5 records the verdict"
 grep -E '^\| 5 \|' "$REPO/README.md" | grep -q "must PASS" && fail "README: stage 5 row says the reviewer must PASS" || pass "README: stage 5 row records the verdict"
 

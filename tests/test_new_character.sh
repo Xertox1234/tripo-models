@@ -41,5 +41,28 @@ fi
 grep -qx '# hand-written notes' "$T/oldbot/NOTES.md" && pass existing_notes_kept || fail existing_notes_kept
 [ -d "$T/oldbot/source" ] && pass existing_folder_dirs || fail existing_folder_dirs
 
+# Names go into a path and a sed replacement: only letters, digits, - and _ are accepted.
+for bad in 'a/b' 'a&b' '../up' '-x' 'has space'; do
+  if CHARACTERS_DIR="$T/names" scripts/new_character.sh "$bad" > "$T/bad.log" 2>&1; then
+    fail "bad_name_refused ($bad)"
+  else
+    pass "bad_name_refused ($bad)"
+  fi
+done
+[ -e "$T/names" ] && [ -n "$(ls -A "$T/names")" ] && fail bad_names_create_nothing || pass bad_names_create_nothing
+grep -q 'letters, digits' "$T/bad.log" && pass bad_name_says_why || fail bad_name_says_why
+
+# --imported (the intake): rows 1 to 4 skipped (imported), and STATUS.md points back to the intake,
+# so an intake interrupted after this step resumes there instead of at character-brief.
+CHARACTERS_DIR="$T" scripts/new_character.sh --imported impbot > "$T/run4.log" 2>&1
+I="$T/impbot/STATUS.md"
+skipped=$(grep -cE '^\| *[1-4] *\|.*\| *skipped \(imported\) *\|' "$I" 2>/dev/null); skipped=${skipped:-0}
+[ "$skipped" -eq 4 ] && pass imported_rows_skipped || fail "imported_rows_skipped (got $skipped)"
+todo=$(grep -cE '^\| *[0-9]+ *\|.*\| *todo *\|' "$I" 2>/dev/null); todo=${todo:-0}
+[ "$todo" -eq 8 ] && pass imported_rest_todo || fail "imported_rest_todo (got $todo)"
+grep -qx 'Stage: intake' "$I" 2>/dev/null && pass imported_stage || fail imported_stage
+grep -qx 'Next: intake' "$I" 2>/dev/null && pass imported_next || fail imported_next
+grep -q 'character-brief' <(grep -E '^(Stage|Next|Waiting for):' "$I" 2>/dev/null) && fail imported_not_brief || pass imported_not_brief
+
 rm -rf "$T"
 [ "$fails" -eq 0 ] && echo "ALL PASS" || { echo "$fails FAILED"; exit 1; }

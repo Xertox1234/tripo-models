@@ -10,7 +10,7 @@ Nothing is generated until the person has approved a brief. Keep this short: one
 ## Entry check
 
 1. If `characters/<name>/` doesn't exist, run `scripts/new_character.sh <name>` (it writes STATUS.md). Ask for a working name if none was given.
-2. Read `characters/<name>/STATUS.md`. This is stage 1, so no earlier row can be `todo` or `doing`. If row 1 is already `done`, don't redo it: invoke the skill on the `Next:` line instead.
+2. Read `characters/<name>/STATUS.md`. This is stage 1, so no earlier row can be `todo` or `doing`. If row 1 is already `done` or `skipped (...)` (an imported model's is `skipped (imported)`), don't redo it: invoke the skill on the `Next:` line instead (`Next: intake` means the router's intake).
 3. Set row 1 to `doing` and `Stage: 1 brief`. Announce: "Stage 1, brief: using character-brief."
 
 ## Checklist

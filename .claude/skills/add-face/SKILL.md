@@ -54,13 +54,13 @@ If this stage changed a part that clean-up reduced (split the head, removed the 
 
 #### 5. Approval stop
 
-Export a preview GLB from the work copy to `work/<name>_face.glb` with the export call from `export-character` (no `optimize.sh` needed). Open it in the viewer: serve the repo root with `python3 -m http.server 8765`, then `http://localhost:8765/scripts/viewer/index.html?glb=/characters/<name>/work/<name>_face.glb&layout=/characters/<name>/work/<name>.layout.json&framing=bust`. Build the viewer first with `bash scripts/viewer/build.sh` if `viewer.js` is missing. Click through every expression button and save a screenshot of each to `work/face/<expression>.png`.
+Export a preview GLB from the work copy to `work/<name>_face.glb` with the export call from `export-character` (no `optimize.sh` needed). Open it in the viewer: serve the repo root with `python3 -m http.server 8765`, then `http://localhost:8765/scripts/viewer/index.html?glb=/characters/<name>/work/<name>_face.glb&layout=/characters/<name>/work/<name>.layout.json&framing=bust`. Build the viewer first with `bash scripts/viewer/build.sh`, every time (it bundles Learning Studio's tutor code, which may have changed). Click through every expression button and save a screenshot of each to `work/face/<expression>.png`.
 
 Set `Waiting for: approval of the face`. Show the screenshots and ask with AskUserQuestion: approve, or what to change (eye size or position, the screen's shape). Adjust the layout or the screen, re-render, and ask again until they say yes to this face. Record the date.
 
 #### 6. Check
 
-Run the check from `inspect-character` on `work/<name>_face.blend` (label `face`) with `--face screen --layout work/<name>.layout.json`. `learning_studio.face_ok` must be true: a `FaceScreen` material, UVs on it, and the layout file found. Read the contact sheet: the screen is on the front, nothing else moved.
+Run the check from `inspect-character` on `work/<name>_face.blend` (label `face`) with `--face screen --layout characters/<name>/work/<name>.layout.json` (the check runs from the repo root). `learning_studio.face_ok` must be true: a `FaceScreen` material, UVs on it, and the layout file found. Read the contact sheet: the screen is on the front, nothing else moved.
 
 ## Exit
 

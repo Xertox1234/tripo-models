@@ -32,11 +32,12 @@ file, outside the flow.
 ## Start a character
 
 ```bash
-scripts/new_character.sh <name>
+scripts/new_character.sh [--imported] <name>
 ```
 
 Creates `characters/<name>/` with the folders below, a `NOTES.md` to fill in and a `STATUS.md` at
-stage 1.
+stage 1. `--imported` (the intake) writes stages 1 to 4 as `skipped (imported)` and `Next: intake`.
+Names are letters, digits, `-` and `_`.
 
 ## Check a model (report + contact sheet)
 
@@ -78,7 +79,7 @@ step after writing report.json, so run renders outside the sandbox.
 ## Export for the web
 
 ```bash
-scripts/optimize.sh characters/<name>/work/<name>_reduced.glb characters/<name>/export/<name>_web.glb [texture-size]
+scripts/optimize.sh [--plain] characters/<name>/work/<name>_reduced.glb characters/<name>/export/<name>_web.glb [texture-size]
 ```
 
 Runs glTF Transform 4 `optimize` (meshopt geometry, WebP textures capped at 1,024 px, light simplify,
@@ -88,14 +89,14 @@ still merges identical materials: check any material the app finds by name. Then
 Its simplify is mild; reduce heavy parts in Blender first (see the slim-mesh skill).
 In three.js, register `MeshoptDecoder` on `GLTFLoader`. Learning Studio's own loader has none yet, so
 the export-character skill asks whether to add it there or hand over an uncompressed copy
-(`--compress false`).
+(`--plain`: the same optimize with no meshopt compression).
 
 Run the check script on the exported file too, to confirm nothing broke.
 
 ## View a character in the tutor viewer
 
 ```bash
-bash scripts/viewer/build.sh          # once, or after viewer.ts changes
+bash scripts/viewer/build.sh          # before each use: it bundles Learning Studio's tutor code
 python3 -m http.server 8765           # from the repo root
 # open http://localhost:8765/scripts/viewer/index.html?glb=/characters/<name>/export/<name>_web.glb&layout=/characters/<name>/export/<name>.layout.json
 ```

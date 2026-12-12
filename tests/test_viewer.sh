@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Smoke test for the reusable tutor viewer (scripts/viewer): loads Orb's web GLBs in headless Chrome
 # and reads the #status JSON the viewer writes after its first frame.
-# Needs the sandbox off (Chrome) and a built scripts/viewer/viewer.js (bash scripts/viewer/build.sh).
+# Needs the sandbox off (Chrome). Rebuilds scripts/viewer/viewer.js first, every run: it bundles
+# Learning Studio's tutor code, which can change without viewer.ts changing.
 set -u
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
@@ -11,9 +12,7 @@ LAYOUT="/characters/orb/work/v3/orb.layout.json"
 fail=0
 
 cd "$ROOT"
-if [ ! -f scripts/viewer/viewer.js ] || [ scripts/viewer/viewer.ts -nt scripts/viewer/viewer.js ]; then
-  bash scripts/viewer/build.sh || { echo "FAIL: viewer build"; exit 1; }
-fi
+bash scripts/viewer/build.sh || { echo "FAIL: viewer build"; exit 1; }
 python3 -m http.server "$PORT" >/dev/null 2>&1 &
 SERVER=$!
 trap 'kill $SERVER 2>/dev/null' EXIT

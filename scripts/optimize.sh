@@ -1,16 +1,21 @@
 #!/bin/zsh
 # Optimise a character GLB for the web and validate it.
-# Usage: scripts/optimize.sh in.glb [out.glb] [texture-size]
+# Usage: scripts/optimize.sh [--plain] in.glb [out.glb] [texture-size]
 # Defaults: out = <in>_web.glb, textures capped at 1024 px, WebP textures, meshopt geometry.
+# --plain: no geometry compression (no EXT_meshopt_compression), for a loader with no
+#   MeshoptDecoder (Learning Studio's, as of Dec 2026). Everything else is the same.
 # Note: this does not cut triangles much on its own. Reduce heavy parts in Blender first.
 set -e
+COMPRESS=meshopt
+[ "$1" = --plain ] && { COMPRESS=false; shift; }
 IN="$1"
+[ -z "$IN" ] && { echo "Usage: scripts/optimize.sh [--plain] in.glb [out.glb] [texture-size]"; exit 1; }
 OUT="${2:-${IN%.glb}_web.glb}"
 TEX="${3:-1024}"
 gt() { npx --yes @gltf-transform/cli@4 "$@"; }
 
 gt optimize "$IN" "$OUT" \
-  --compress meshopt \
+  --compress "$COMPRESS" \
   --texture-compress webp \
   --texture-size "$TEX" --join false --prune-attributes false
 # --join false keeps every part as its own named node; join merged OrbEye.R into OrbEye.L and the

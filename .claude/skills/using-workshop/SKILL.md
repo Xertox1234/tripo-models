@@ -18,6 +18,8 @@ the request, decides which skill runs next.
   `character-brief`.
 - **Imported model** (one that did not come through stages 1 to 4, like Orb): run the **intake**
   below.
+- **`Next: intake`:** an intake that stopped part-way. Resume it at step 3, doing whatever of
+  steps 3 to 7 is not done yet.
 - **"Where are we?":** report the status table (one line per character: stage, next skill, what
   it is waiting for), and the next step.
 - **Quick checks and questions** skip the flow: `inspect-character` on any file, reading a report,
@@ -31,11 +33,13 @@ Announce each stage when it starts, in one line: "Stage 7, rig: using rig-charac
 
 1. Ask the person what the model is for (which tutor, which body type, which face: screen face or
    none).
-2. Run `scripts/new_character.sh <name>` and copy the original into `characters/<name>/source/`.
-   Never edit the original. If the folder already exists with no STATUS.md, the script adds only
+2. Run `scripts/new_character.sh --imported <name>` and copy the original into
+   `characters/<name>/source/`. Never edit the original. The script writes STATUS.md with stages 1
+   to 4 `skipped (imported)` and `Next: intake`, so a session that stops before step 7 comes back
+   to the intake, not to character-brief. If the folder already exists with no STATUS.md, the script adds only
    what is missing (STATUS.md, the folders, NOTES.md if there is none) and keeps what is there.
 3. Write `NOTES.md`: where the model came from, what it is for, what is known about it.
-4. In STATUS.md mark stages 1 to 4 `skipped (imported)`.
+4. Check that STATUS.md shows stages 1 to 4 as `skipped (imported)` (the script wrote them).
 5. Run the check (`inspect-character`) on the copy.
 6. Mark later stages `done` only where the report proves it (for example rig `done` when the report
    shows bones and parented parts; clips `done` when `standard_clips_missing` is empty). Put the

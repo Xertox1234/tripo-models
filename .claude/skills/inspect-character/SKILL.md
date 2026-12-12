@@ -27,7 +27,7 @@ Skip this when used alone.
 
 - Use a label that says which file it is (`source`, `gen_v1`, `work`, `web`), so earlier results are not overwritten.
 - `--face` comes from NOTES.md (`screen` or `none`; default `screen`, which needs a `FaceScreen` material with UVs and a layout file). Shape-key faces are not a face type here: the tutor cannot play them.
-- `--layout <file>` names the face layout JSON when it isn't next to the model as `<model name>.layout.json` (for example `work/<name>.layout.json` after the face stage). Pass it whenever a layout file exists.
+- `--layout <file>` names the face layout JSON when it isn't next to the model as `<model name>.layout.json` (for example `characters/<name>/work/<name>.layout.json` after the face stage; paths are from the repo root, where the check runs). Pass it whenever a layout file exists.
 - `--no-render` skips the contact sheet when only numbers are needed. Budgets can be changed with `--max-tris`, `--max-tex` (default 1024), `--max-bones` and `--max-mb` (default 1.0). `--hero` raises the texture limit to 2048, for hero characters only.
 - Run it headless in a shell, not through the Blender MCP: it replaces the open scene.
 - The contact sheet needs the GPU (Metal). Inside the Claude Code sandbox Blender crashes at the render step after writing report.json, leaving the old contact sheet in place, so run it with the sandbox off. Check that `contact_sheet.png` has a new timestamp before reading it.
