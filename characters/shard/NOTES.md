@@ -136,3 +136,8 @@
   - 2026-12-13: bloom level approved by the person from `inspect/bloom/sheet_full.png` and
     `sheet_bust.png`: strength 0.07, radius 0.1, face 1 (the "faint" level, on her current map).
     It is the viewer's default; no app kit has it yet. Her own value is set with her new glow map.
+  - 2026-12-13: the hand check was repeated after the review's fixes (bloom code fetched beside the
+    model; a glow frame that throws falls back to the plain draw), with a local
+    `bloom: { strength: 0.07, radius: 0.1 }`, removed afterwards: `tutorBloom.ts` was fetched, the
+    glow showed on the full body and the 84 px bust, stayed after a resize and an Orb-and-back
+    swap, and the console had no new error. The paused-tutor and frost-theme parts were not repeated.
