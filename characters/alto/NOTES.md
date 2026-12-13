@@ -227,3 +227,15 @@
     The app's `characters.test.ts` was not run (vitest is not installed in its node_modules);
     its two file conditions hold by the viewer's status: every robot clip present, no meshopt.
     Not yet seen in the running app.
+  - 2026-12-12: seen in the running app (Learning Studio `/tutor-demo`, Vite, no backend). Alto
+    loads as "Robot", the face draws (happy shown) and the full view frames him. Problem: the
+    lesson-size view and the lesson footer show only his chest; the head is cut off. Cause: the
+    robot's camera views in `frontend/src/components/tutor/characters.ts` are fixed for the old
+    robot (bust aims at y 0.47; Alto's head is at about y 0.70 to 1.00). Needs a Learning Studio
+    code change to the robot's `views` (as Orb got); not made yet. Gesture buttons not yet
+    watched in the app.
+    Fixed 2026-12-12 (the person said yes): robot `views` in Learning Studio's `characters.ts`
+    now full from [0.3, 0.57, 2.65] at [0, 0.5, 0], bust from [0.15, 0.84, 1.5] at [0, 0.8, 0].
+    On `/tutor-demo` the lesson size and the lesson footer show his head and shoulders, and wave
+    plays. Tutor tests 61 passed, tsc clean. Learning Studio commits ce982e4 (model) and 0f009cc
+    (camera), pushed on feat/headaudio-lipsync.
