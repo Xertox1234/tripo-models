@@ -1,0 +1,109 @@
+{
+  "model": "/Users/williamtower/projects/tripo-models/characters/gorilla/work/v1.glb",
+  "blender": "5.3.0",
+  "summary": {
+    "triangles": 25000,
+    "stray_objects": [],
+    "mesh_objects": 1,
+    "armatures": 0,
+    "bones": 0,
+    "actions": 0,
+    "shape_keys": [],
+    "materials": 1,
+    "textures": 1,
+    "symmetry_score": 0.509
+  },
+  "dimensions_m": {
+    "width_x": 1.904,
+    "depth_y": 0.928,
+    "height_z": 1.738,
+    "min": [
+      -0.953,
+      -0.464,
+      -0.868
+    ],
+    "max": [
+      0.951,
+      0.464,
+      0.87
+    ]
+  },
+  "budgets": {
+    "triangles": {
+      "value": 25000,
+      "max": 30000,
+      "ok": true
+    },
+    "largest_texture": {
+      "value": 2048,
+      "max": 1024,
+      "ok": false
+    },
+    "bones": {
+      "value": 0,
+      "max": 60,
+      "ok": true
+    },
+    "file_mb": {
+      "value": 4.95,
+      "max": 1.0,
+      "ok": false
+    }
+  },
+  "all_budgets_ok": false,
+  "learning_studio": {
+    "standard_clips_missing": [
+      "idle",
+      "wave",
+      "think",
+      "point",
+      "nod",
+      "happy_hop",
+      "turn_point_up"
+    ],
+    "face": "none",
+    "face_screen_material": false,
+    "face_screen_uvs": false,
+    "layout_file": null,
+    "face_ok": true,
+    "app_ready": false
+  },
+  "warnings": [
+    "Left/right symmetry score 0.509 (below 0.9): check for uneven parts",
+    "Feet are not on the ground (lowest point z = -0.868)",
+    "Over budget: largest_texture = 2048 (max 1024)",
+    "Over budget: file_mb = 4.95 (max 1.0)",
+    "Missing standard clips (the tutor plays these exact names): idle, wave, think, point, nod, happy_hop, turn_point_up"
+  ],
+  "objects": [
+    {
+      "name": "Mesh_0",
+      "tris": 25000,
+      "faces": 25000,
+      "quads": 0,
+      "ngons": 0,
+      "verts": 18375,
+      "non_manifold_edges": 0,
+      "open_boundary_edges": 11148,
+      "loose_verts": 0,
+      "materials": [
+        "Material_0"
+      ],
+      "shape_keys": [],
+      "max_bone_influences": 0,
+      "verts_over_4_influences": 0,
+      "unapplied_transform": false
+    }
+  ],
+  "textures": [
+    {
+      "name": "Image_0",
+      "size": [
+        2048,
+        2048
+      ],
+      "packed": true
+    }
+  ],
+  "actions": []
+}

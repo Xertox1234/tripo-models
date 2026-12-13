@@ -1,0 +1,16 @@
+{
+ "key": "G",
+ "source": "G_rodin2_quadlow_3views.glb",
+ "source_mb": 10.22,
+ "height_m": 1.72,
+ "open_edges_raw": 1744,
+ "verts_raw": 8392,
+ "open_edges_welded": 0,
+ "triangles": 15012,
+ "mirror_x_err_pct": 0.6,
+ "base_mean_lightness": 0.322,
+ "base_mean_saturation": 0.09,
+ "iridescent_share_pct": 0.05,
+ "amber_share_pct": 7.43,
+ "std_glb_mb": 3.39
+}

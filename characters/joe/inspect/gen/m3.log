@@ -1,0 +1,28 @@
+10:11:03 | INFO: Data are loaded, start creating Blender stuff
+10:11:03 | INFO: Blender create Mesh node 0
+10:11:03 | INFO: glTF import finished in 0.05s
+INFO Draco is available, use library at /Applications/Blender.app/Contents/Resources/lib/libbf_intern_draco_bridge.dylib
+INFO MeshOptimizer is available, use library at /Applications/Blender.app/Contents/Resources/lib/libbf_intern_meshopt_bridge.dylib
+10:11:04 | INFO: Starting glTF 2.0 export
+10:11:04 | INFO: Extracting primitive: Mesh_0
+10:11:04 | INFO: Primitives created: 1
+10:11:04 | INFO: Finished glTF 2.0 export in 0.034304141998291016 s
+/Users/williamtower/projects/tripo-models/characters/bakeoff/work/standardize.py:171: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world.use_nodes = True
+00:01.867  render           | Saved: 'inspect/gen/m3_front.png'
+
+[std] {"key": "m3", "source": "m3_meshy75.glb", "source_mb": 5.21, "height_m": 1.671, "open_edges_raw": 12166, "verts_raw": 18920, "open_edges_welded": 0, "triangles": 25000, "mirror_x_err_pct": 0.34, "base_mean_lightness": 0.196, "base_mean_saturation": 0.233, "iridescent_share_pct": 8.4, "amber_share_pct": 0.0, "std_glb_mb": 2.08}
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:21)
+
+Blender quit
+10:11:05 | INFO: Data are loaded, start creating Blender stuff
+10:11:05 | INFO: Blender create Mesh node Mesh_0
+10:11:05 | INFO: glTF import finished in 0.05s
+/Users/williamtower/projects/tripo-models/characters/bakeoff/work/render_views.py:16: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world.use_nodes = True
+00:01.108  render           | Saved: 'inspect/gen/m3_back.png'
+00:01.289  render           | Saved: 'inspect/gen/m3_wire.png'
+[views] ok m3
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:21)
+
+Blender quit

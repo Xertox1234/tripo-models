@@ -1,0 +1,16 @@
+{
+ "key": "B",
+ "source": "B_tripo31_1image.glb",
+ "source_mb": 9.91,
+ "height_m": 1.0,
+ "open_edges_raw": 3142,
+ "verts_raw": 8823,
+ "open_edges_welded": 0,
+ "triangles": 14334,
+ "mirror_x_err_pct": 0.42,
+ "base_mean_lightness": 0.384,
+ "base_mean_saturation": 0.125,
+ "iridescent_share_pct": 0.0,
+ "amber_share_pct": 8.84,
+ "std_glb_mb": 3.7
+}

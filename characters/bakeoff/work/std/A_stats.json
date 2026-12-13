@@ -1,0 +1,16 @@
+{
+ "key": "A",
+ "source": "A_tripo31_3views.glb",
+ "source_mb": 9.21,
+ "height_m": 1.0,
+ "open_edges_raw": 2934,
+ "verts_raw": 8983,
+ "open_edges_welded": 0,
+ "triangles": 14896,
+ "mirror_x_err_pct": 0.54,
+ "base_mean_lightness": 0.352,
+ "base_mean_saturation": 0.105,
+ "iridescent_share_pct": 0.18,
+ "amber_share_pct": 6.16,
+ "std_glb_mb": 3.5
+}

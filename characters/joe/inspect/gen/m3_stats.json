@@ -1,0 +1,16 @@
+{
+ "key": "m3",
+ "source": "m3_meshy75.glb",
+ "source_mb": 5.21,
+ "height_m": 1.671,
+ "open_edges_raw": 12166,
+ "verts_raw": 18920,
+ "open_edges_welded": 0,
+ "triangles": 25000,
+ "mirror_x_err_pct": 0.34,
+ "base_mean_lightness": 0.196,
+ "base_mean_saturation": 0.233,
+ "iridescent_share_pct": 8.4,
+ "amber_share_pct": 0.0,
+ "std_glb_mb": 2.08
+}

@@ -1,0 +1,1 @@
+{"bloom":"off","canvas":[420,560],"ready":true,"glb":"/characters/joe/export/joe_web_plain.glb","layout":"/characters/joe/export/joe.layout.json","faceMaterials":1,"clips":["chest_tap","happy_hop","idle","knuckle_lean","nod","point","shrug","think","turn_point_up","wave"],"missing":[],"extensionsRequired":["EXT_texture_webp","KHR_mesh_quantization"]}

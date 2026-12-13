@@ -1,0 +1,127 @@
+{
+  "model": "/Users/williamtower/projects/tripo-models/characters/bakeoff/gen/D_tripoH35_4views.glb",
+  "blender": "5.3.0",
+  "summary": {
+    "triangles": 14468,
+    "stray_objects": [],
+    "mesh_objects": 1,
+    "armatures": 0,
+    "bones": 0,
+    "actions": 0,
+    "shape_keys": [],
+    "materials": 1,
+    "textures": 3,
+    "symmetry_score": 1.0
+  },
+  "dimensions_m": {
+    "width_x": 0.994,
+    "depth_y": 0.532,
+    "height_z": 1.0,
+    "min": [
+      -0.497,
+      -0.266,
+      -0.5
+    ],
+    "max": [
+      0.497,
+      0.266,
+      0.5
+    ]
+  },
+  "budgets": {
+    "triangles": {
+      "value": 14468,
+      "max": 30000,
+      "ok": true
+    },
+    "largest_texture": {
+      "value": 4096,
+      "max": 1024,
+      "ok": false
+    },
+    "bones": {
+      "value": 0,
+      "max": 60,
+      "ok": true
+    },
+    "file_mb": {
+      "value": 7.95,
+      "max": 1.0,
+      "ok": false
+    }
+  },
+  "all_budgets_ok": false,
+  "learning_studio": {
+    "standard_clips_missing": [
+      "idle",
+      "wave",
+      "think",
+      "point",
+      "nod",
+      "happy_hop",
+      "turn_point_up"
+    ],
+    "face": "screen",
+    "face_screen_material": false,
+    "face_screen_uvs": false,
+    "layout_file": null,
+    "face_ok": false,
+    "app_ready": false
+  },
+  "warnings": [
+    "tripo_node_b6fe1ef7-3974-4f76-8aed-0a76fc083bb1: unapplied rotation or scale on an unparented mesh (apply transforms)",
+    "Feet are not on the ground (lowest point z = -0.500)",
+    "Over budget: largest_texture = 4096 (max 1024)",
+    "Over budget: file_mb = 7.95 (max 1.0)",
+    "Missing standard clips (the tutor plays these exact names): idle, wave, think, point, nod, happy_hop, turn_point_up",
+    "No 'FaceScreen' material: the tutor draws the screen face on it (materials: tripo_material_b6fe1ef7-3974-4f76-8aed-0a76fc083bb1)",
+    "No face layout file (/Users/williamtower/projects/tripo-models/characters/bakeoff/gen/D_tripoH35_4views.layout.json): the tutor needs uvAspect, eyeU, eyeV and eyeRadiusV to draw the face; pass --layout"
+  ],
+  "objects": [
+    {
+      "name": "tripo_node_b6fe1ef7-3974-4f76-8aed-0a76fc083bb1",
+      "tris": 14468,
+      "faces": 14468,
+      "quads": 0,
+      "ngons": 0,
+      "verts": 9239,
+      "non_manifold_edges": 0,
+      "open_boundary_edges": 3726,
+      "loose_verts": 0,
+      "materials": [
+        "tripo_material_b6fe1ef7-3974-4f76-8aed-0a76fc083bb1"
+      ],
+      "shape_keys": [],
+      "max_bone_influences": 0,
+      "verts_over_4_influences": 0,
+      "unapplied_transform": true
+    }
+  ],
+  "textures": [
+    {
+      "name": "Color_b6fe1ef7-3974-4f76-8aed-0a76fc083bb1",
+      "size": [
+        4096,
+        4096
+      ],
+      "packed": true
+    },
+    {
+      "name": "NormalGL_b6fe1ef7-3974-4f76-8aed-0a76fc083bb1",
+      "size": [
+        4096,
+        4096
+      ],
+      "packed": true
+    },
+    {
+      "name": "ORM_b6fe1ef7-3974-4f76-8aed-0a76fc083bb1",
+      "size": [
+        4096,
+        4096
+      ],
+      "packed": true
+    }
+  ],
+  "actions": []
+}

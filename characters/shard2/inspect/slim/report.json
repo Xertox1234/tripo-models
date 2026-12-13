@@ -1,0 +1,110 @@
+{
+  "model": "/Users/williamtower/projects/tripo-models/characters/shard2/work/shard_slim.blend",
+  "blender": "5.3.0",
+  "summary": {
+    "triangles": 26118,
+    "stray_objects": [],
+    "mesh_objects": 1,
+    "armatures": 0,
+    "bones": 0,
+    "actions": 0,
+    "shape_keys": [],
+    "materials": 1,
+    "textures": 2,
+    "symmetry_score": 1.0
+  },
+  "dimensions_m": {
+    "width_x": 0.55,
+    "depth_y": 1.903,
+    "height_z": 1.449,
+    "min": [
+      -0.275,
+      -0.952,
+      0.0
+    ],
+    "max": [
+      0.275,
+      0.952,
+      1.449
+    ]
+  },
+  "budgets": {
+    "triangles": {
+      "value": 26118,
+      "max": 30000,
+      "ok": true
+    },
+    "largest_texture": {
+      "value": 1024,
+      "max": 1024,
+      "ok": true
+    },
+    "bones": {
+      "value": 0,
+      "max": 60,
+      "ok": true
+    }
+  },
+  "all_budgets_ok": true,
+  "learning_studio": {
+    "standard_clips_missing": [
+      "idle",
+      "wave",
+      "think",
+      "point",
+      "nod",
+      "happy_hop",
+      "turn_point_up"
+    ],
+    "face": "screen",
+    "face_screen_material": false,
+    "face_screen_uvs": false,
+    "layout_file": null,
+    "face_ok": false,
+    "app_ready": false
+  },
+  "warnings": [
+    "Missing standard clips (the tutor plays these exact names): idle, wave, think, point, nod, happy_hop, turn_point_up",
+    "No 'FaceScreen' material: the tutor draws the screen face on it (materials: ShardBody)",
+    "No face layout file (/Users/williamtower/projects/tripo-models/characters/shard2/work/shard_slim.layout.json): the tutor needs uvAspect, eyeU, eyeV and eyeRadiusV to draw the face; pass --layout"
+  ],
+  "objects": [
+    {
+      "name": "ShardBody",
+      "tris": 26118,
+      "faces": 25608,
+      "quads": 510,
+      "ngons": 0,
+      "verts": 13061,
+      "non_manifold_edges": 0,
+      "open_boundary_edges": 0,
+      "loose_verts": 0,
+      "materials": [
+        "ShardBody"
+      ],
+      "shape_keys": [],
+      "max_bone_influences": 0,
+      "verts_over_4_influences": 0,
+      "unapplied_transform": false
+    }
+  ],
+  "textures": [
+    {
+      "name": "ShardBase",
+      "size": [
+        1024,
+        1024
+      ],
+      "packed": true
+    },
+    {
+      "name": "ShardEmissive",
+      "size": [
+        1024,
+        1024
+      ],
+      "packed": true
+    }
+  ],
+  "actions": []
+}

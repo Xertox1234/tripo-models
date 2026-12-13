@@ -1,0 +1,16 @@
+{
+ "key": "r1_meshy75_3v",
+ "source": "r1_meshy75_3v.glb",
+ "source_mb": 4.45,
+ "height_m": 1.419,
+ "open_edges_raw": 8518,
+ "verts_raw": 16905,
+ "open_edges_welded": 0,
+ "triangles": 25000,
+ "mirror_x_err_pct": 0.37,
+ "base_mean_lightness": 0.258,
+ "base_mean_saturation": 0.178,
+ "iridescent_share_pct": 10.49,
+ "amber_share_pct": 0.0,
+ "std_glb_mb": 1.79
+}

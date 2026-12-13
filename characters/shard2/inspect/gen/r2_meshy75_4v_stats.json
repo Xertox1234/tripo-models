@@ -1,0 +1,16 @@
+{
+ "key": "r2_meshy75_4v",
+ "source": "r2_meshy75_4v.glb",
+ "source_mb": 4.66,
+ "height_m": 1.528,
+ "open_edges_raw": 19176,
+ "verts_raw": 24108,
+ "open_edges_welded": 112,
+ "triangles": 24990,
+ "mirror_x_err_pct": 0.35,
+ "base_mean_lightness": 0.25,
+ "base_mean_saturation": 0.183,
+ "iridescent_share_pct": 10.27,
+ "amber_share_pct": 0.0,
+ "std_glb_mb": 2.06
+}

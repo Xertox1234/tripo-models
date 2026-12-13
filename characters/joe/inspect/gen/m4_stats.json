@@ -1,0 +1,16 @@
+{
+ "key": "m4",
+ "source": "m4_meshy75.glb",
+ "source_mb": 4.98,
+ "height_m": 1.903,
+ "open_edges_raw": 10718,
+ "verts_raw": 18090,
+ "open_edges_welded": 0,
+ "triangles": 25000,
+ "mirror_x_err_pct": 0.3,
+ "base_mean_lightness": 0.191,
+ "base_mean_saturation": 0.172,
+ "iridescent_share_pct": 11.91,
+ "amber_share_pct": 0.0,
+ "std_glb_mb": 1.96
+}

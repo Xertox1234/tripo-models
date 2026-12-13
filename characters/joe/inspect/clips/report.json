@@ -1,0 +1,162 @@
+{
+  "model": "/Users/williamtower/projects/tripo-models/characters/joe/work/joe_clips.blend",
+  "blender": "5.3.0",
+  "summary": {
+    "triangles": 25530,
+    "stray_objects": [],
+    "mesh_objects": 1,
+    "armatures": 1,
+    "bones": 20,
+    "actions": 10,
+    "shape_keys": [],
+    "materials": 1,
+    "textures": 2,
+    "symmetry_score": 1.0
+  },
+  "dimensions_m": {
+    "width_x": 1.904,
+    "depth_y": 0.713,
+    "height_z": 1.737,
+    "min": [
+      -0.952,
+      -0.356,
+      -0.0
+    ],
+    "max": [
+      0.952,
+      0.356,
+      1.737
+    ]
+  },
+  "budgets": {
+    "triangles": {
+      "value": 25530,
+      "max": 30000,
+      "ok": true
+    },
+    "largest_texture": {
+      "value": 1024,
+      "max": 1024,
+      "ok": true
+    },
+    "bones": {
+      "value": 20,
+      "max": 60,
+      "ok": true
+    }
+  },
+  "all_budgets_ok": true,
+  "learning_studio": {
+    "standard_clips_missing": [],
+    "face": "screen",
+    "face_screen_material": false,
+    "face_screen_uvs": false,
+    "layout_file": null,
+    "face_ok": false,
+    "app_ready": false
+  },
+  "warnings": [
+    "No 'FaceScreen' material: the tutor draws the screen face on it (materials: JoeBody)",
+    "No face layout file (/Users/williamtower/projects/tripo-models/characters/joe/work/joe_clips.layout.json): the tutor needs uvAspect, eyeU, eyeV and eyeRadiusV to draw the face; pass --layout"
+  ],
+  "objects": [
+    {
+      "name": "JoeBody",
+      "tris": 25530,
+      "faces": 25210,
+      "quads": 320,
+      "ngons": 0,
+      "verts": 12767,
+      "non_manifold_edges": 0,
+      "open_boundary_edges": 0,
+      "loose_verts": 0,
+      "materials": [
+        "JoeBody"
+      ],
+      "shape_keys": [],
+      "max_bone_influences": 4,
+      "verts_over_4_influences": 0,
+      "unapplied_transform": false
+    }
+  ],
+  "textures": [
+    {
+      "name": "JoeBase",
+      "size": [
+        1024,
+        1024
+      ],
+      "packed": true
+    },
+    {
+      "name": "JoeEmissive",
+      "size": [
+        1024,
+        1024
+      ],
+      "packed": true
+    }
+  ],
+  "actions": [
+    {
+      "name": "chest_tap",
+      "start": 1,
+      "end": 80,
+      "frames": 80
+    },
+    {
+      "name": "happy_hop",
+      "start": 1,
+      "end": 46,
+      "frames": 46
+    },
+    {
+      "name": "idle",
+      "start": 1,
+      "end": 193,
+      "frames": 193
+    },
+    {
+      "name": "knuckle_lean",
+      "start": 1,
+      "end": 112,
+      "frames": 112
+    },
+    {
+      "name": "nod",
+      "start": 1,
+      "end": 44,
+      "frames": 44
+    },
+    {
+      "name": "point",
+      "start": 1,
+      "end": 74,
+      "frames": 74
+    },
+    {
+      "name": "shrug",
+      "start": 1,
+      "end": 46,
+      "frames": 46
+    },
+    {
+      "name": "think",
+      "start": 1,
+      "end": 94,
+      "frames": 94
+    },
+    {
+      "name": "turn_point_up",
+      "start": 1,
+      "end": 90,
+      "frames": 90
+    },
+    {
+      "name": "wave",
+      "start": 1,
+      "end": 84,
+      "frames": 84
+    }
+  ]
+}

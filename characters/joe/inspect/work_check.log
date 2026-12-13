@@ -1,0 +1,20 @@
+10:45:26 | INFO: Data are loaded, start creating Blender stuff
+10:45:26 | INFO: Blender create Mesh node 0
+10:45:26 | INFO: glTF import finished in 0.04s
+/Users/williamtower/projects/tripo-models/scripts/check_character.py:285: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world.use_nodes = True
+00:01.399  render           | Saved: '/Users/williamtower/projects/tripo-models/characters/gorilla/inspect/work/_tex_front.png'
+00:01.570  render           | Saved: '/Users/williamtower/projects/tripo-models/characters/gorilla/inspect/work/_tex_back.png'
+00:01.722  render           | Saved: '/Users/williamtower/projects/tripo-models/characters/gorilla/inspect/work/_tex_left.png'
+00:01.865  render           | Saved: '/Users/williamtower/projects/tripo-models/characters/gorilla/inspect/work/_tex_top.png'
+00:02.017  render           | Saved: '/Users/williamtower/projects/tripo-models/characters/gorilla/inspect/work/_tex_three_quarter.png'
+00:02.134  render           | Saved: '/Users/williamtower/projects/tripo-models/characters/gorilla/inspect/work/_wire_front.png'
+00:02.193  render           | Saved: '/Users/williamtower/projects/tripo-models/characters/gorilla/inspect/work/_wire_back.png'
+00:02.252  render           | Saved: '/Users/williamtower/projects/tripo-models/characters/gorilla/inspect/work/_wire_left.png'
+00:02.310  render           | Saved: '/Users/williamtower/projects/tripo-models/characters/gorilla/inspect/work/_wire_top.png'
+00:02.366  render           | Saved: '/Users/williamtower/projects/tripo-models/characters/gorilla/inspect/work/_wire_three_quarter.png'
+[check] report -> /Users/williamtower/projects/tripo-models/characters/gorilla/inspect/work/report.json
+[check] contact sheet -> /Users/williamtower/projects/tripo-models/characters/gorilla/inspect/work/contact_sheet.png  (columns: front, back, left, top, 3/4; rows: textured, wireframe)
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:21)
+
+Blender quit

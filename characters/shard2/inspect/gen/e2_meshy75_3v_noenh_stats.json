@@ -1,0 +1,16 @@
+{
+ "key": "e2_meshy75_3v_noenh",
+ "source": "e2_meshy75_3v_noenh.glb",
+ "source_mb": 4.43,
+ "height_m": 1.449,
+ "open_edges_raw": 7420,
+ "verts_raw": 16346,
+ "open_edges_welded": 0,
+ "triangles": 25000,
+ "mirror_x_err_pct": 0.41,
+ "base_mean_lightness": 0.219,
+ "base_mean_saturation": 0.159,
+ "iridescent_share_pct": 8.01,
+ "amber_share_pct": 0.0,
+ "std_glb_mb": 1.77
+}

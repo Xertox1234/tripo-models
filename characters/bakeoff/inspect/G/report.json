@@ -1,0 +1,126 @@
+{
+  "model": "/Users/williamtower/projects/tripo-models/characters/bakeoff/gen/G_rodin2_quadlow_3views.glb",
+  "blender": "5.3.0",
+  "summary": {
+    "triangles": 15012,
+    "stray_objects": [],
+    "mesh_objects": 1,
+    "armatures": 0,
+    "bones": 0,
+    "actions": 0,
+    "shape_keys": [],
+    "materials": 1,
+    "textures": 3,
+    "symmetry_score": 1.0
+  },
+  "dimensions_m": {
+    "width_x": 1.669,
+    "depth_y": 0.885,
+    "height_z": 1.72,
+    "min": [
+      -0.835,
+      -0.434,
+      -0.86
+    ],
+    "max": [
+      0.834,
+      0.451,
+      0.859
+    ]
+  },
+  "budgets": {
+    "triangles": {
+      "value": 15012,
+      "max": 30000,
+      "ok": true
+    },
+    "largest_texture": {
+      "value": 2048,
+      "max": 1024,
+      "ok": false
+    },
+    "bones": {
+      "value": 0,
+      "max": 60,
+      "ok": true
+    },
+    "file_mb": {
+      "value": 10.22,
+      "max": 1.0,
+      "ok": false
+    }
+  },
+  "all_budgets_ok": false,
+  "learning_studio": {
+    "standard_clips_missing": [
+      "idle",
+      "wave",
+      "think",
+      "point",
+      "nod",
+      "happy_hop",
+      "turn_point_up"
+    ],
+    "face": "screen",
+    "face_screen_material": false,
+    "face_screen_uvs": false,
+    "layout_file": null,
+    "face_ok": false,
+    "app_ready": false
+  },
+  "warnings": [
+    "Feet are not on the ground (lowest point z = -0.860)",
+    "Over budget: largest_texture = 2048 (max 1024)",
+    "Over budget: file_mb = 10.22 (max 1.0)",
+    "Missing standard clips (the tutor plays these exact names): idle, wave, think, point, nod, happy_hop, turn_point_up",
+    "No 'FaceScreen' material: the tutor draws the screen face on it (materials: model)",
+    "No face layout file (/Users/williamtower/projects/tripo-models/characters/bakeoff/gen/G_rodin2_quadlow_3views.layout.json): the tutor needs uvAspect, eyeU, eyeV and eyeRadiusV to draw the face; pass --layout"
+  ],
+  "objects": [
+    {
+      "name": "model",
+      "tris": 15012,
+      "faces": 15012,
+      "quads": 0,
+      "ngons": 0,
+      "verts": 8392,
+      "non_manifold_edges": 0,
+      "open_boundary_edges": 1744,
+      "loose_verts": 0,
+      "materials": [
+        "model"
+      ],
+      "shape_keys": [],
+      "max_bone_influences": 0,
+      "verts_over_4_influences": 0,
+      "unapplied_transform": false
+    }
+  ],
+  "textures": [
+    {
+      "name": "texture_diffuse",
+      "size": [
+        2048,
+        2048
+      ],
+      "packed": true
+    },
+    {
+      "name": "texture_metallic-texture_roughness",
+      "size": [
+        2048,
+        2048
+      ],
+      "packed": true
+    },
+    {
+      "name": "texture_normal",
+      "size": [
+        2048,
+        2048
+      ],
+      "packed": true
+    }
+  ],
+  "actions": []
+}

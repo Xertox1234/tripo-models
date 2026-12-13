@@ -1,0 +1,127 @@
+{
+  "model": "/Users/williamtower/projects/tripo-models/characters/bakeoff/gen/C_tripo31_4views.glb",
+  "blender": "5.3.0",
+  "summary": {
+    "triangles": 14848,
+    "stray_objects": [],
+    "mesh_objects": 1,
+    "armatures": 0,
+    "bones": 0,
+    "actions": 0,
+    "shape_keys": [],
+    "materials": 1,
+    "textures": 3,
+    "symmetry_score": 0.571
+  },
+  "dimensions_m": {
+    "width_x": 0.525,
+    "depth_y": 0.999,
+    "height_z": 1.0,
+    "min": [
+      -0.262,
+      -0.499,
+      -0.5
+    ],
+    "max": [
+      0.262,
+      0.499,
+      0.5
+    ]
+  },
+  "budgets": {
+    "triangles": {
+      "value": 14848,
+      "max": 30000,
+      "ok": true
+    },
+    "largest_texture": {
+      "value": 4096,
+      "max": 1024,
+      "ok": false
+    },
+    "bones": {
+      "value": 0,
+      "max": 60,
+      "ok": true
+    },
+    "file_mb": {
+      "value": 9.38,
+      "max": 1.0,
+      "ok": false
+    }
+  },
+  "all_budgets_ok": false,
+  "learning_studio": {
+    "standard_clips_missing": [
+      "idle",
+      "wave",
+      "think",
+      "point",
+      "nod",
+      "happy_hop",
+      "turn_point_up"
+    ],
+    "face": "screen",
+    "face_screen_material": false,
+    "face_screen_uvs": false,
+    "layout_file": null,
+    "face_ok": false,
+    "app_ready": false
+  },
+  "warnings": [
+    "Left/right symmetry score 0.571 (below 0.9): check for uneven parts",
+    "Feet are not on the ground (lowest point z = -0.500)",
+    "Over budget: largest_texture = 4096 (max 1024)",
+    "Over budget: file_mb = 9.38 (max 1.0)",
+    "Missing standard clips (the tutor plays these exact names): idle, wave, think, point, nod, happy_hop, turn_point_up",
+    "No 'FaceScreen' material: the tutor draws the screen face on it (materials: tripo_material_e409b85c-0fa0-4231-a841-01800f2bb556)",
+    "No face layout file (/Users/williamtower/projects/tripo-models/characters/bakeoff/gen/C_tripo31_4views.layout.json): the tutor needs uvAspect, eyeU, eyeV and eyeRadiusV to draw the face; pass --layout"
+  ],
+  "objects": [
+    {
+      "name": "tripo_node_e409b85c-0fa0-4231-a841-01800f2bb556",
+      "tris": 14848,
+      "faces": 14848,
+      "quads": 0,
+      "ngons": 0,
+      "verts": 8823,
+      "non_manifold_edges": 0,
+      "open_boundary_edges": 2700,
+      "loose_verts": 0,
+      "materials": [
+        "tripo_material_e409b85c-0fa0-4231-a841-01800f2bb556"
+      ],
+      "shape_keys": [],
+      "max_bone_influences": 0,
+      "verts_over_4_influences": 0,
+      "unapplied_transform": false
+    }
+  ],
+  "textures": [
+    {
+      "name": "Color_e409b85c-0fa0-4231-a841-01800f2bb556",
+      "size": [
+        4096,
+        4096
+      ],
+      "packed": true
+    },
+    {
+      "name": "NormalGL_e409b85c-0fa0-4231-a841-01800f2bb556",
+      "size": [
+        4096,
+        4096
+      ],
+      "packed": true
+    },
+    {
+      "name": "ORM_e409b85c-0fa0-4231-a841-01800f2bb556",
+      "size": [
+        4096,
+        4096
+      ],
+      "packed": true
+    }
+  ],
+  "actions": []
+}

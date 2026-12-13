@@ -1,0 +1,18 @@
+00:00.288  blend            | Read blend: "/Users/williamtower/projects/tripo-models/characters/joe/work/joe_rig.blend"
+/Users/williamtower/projects/tripo-models/scripts/check_character.py:285: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world.use_nodes = True
+00:00.596  render           | Saved: '/Users/williamtower/projects/tripo-models/characters/joe/inspect/rig/_tex_front.png'
+00:00.739  render           | Saved: '/Users/williamtower/projects/tripo-models/characters/joe/inspect/rig/_tex_back.png'
+00:00.883  render           | Saved: '/Users/williamtower/projects/tripo-models/characters/joe/inspect/rig/_tex_left.png'
+00:01.023  render           | Saved: '/Users/williamtower/projects/tripo-models/characters/joe/inspect/rig/_tex_top.png'
+00:01.168  render           | Saved: '/Users/williamtower/projects/tripo-models/characters/joe/inspect/rig/_tex_three_quarter.png'
+00:01.287  render           | Saved: '/Users/williamtower/projects/tripo-models/characters/joe/inspect/rig/_wire_front.png'
+00:01.352  render           | Saved: '/Users/williamtower/projects/tripo-models/characters/joe/inspect/rig/_wire_back.png'
+00:01.417  render           | Saved: '/Users/williamtower/projects/tripo-models/characters/joe/inspect/rig/_wire_left.png'
+00:01.479  render           | Saved: '/Users/williamtower/projects/tripo-models/characters/joe/inspect/rig/_wire_top.png'
+00:01.541  render           | Saved: '/Users/williamtower/projects/tripo-models/characters/joe/inspect/rig/_wire_three_quarter.png'
+[check] report -> /Users/williamtower/projects/tripo-models/characters/joe/inspect/rig/report.json
+[check] contact sheet -> /Users/williamtower/projects/tripo-models/characters/joe/inspect/rig/contact_sheet.png  (columns: front, back, left, top, 3/4; rows: textured, wireframe)
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:21)
+
+Blender quit

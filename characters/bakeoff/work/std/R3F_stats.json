@@ -1,0 +1,17 @@
+{
+ "key": "R3F",
+ "source": "R2C_meshy75_3views_n1_tri25k.glb",
+ "source_mb": 4.36,
+ "height_m": 1.903,
+ "open_edges_raw": 21835,
+ "verts_raw": 25517,
+ "open_edges_welded": 53,
+ "triangles": 25075,
+ "mirror_x_err_pct": 0.34,
+ "glow_texel_pct": 7.02,
+ "base_mean_lightness": 0.225,
+ "base_mean_saturation": 0.1,
+ "iridescent_share_pct": 0.0,
+ "amber_share_pct": 9.62,
+ "std_glb_mb": 0.84
+}

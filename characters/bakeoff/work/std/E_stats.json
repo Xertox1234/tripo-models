@@ -1,0 +1,16 @@
+{
+ "key": "E",
+ "source": "E_tripo31_smartlowpoly_4views.glb",
+ "source_mb": 9.57,
+ "height_m": 0.998,
+ "open_edges_raw": 2939,
+ "verts_raw": 8360,
+ "open_edges_welded": 37,
+ "triangles": 13573,
+ "mirror_x_err_pct": 0.23,
+ "base_mean_lightness": 0.351,
+ "base_mean_saturation": 0.125,
+ "iridescent_share_pct": 0.0,
+ "amber_share_pct": 9.0,
+ "std_glb_mb": 3.72
+}

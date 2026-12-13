@@ -1,0 +1,16 @@
+{
+ "key": "C",
+ "source": "C_tripo31_4views.glb",
+ "source_mb": 9.38,
+ "height_m": 1.0,
+ "open_edges_raw": 2700,
+ "verts_raw": 8823,
+ "open_edges_welded": 0,
+ "triangles": 14848,
+ "mirror_x_err_pct": 0.59,
+ "base_mean_lightness": 0.351,
+ "base_mean_saturation": 0.102,
+ "iridescent_share_pct": 0.0,
+ "amber_share_pct": 6.75,
+ "std_glb_mb": 3.56
+}

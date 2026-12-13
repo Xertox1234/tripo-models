@@ -1,0 +1,12 @@
+{
+ "key": "R2",
+ "source": "R2B_sam3d_front.glb",
+ "source_mb": 10.59,
+ "height_m": 1.0,
+ "open_edges_raw": 138,
+ "verts_raw": 264824,
+ "open_edges_welded": 141,
+ "triangles": 529261,
+ "mirror_x_err_pct": 0.13,
+ "std_glb_mb": 63.09
+}

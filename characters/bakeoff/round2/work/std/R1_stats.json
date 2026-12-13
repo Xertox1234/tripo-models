@@ -1,0 +1,16 @@
+{
+ "key": "R1",
+ "source": "R2A_trellis2_front.glb",
+ "source_mb": 2.09,
+ "height_m": 0.994,
+ "open_edges_raw": 22874,
+ "verts_raw": 28983,
+ "open_edges_welded": 1475,
+ "triangles": 28793,
+ "mirror_x_err_pct": 0.52,
+ "base_mean_lightness": 0.23,
+ "base_mean_saturation": 0.049,
+ "iridescent_share_pct": 0.01,
+ "amber_share_pct": 2.16,
+ "std_glb_mb": 3.17
+}

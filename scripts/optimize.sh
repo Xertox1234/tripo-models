@@ -7,6 +7,8 @@
 #   vertex data is quantized (KHR_mesh_quantization: 16/8-bit integers, read natively by three.js,
 #   no decoder), which roughly halves a skinned body. Everything else is the same.
 # Note: this does not cut triangles much on its own. Reduce heavy parts in Blender first.
+# QUANTIZE_NORMAL=8 (with --plain): store normals in 8 bits instead of the default 10 (i16), which
+#   saves about 4 bytes a vertex; used for Joe, whose faceted body splits into many vertices.
 set -e
 COMPRESS=meshopt
 [ "$1" = --plain ] && { COMPRESS=false; shift; }
@@ -26,7 +28,9 @@ gt optimize "$IN" "$OUT" \
 # used by the face texture the tutor adds at runtime, so pruning would strip them and break the face.
 # Defaults kept on: weld, simplify (small error), resample animations, prune unused data.
 if [ "$COMPRESS" = false ]; then
-  gt quantize "$OUT" "$OUT"
+  QARGS=()
+  [ -n "${QUANTIZE_NORMAL:-}" ] && QARGS=(--quantize-normal "$QUANTIZE_NORMAL")
+  gt quantize "$OUT" "$OUT" "${QARGS[@]}"
 fi
 
 echo "\n== Size =="

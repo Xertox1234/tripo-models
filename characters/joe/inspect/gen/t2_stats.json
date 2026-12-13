@@ -1,0 +1,16 @@
+{
+ "key": "t2",
+ "source": "t2_trellis2.glb",
+ "source_mb": 2.44,
+ "height_m": 0.993,
+ "open_edges_raw": 20054,
+ "verts_raw": 26822,
+ "open_edges_welded": 589,
+ "triangles": 29566,
+ "mirror_x_err_pct": 0.41,
+ "base_mean_lightness": 0.221,
+ "base_mean_saturation": 0.132,
+ "iridescent_share_pct": 0.14,
+ "amber_share_pct": 0.0,
+ "std_glb_mb": 4.22
+}

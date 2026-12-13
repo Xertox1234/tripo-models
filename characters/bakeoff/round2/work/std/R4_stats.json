@@ -1,0 +1,16 @@
+{
+ "key": "R4",
+ "source": "R4_from_fbx.glb",
+ "source_mb": 5.16,
+ "height_m": 1.901,
+ "open_edges_raw": 50748,
+ "verts_raw": 50959,
+ "open_edges_welded": 19,
+ "triangles": 27537,
+ "mirror_x_err_pct": 0.47,
+ "base_mean_lightness": 0.354,
+ "base_mean_saturation": 0.089,
+ "iridescent_share_pct": 0.44,
+ "amber_share_pct": 10.15,
+ "std_glb_mb": 2.11
+}

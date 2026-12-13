@@ -1,0 +1,16 @@
+{
+ "key": "D",
+ "source": "D_tripoH35_4views.glb",
+ "source_mb": 7.95,
+ "height_m": 1.0,
+ "open_edges_raw": 3726,
+ "verts_raw": 9239,
+ "open_edges_welded": 0,
+ "triangles": 14468,
+ "mirror_x_err_pct": 0.43,
+ "base_mean_lightness": 0.305,
+ "base_mean_saturation": 0.09,
+ "iridescent_share_pct": 0.0,
+ "amber_share_pct": 8.57,
+ "std_glb_mb": 3.16
+}

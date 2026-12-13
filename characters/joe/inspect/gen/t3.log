@@ -1,0 +1,29 @@
+10:10:43 | INFO: Data are loaded, start creating Blender stuff
+10:10:43 | INFO: Blender create Mesh node geometry_0
+10:10:43 | INFO: glTF import finished in 0.08s
+INFO Draco is available, use library at /Applications/Blender.app/Contents/Resources/lib/libbf_intern_draco_bridge.dylib
+INFO MeshOptimizer is available, use library at /Applications/Blender.app/Contents/Resources/lib/libbf_intern_meshopt_bridge.dylib
+10:10:44 | INFO: Starting glTF 2.0 export
+10:10:44 | INFO: Extracting primitive: geometry_0
+10:10:44 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+10:10:44 | INFO: Primitives created: 1
+10:10:44 | INFO: Finished glTF 2.0 export in 0.05015301704406738 s
+/Users/williamtower/projects/tripo-models/characters/bakeoff/work/standardize.py:171: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world.use_nodes = True
+00:02.231  render           | Saved: 'inspect/gen/t3_front.png'
+
+[std] {"key": "t3", "source": "t3_trellis2.glb", "source_mb": 2.19, "height_m": 0.996, "open_edges_raw": 29416, "verts_raw": 33278, "open_edges_welded": 2147, "triangles": 27692, "mirror_x_err_pct": 0.55, "base_mean_lightness": 0.23, "base_mean_saturation": 0.076, "iridescent_share_pct": 0.5, "amber_share_pct": 0.08, "std_glb_mb": 3.42}
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:21)
+
+Blender quit
+10:10:46 | INFO: Data are loaded, start creating Blender stuff
+10:10:46 | INFO: Blender create Mesh node geometry_0
+10:10:46 | INFO: glTF import finished in 0.08s
+/Users/williamtower/projects/tripo-models/characters/bakeoff/work/render_views.py:16: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world.use_nodes = True
+00:01.712  render           | Saved: 'inspect/gen/t3_back.png'
+00:01.964  render           | Saved: 'inspect/gen/t3_wire.png'
+[views] ok t3
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:21)
+
+Blender quit
