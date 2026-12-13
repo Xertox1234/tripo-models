@@ -79,3 +79,15 @@ description: Every source the KB cites, with the date read and its trust level
 - StraySpark, sustainable income from UE5 assets: https://www.strayspark.studio/blog/building-sustainable-income-ue5-assets [C, seller's blog]
 - Synty joins Unity: https://unity.com/blog/synty-studios-acquisition [V]
 
+## Mascot chatbots (2026-12-13)
+- Mascotbot: https://mascot.bot/ [V vendor]
+- Aileo: https://www.aileo.co/en/ [V vendor]
+- SitePal pricing post (June 2026): https://www.sitepal.com/blog/?p=577 [V vendor]
+- Real-time avatar API pricing compared: https://talking-avatar.dev/compare/avatar-api-pricing [C, a competitor's site]
+- Synthesia, best interactive avatar platforms: https://www.synthesia.io/post/best-interactive-ai-avatar-platforms [C]
+- Avatar platforms 2026, who's alive: https://avatarsdk.com/blog/2026/08/31/avatar-platforms-2026-whos-alive-whos-gone/ [C, a competitor]
+- TalkingHead README: https://unpkg.com/@met4citizen/talkinghead@1.7.0/README.md [V]
+- Custom mascot animation cost: https://dev.to/uianimation/how-much-does-custom-mascot-animation-cost-4c64 [C]
+- GPT realtime mini pricing: https://www.eesel.ai/en/blog/gpt-realtime-mini-pricing [C]
+- Learning Studio tutor code: ~/projects/learning_studio/frontend/src/components/tutor (read 2026-12-13) [T]
+
