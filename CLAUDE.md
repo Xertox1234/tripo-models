@@ -15,7 +15,7 @@ This folder is where 3D characters for the Learning Studio tutor are made. They 
 - **Add-ons:** Auto-Rig Pro 3.79 (rigging, Remap retargeting), Quad Remesher 1.4 (licensed, for deforming parts), Tripo Bridge 1.1 (sends models from Tripo Studio in Chrome).
 - **Blender MCP (Blender Lab):** runs code in the open Blender. After `read_homefile`, importers need `bpy.context.temp_override(window=..., area=..., scene=..., view_layer=...)`.
 - **Quad Remesher quirk:** output comes back unparented with the wrong transform. Copy `matrix_world` from the source object.
-- **Generation:** Tripo Studio (Pro), or Runware MCP models (Tripo v3.1, Rodin Gen-2, Hunyuan 3D, Meshy, TRELLIS.2).
+- **Generation:** 3D models come from Tripo through the Tripo Studio MCP (server `tripo`, signed in to the Studio account; it spends the Pro plan's credits), or from Tripo Studio by hand. The Runware MCP is for the concept and view images. Its other 3D models (Rodin Gen-2, Hunyuan 3D, Meshy, TRELLIS.2) are alternatives only, when Tripo's result is not good enough; don't call Tripo through Runware, which bills the Runware balance for what the Pro credits cover.
 
 ## Scripts
 
