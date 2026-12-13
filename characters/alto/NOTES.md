@@ -261,3 +261,19 @@
     right one, and the tutor chat opens and answers (POST /api/v1/tutor/ 200). No console errors.
     Not seen: his speaking pulse during a chat answer (the person switched character mid-test).
     Seen but not Alto's: the chat answer's inline code wraps one letter per line in the narrow panel.
+  - 2026-12-13: textures as files, for the app.
+    `export/alto_web_plain.glb` stores its four textures inside the file. three reads those
+    through `fetch()` on a `blob:` address, which Learning Studio's production `connect-src 'self'`
+    blocks, so Alto would have loaded there with no textures. It showed up when his pull request
+    (157) met the test that came in with Shard (`characters.test.ts`, "keeps its textures in files
+    beside the model, not inside it").
+    Fix: `python3 scripts/externalize_textures.py characters/alto/export/alto_web_plain.glb
+    characters/alto/export/app robot` writes `export/app/robot.glb` (0.78 MB) and
+    `robot-basecolor.webp`, `robot-emissive.webp`, `robot-normal.webp`, `robot-orm.webp`. The name
+    is `robot` because he is the app's robot tutor and the model names its textures by file.
+    These five are what the app ships (same bytes), and `avatarScene.ts` lists the four textures
+    in the robot's `modelTextures`.
+    Checked on the production build served with the real policy: Alto and Shard load with their
+    textures, no policy violations. Learning Studio commit 1d17780, merged to main with pull
+    request 157 (eb7950c). `alto_web_plain.glb` is still the file the checks and the viewer use;
+    `export/app/` is the copy for the app.
