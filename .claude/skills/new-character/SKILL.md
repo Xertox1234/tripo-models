@@ -77,6 +77,10 @@ Track the steps of the current part as todos. Every later step reads the brief, 
 - Defaults to start from (all within HD v3.1's limits):
   - Rigid robots: triangles with a face limit of about 15,000, texture and PBR on. Not on HD v3.0 or v2.5, whose minimum is 20,000.
   - Characters that bend: quads with a face limit of 8,000 to 10,000. Not on HD v3.5 or Nexus v1, which have no quads.
+- **Cost stop:** before the first submission, work out the estimated credits for the variants you plan and set `Waiting for: OK to spend about <n> credits`. Tell the person the number of variants, the settings of each and the estimate, and ask with AskUserQuestion. Submit nothing until they say yes; ask again before any extra round.
+  - The tools state no costs. Tripo's reference estimates (the `credit-rules.md` in its Tripo-Studio-MCP repo, read Dec 2026, not yet confirmed against a real charge): multiview to model 15 on HD v3.1, v3.0 and v2.5, 30 on HD v3.5, 35 or 100 on Smart Mesh; 2K texture 10 (4K 20, 8K 30); PBR 5; quads on HD 5; detailed geometry 15; generate parts 30. Export and Tripo's own multiview images are free.
+  - So a default variant is about 30 credits with triangles, texture and PBR, and about 35 with quads.
+  - After the first variant ends, ask the person to read the balance change in Tripo Studio, and write the real cost in NOTES.md. If it differs from the estimate, say so before submitting the rest.
 - Make 2 to 4 variants, each its own submission with its own `idempotency_key`. Save each one untouched to `gen/` (`gen/v1.glb`, ...) and write the exact model and settings in NOTES.md. Never edit files in `gen/`.
 - Inspect each variant (run the check from `inspect-character` with `--out inspect/gen_v<n>`), and read each report and contact sheet.
 - **Approval stop:** set `Waiting for: pick a variant`, show the contact sheets with a line each on what the reports found, and ask with AskUserQuestion which variant to take forward (or to generate again).
