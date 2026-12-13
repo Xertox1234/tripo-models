@@ -1,0 +1,57 @@
+# Joe, the robotic gorilla: config for the shared stage library (scripts/stages/).
+# Values from his hand-written stage scripts in work/ (make_slim, make_rig, make_face, make_export).
+prefix = "Joe"          # object names JoeBody, JoeRig, JoeBase, JoeEmissive
+file = "joe"            # file names joe_slim.blend, joe_rig.blend, ...
+body_type = "biped"
+
+[slim]
+source = "work/v1.glb"
+height = 0              # keep Meshy's 1.74 m
+mirror = "-X"           # the raw +X arm swung back; keep the forward-hanging -X arm
+sharp_deg = 20
+texture = 1024
+face_check = 0.8
+[slim.glow]             # silver-white painted glow: bright, low saturation
+value_min = 0.62
+sat_max = 0.35
+strength = 1.8
+
+[rig]
+weights = "heat"        # heat worked directly on Joe's body
+bones = [
+  { name = "root",  head = [0, 0, 0],        tail = [0, 0.2, 0] },
+  { name = "hips",  head = [0, 0.06, 0.40],  tail = [0, 0.05, 0.58], parent = "root" },
+  { name = "spine", head = [0, 0.05, 0.58],  tail = [0, 0.04, 0.82], parent = "hips",  connect = true },
+  { name = "chest", head = [0, 0.04, 0.82],  tail = [0, 0.02, 1.16], parent = "spine", connect = true },
+  { name = "neck",  head = [0, 0.02, 1.16],  tail = [0, -0.01, 1.30], parent = "chest", connect = true },
+  { name = "head",  head = [0, -0.01, 1.30], tail = [0, -0.04, 1.70], parent = "neck",  connect = true },
+  { name = "shoulder.{s}",  side = true, head = [0.12, 0.03, 1.17],  tail = [0.38, 0.02, 1.14],  parent = "chest" },
+  { name = "upper_arm.{s}", side = true, head = [0.38, 0.02, 1.14],  tail = [0.58, -0.04, 0.84], parent = "shoulder.{s}",  connect = true },
+  { name = "forearm.{s}",   side = true, head = [0.58, -0.04, 0.84], tail = [0.76, -0.15, 0.62], parent = "upper_arm.{s}", connect = true },
+  { name = "hand.{s}",      side = true, head = [0.76, -0.15, 0.62], tail = [0.90, -0.27, 0.54], parent = "forearm.{s}",   connect = true },
+  { name = "thigh.{s}",     side = true, head = [0.22, 0.07, 0.40],  tail = [0.22, 0.06, 0.21],  parent = "hips" },
+  { name = "shin.{s}",      side = true, head = [0.22, 0.06, 0.21],  tail = [0.22, 0.09, 0.07],  parent = "thigh.{s}", connect = true },
+  { name = "foot.{s}",      side = true, head = [0.22, 0.09, 0.07],  tail = [0.22, -0.09, 0.03], parent = "shin.{s}",  connect = true },
+]
+fix = [
+  # the belly hangs low over short legs: legs own nothing above the crotch
+  { kind = "fade", groups = ["thigh.*", "shin.*", "foot.*"], axis = "z", range = [0.40, 0.50], keep = "below", to = "hips" },
+  # head movement: neck and head let go of the shoulder tops, except the skull
+  { kind = "fade", groups = ["neck", "head"], axis = "absx", range = [0.26, 0.34], keep = "below", to = "chest", keep_if_z_above = 1.36 },
+  # the head takes over the skull smoothly (a hard step tore a crease behind the ear)
+  { kind = "take", group = "head", z = [1.28, 1.42], absx = [0.22, 0.30] },
+]
+
+[face]
+centre = [0.0, 1.466]
+half = [0.146, 0.047]
+n = 3.0
+gap = 0.003
+eyes = [0.075, 1.465, 0.026]
+notch = [1.398, 0.062, 0.03]
+layout = { eye_u = 0.25, eye_v = 0.5, eye_rv = 0.34 }
+weights = "copy"
+
+[export]
+target_mb = 0.98
+quantize_normal = 8

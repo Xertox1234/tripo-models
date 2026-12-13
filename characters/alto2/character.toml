@@ -1,0 +1,58 @@
+# Alto (rebuild, alto2), upright bear: config for the shared stage library (scripts/stages/).
+# Values from the hand-written stage scripts in work/.
+prefix = "Alto"
+file = "alto"
+body_type = "biped"
+
+[slim]
+source = "work/v1.glb"
+height = 1.0            # the live Alto's height: the app's camera views assume it
+mirror = "-X"
+sharp_deg = 20
+texture = 1024
+face_check = 0.75
+[slim.glow]             # amber seams, nodes, ear insides, paw pads, bands, chest hexagon, plate rim
+value_min = 0.55
+blue_over_red_max = 0.55
+sat_min = 0.40
+red_ge_green = true
+strength = 1.8
+
+[rig]
+weights = "voxel"
+voxel_size = 0.006
+bones = [
+  { name = "root",  head = [0, 0, 0],         tail = [0, 0.15, 0] },
+  { name = "hips",  head = [0, 0.0, 0.22],    tail = [0, 0.0, 0.36],   parent = "root" },
+  { name = "spine", head = [0, 0.0, 0.36],    tail = [0, 0.0, 0.50],   parent = "hips",  connect = true },
+  { name = "chest", head = [0, 0.0, 0.50],    tail = [0, 0.0, 0.66],   parent = "spine", connect = true },
+  { name = "neck",  head = [0, 0.0, 0.66],    tail = [0, -0.01, 0.71], parent = "chest", connect = true },
+  { name = "head",  head = [0, -0.01, 0.71],  tail = [0, -0.02, 0.98], parent = "neck",  connect = true },
+  { name = "tail",  head = [0, 0.20, 0.27],   tail = [0, 0.26, 0.27],  parent = "hips" },
+  { name = "ear.{s}",       side = true, head = [0.12, -0.01, 0.93],   tail = [0.15, -0.01, 1.0],    parent = "head" },
+  { name = "shoulder.{s}",  side = true, head = [0.07, 0.0, 0.63],     tail = [0.21, 0.0, 0.61],     parent = "chest" },
+  { name = "upper_arm.{s}", side = true, head = [0.21, 0.0, 0.61],     tail = [0.31, -0.02, 0.47],   parent = "shoulder.{s}",  connect = true },
+  { name = "forearm.{s}",   side = true, head = [0.31, -0.02, 0.47],   tail = [0.33, -0.075, 0.36],  parent = "upper_arm.{s}", connect = true },
+  { name = "hand.{s}",      side = true, head = [0.33, -0.075, 0.36],  tail = [0.36, -0.10, 0.26],   parent = "forearm.{s}",   connect = true },
+  { name = "thigh.{s}",     side = true, head = [0.13, 0.0, 0.24],     tail = [0.13, -0.005, 0.12],  parent = "hips" },
+  { name = "shin.{s}",      side = true, head = [0.13, -0.005, 0.12],  tail = [0.13, 0.01, 0.05],    parent = "thigh.{s}", connect = true },
+  { name = "foot.{s}",      side = true, head = [0.13, 0.01, 0.05],    tail = [0.13, -0.12, 0.02],   parent = "shin.{s}",  connect = true },
+]
+fix = [
+  { kind = "fade", groups = ["thigh.*", "shin.*", "foot.*"], axis = "z", range = [0.17, 0.26], keep = "below", to = "hips" },
+  { kind = "fade", groups = ["tail"], axis = "y", range = [0.15, 0.20], keep = "above", to = "hips" },
+]
+
+[face]
+centre = [0.0, 0.852]
+half = [0.112, 0.071]
+n = 2.6
+gap = 0.002
+eyes = [0.06, 0.866, 0.001]   # blank plate: sockets this small change nothing
+notch = [0.795, 0.068, 0.043]
+layout = { eye_u = 0.27, eye_v = 0.60, eye_rv = 0.20 }
+weights = "head"              # rigid: copied weights reached the shoulders through the collar
+
+[export]
+target_mb = 0.98
+quantize_normal = 8

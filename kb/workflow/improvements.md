@@ -15,6 +15,9 @@ Evidence: characters/{joe,shard2,alto2}/NOTES.md and STATUS.md, their work/ scri
 - Approvals arrive in pieces (Alto2 waits on clips and face separately).
 - Shard2 rounds are in PROMPTS.md only; Alto2 logs to runs.jsonl (the new rule works when the skill is followed).
 
+## Status
+- 2026-12-13: items 1 and 2 done (Will chose the shared library). `scripts/stages/` + `characters/{joe,shard2,alto2}/character.toml`; all three rebuild to their shipped blends exactly at every stage [T]. fit-export picks 0.650 / 0.694 / 0.584 for Joe / Shard2 / Alto2 (0.969 / 0.972 / 0.970 MB) in ~40 s [T]. Clips (stage 8) and rig templates by body type (item 3) are next.
+
 ## Ranked improvements [I]
 1. **Shared stage library + one config per character.** `scripts/stages/` with `slim.py`, `rig.py` (voxel-proxy weights built in), `face.py`, `export.py`, driven by `characters/<name>/character.toml` (height, mirror, emission rule, rig template, clip template, face ellipse, export target). Per-character code shrinks to the config plus real one-offs. Biggest saving: new characters become config, and a fix lands once for all.
 2. **Auto-fit export to 1 MB.** export.py searches the decimate ratio (bisection on the measured GLB size, target 0.95 MB) instead of trial runs. Small, safe, saves a Blender round trip per character.
