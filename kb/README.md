@@ -39,6 +39,7 @@ Every claim carries one:
 | `game/standards.md` | Making a character game-ready: topology, retopo, UVs, PBR, baking, LODs, budgets per platform. |
 | `game/engines-and-rigs.md` | Export to Unreal, Unity, Godot; humanoid skeleton rules (Epic, Unity, Mixamo); ARKit 52 and visemes. |
 | `game/deliverables.md` | What buyers and Fab expect in a game character pack; listing facts; pre-sale checklist. |
+| `workflow/improvements.md` | Ranked backlog of improvements to the 12-stage workflow, from the Joe/Shard2/Alto2 runs. |
 | `tripo/fallback.md` | Short note on Tripo, only if Meshy is unavailable. |
 | `tools_render_ortho.py` | Headless ortho renders of a GLB (front/left/back/right) without the Mac's Blender. |
 | `research/papers.md` | Papers behind the methods (layer decomposition, perception, multi-view to 3D). |
