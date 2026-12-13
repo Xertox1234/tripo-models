@@ -124,3 +124,20 @@
     1b0f305f, result B, seed 454534094), mirrored with `scripts/mirror_front.py --keep right` (axis
     x=513) to `concept/front_sym.png` = `views/front.png`. Left, back, right: Nano Banana 2.1, seed
     4242, references front B (unmirrored, already on Runware) + concept 2. Candidates in `views/work/`.
+  - 2026-12-13: bloom hand check in Learning Studio (branch `feat/tutor-bloom`, its worktree's dev
+    server, `/tutor-demo`), with a local, uncommitted `bloom: { strength: 0.2, radius: 0.2 }` on
+    her kit, removed afterwards. Seen: the glow leaves her outline on the full-body tutor, on the
+    84 px lesson-size bust and on the tutor in the sample lesson's footer, in the midnight and the
+    frost theme; it stays while she is paused (tab reported hidden) and after the window is
+    resized; ten swaps to Orb and back gave no console error and no WebGL warning. Not seen: her
+    eyes following the pointer while paused (too small to tell in the preview pane; the paused
+    eye frames go through the same draw as every other frame). Her ears stay near white until
+    the glow maps are re-made for bloom (project 2). No kit has bloom on.
+  - 2026-12-13: bloom level approved by the person from `inspect/bloom/sheet_full.png` and
+    `sheet_bust.png`: strength 0.07, radius 0.1, face 1 (the "faint" level, on her current map).
+    It is the viewer's default; no app kit has it yet. Her own value is set with her new glow map.
+  - 2026-12-13: the hand check was repeated after the review's fixes (bloom code fetched beside the
+    model; a glow frame that throws falls back to the plain draw), with a local
+    `bloom: { strength: 0.07, radius: 0.1 }`, removed afterwards: `tutorBloom.ts` was fetched, the
+    glow showed on the full body and the 84 px bust, stayed after a resize and an Orb-and-back
+    swap, and the console had no new error. The paused-tutor and frost-theme parts were not repeated.
