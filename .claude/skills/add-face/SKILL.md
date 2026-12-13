@@ -14,6 +14,10 @@ Read `CLAUDE.md` for the rules. Work on the `Current file:` from the clips stage
 3. The model is the one on the `Current file:` line (usually `work/<name>_clips.blend`). If that file doesn't exist, say so before going on. If `Waiting for:` names an approval, show the viewer again and ask for it before anything else.
 4. Read the face type from NOTES.md and `concept/brief.md`: `screen` or `none`.
 
+## Shared library first
+
+For a generated character, run this stage with the shared library instead of writing a `work/make_face.py`: `.venv/bin/python scripts/stages/run.py <name> face`. It reads `characters/<name>/character.toml` (see `scripts/stages/README.md`; copy the closest of characters/joe, shard2 or alto2 and edit it). For face `screen` it fits a superellipse visor panel to the head (`[face] centre`, `half`, `n`, `gap`, optional notch and eye sockets), gives it the matte FaceScreen material (roughness 0.85, specular 0; Joe's standard, which replaces the glossy base described below) and front UVs, weights it (`copy` from the body or rigid on the `head`), runs the `extra` hook, and writes `work/<file>_face.blend` and `work/<file>.layout.json`. The viewer approval stop still applies. Tune the config and re-run; add a one-off only as an `extra` hook (face) or a `fix` rule (rig). Write by hand only what the library can't do, and note why in NOTES.md. Trial runs go to `--out characters/<name>/work/lib_test`; compare builds with `scripts/stages/compare.py`. The checks, review and approvals below still apply.
+
 ## Checklist
 
 Follow the part for the character's face type.

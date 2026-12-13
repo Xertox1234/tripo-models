@@ -7,6 +7,10 @@ description: Stage 6 of the workshop flow, clean-up. Reduce a character's mesh t
 
 Read `CLAUDE.md` for the budgets and rules. Never change the file in `gen/` or `source/`: work on a copy in `characters/<name>/work/`. This stage only reduces and tidies the mesh. Rigging, clips, the face and the web export come in later stages.
 
+## Shared library first
+
+For a generated character, run this stage with the shared library instead of writing a `work/make_slim.py`: `.venv/bin/python scripts/stages/run.py <name> slim`. It reads `characters/<name>/character.toml` (see `scripts/stages/README.md`; copy the closest of characters/joe, shard2 or alto2 and edit it). It imports `[slim] source`, scales to `height`, stands it on the floor facing -Y, welds, mirrors the better side, marks sharp edges, builds the glow mask from the colour rule and saves `work/<file>_slim.blend` and `.glb`. Read its printed mirror error and glow share; open `work/glow_mask.png`. Tune the config and re-run; add a one-off only as an `extra` hook (face) or a `fix` rule (rig). Write by hand only what the library can't do, and note why in NOTES.md. Trial runs go to `--out characters/<name>/work/lib_test`; compare builds with `scripts/stages/compare.py`. The checks, review and approvals below still apply.
+
 ## Entry check
 
 1. Read `characters/<name>/STATUS.md`. If an earlier row (1 to 5) is `todo` or `doing`, stop and invoke that stage's skill instead.

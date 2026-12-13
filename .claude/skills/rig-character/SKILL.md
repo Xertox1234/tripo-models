@@ -7,6 +7,10 @@ description: Stage 7 of the workshop flow, rig. Give a cleaned-up character an a
 
 Read `CLAUDE.md` for the budgets and rules. Work on the `Current file:` from clean-up; never on `gen/` or `source/`. This stage only adds the skeleton. Clips, the face and the web export come in later stages. There is no approval stop here: how to rig is Claude's call, made from the brief.
 
+## Shared library first
+
+For a generated character, run this stage with the shared library instead of writing a `work/make_rig.py`: `.venv/bin/python scripts/stages/run.py <name> rig`. It reads `characters/<name>/character.toml` (see `scripts/stages/README.md`; copy the closest of characters/joe, shard2 or alto2 and edit it). It builds `[rig] bones` (mirrored sides, chains), weights them with `heat` or a `voxel` proxy (use voxel for Meshy meshes: heat failed on Shard2's ruff and Alto2's body), applies the `fix` rules, limits to 4 influences and saves `work/<file>_rig.blend`. Place joints from probed landmarks, then test poses as below. Tune the config and re-run; add a one-off only as an `extra` hook (face) or a `fix` rule (rig). Write by hand only what the library can't do, and note why in NOTES.md. Trial runs go to `--out characters/<name>/work/lib_test`; compare builds with `scripts/stages/compare.py`. The checks, review and approvals below still apply.
+
 ## Entry check
 
 1. Read `characters/<name>/STATUS.md`. If an earlier row (1 to 6) is `todo` or `doing`, stop and invoke that stage's skill instead.

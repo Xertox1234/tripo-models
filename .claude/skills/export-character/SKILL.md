@@ -15,6 +15,10 @@ Read `CLAUDE.md` for the budgets and rules. Work from the `Current file:` the fa
 4. Stage 10 exports from the face stage's `.blend` (row 9's file, usually `work/<name>_face.blend`), never from a web GLB. Stages 11 and 12 work on the `Current file:` stage 10 left. If the file a stage needs doesn't exist, say so before going on.
 5. Read the face type from NOTES.md and `concept/brief.md`: `screen` (a `work/<name>.layout.json` must exist) or `none`.
 
+## Shared library first
+
+For a generated character, run this stage with the shared library instead of writing a `work/make_export.py`: `.venv/bin/python scripts/stages/run.py <name> fit-export`. It reads `characters/<name>/character.toml` (see `scripts/stages/README.md`; copy the closest of characters/joe, shard2 or alto2 and edit it). It decimates the body (symmetric collapse), re-marks sharp edges, tidies weights, exports with every clip and runs `QUANTIZE_NORMAL=8 scripts/optimize.sh --plain`, bisecting the ratio for the largest file at or under `[export] target_mb` (0.98 MB), about 40 s. It writes `export/<file>_web_plain.glb`; copy the layout next to it. This replaces steps 1 to 3 of stage 10 and the plain re-export in stage 12 step 5. Tune the config and re-run; add a one-off only as an `extra` hook (face) or a `fix` rule (rig). Write by hand only what the library can't do, and note why in NOTES.md. Trial runs go to `--out characters/<name>/work/lib_test`; compare builds with `scripts/stages/compare.py`. The checks, review and approvals below still apply.
+
 ## Checklist
 
 Track these as todos.
