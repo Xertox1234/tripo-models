@@ -62,3 +62,20 @@ description: Every source the KB cites, with the date read and its trust level
 - US Copyright Office, AI report Part 2 (2025-01-29): https://copyright.gov/newsnet/2025/1060.html [V]
 - Meshy ownership: https://help.meshy.ai/en/articles/10137554-what-is-the-ownership-of-the-generated-models [V]
 - Gemini terms summary: https://www.terms.law/ai-output-rights/gemini/ [C]
+
+## Market research (game assets, 2026-12-13)
+- CGTrader 3D market trends (Jun 2025-May 2026): https://www.cgtrader.com/discover/3d-market-trends [V]
+- CGTrader top searches: https://www.cgtrader.com/discover/3d-models-top-searches [V]
+- CGTrader payout update 2026-09-15: https://help.cgtrader.com/hc/en-us/articles/50374021634833-Payout-Rate-Update-September-15-2026-FAQ [V]
+- Fab 2025 year in review: https://www.unrealengine.com/news/fab-2025-year-in-review [V]
+- Unity top paid assets: https://assetstore.unity.com/top-assets/top-paid [V]; Top 100 paid Unity assets (Aug 2026): https://dizzymedia.net/top-100-paid-unity-assets/ [C]
+- Unity reviews: Robin low poly https://assetstore.unity.com/packages/3d/characters/humanoids/robin-low-poly-character-126392/reviews ; POLYGON Fantasy Rivals https://assetstore.unity.com/packages/3d/characters/humanoids/fantasy/polygon-fantasy-rivals-pack-art-by-synty-118399/reviews [V]
+- Unity robot packs: https://assetstore.unity.com/packages/3d/characters/robots/robots-ultimate-pack-01-cute-series-205261 ; https://assetstore.unity.com/packages/3d/characters/robots/fully-animated-low-poly-modular-robots-stylized-sci-fi-character-312388 [V]
+- Unity AI content policy (legacy): https://unity.com/legal/asset-store-content-transparency-legacy ; current: https://unity.com/legal/asset-store-content-transparency (not read) [V]
+- itch.io top sellers, low poly + animation: https://itch.io/game-assets/top-sellers/15-dollars-or-less/tag-animation/tag-low-poly ; 3D models: https://itch.io/game-assets/top-sellers/tag-3d/tag-models [V]
+- KayKit Adventurers: https://kaylousberg.itch.io/kaykit-adventurers [V]
+- Sketchfab, 5 popular types of assets that sell (2020): https://sketchfab.com/blogs/community/5-popular-types-of-3d-assets-that-sell/ [V]
+- BOOTH 3D model white paper 2026 press release: https://koubo.jp/press-release/prtimes/c35885_r460 [V]; GameBusiness.jp: https://www.gamebusiness.jp/article/2026/02/07/26157.html [C]; Impress Watch (2024 data): https://www.watch.impress.co.jp/docs/news/1664212.html [C]
+- StraySpark, sustainable income from UE5 assets: https://www.strayspark.studio/blog/building-sustainable-income-ue5-assets [C, seller's blog]
+- Synty joins Unity: https://unity.com/blog/synty-studios-acquisition [V]
+

@@ -43,6 +43,7 @@ Every claim carries one:
 | `tools_render_ortho.py` | Headless ortho renders of a GLB (front/left/back/right) without the Mac's Blender. |
 | `research/papers.md` | Papers behind the methods (layer decomposition, perception, multi-view to 3D). |
 | `market/demand.md` | Deciding what kind of character to make for sale. |
+| `market/popular-assets.md` | What game assets sell now, buyer complaints, competition, and ranked product ideas for us. |
 | `market/licensing.md` | Selling: AI disclosure rules, who owns outputs, copyright. |
 | `market/product-pipeline.md` | The plan for turning the tutor pipeline into sellable products. |
 | `sources.md` | Every link, with the date read and what it supports. |
