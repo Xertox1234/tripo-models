@@ -1,0 +1,129 @@
+{
+  "model": "/Users/williamtower/projects/tripo-models/characters/shard/gen/v1.fbx",
+  "blender": "5.3.0",
+  "summary": {
+    "triangles": 19252,
+    "stray_objects": [],
+    "mesh_objects": 1,
+    "armatures": 0,
+    "bones": 0,
+    "actions": 0,
+    "shape_keys": [],
+    "materials": 1,
+    "textures": 4,
+    "symmetry_score": 0.077
+  },
+  "dimensions_m": {
+    "width_x": 0.995,
+    "depth_y": 0.345,
+    "height_z": 0.932,
+    "min": [
+      -0.498,
+      -0.173,
+      -0.469
+    ],
+    "max": [
+      0.497,
+      0.172,
+      0.463
+    ]
+  },
+  "budgets": {
+    "triangles": {
+      "value": 19252,
+      "max": 30000,
+      "ok": true
+    },
+    "largest_texture": {
+      "value": 4096,
+      "max": 1024,
+      "ok": false
+    },
+    "bones": {
+      "value": 0,
+      "max": 60,
+      "ok": true
+    }
+  },
+  "all_budgets_ok": false,
+  "learning_studio": {
+    "standard_clips_missing": [
+      "idle",
+      "wave",
+      "think",
+      "point",
+      "nod",
+      "happy_hop",
+      "turn_point_up"
+    ],
+    "face": "screen",
+    "face_screen_material": false,
+    "face_screen_uvs": false,
+    "layout_file": null,
+    "face_ok": false,
+    "app_ready": false
+  },
+  "warnings": [
+    "Left/right symmetry score 0.077 (below 0.9): check for uneven parts",
+    "Feet are not on the ground (lowest point z = -0.469)",
+    "Over budget: largest_texture = 4096 (max 1024)",
+    "Missing standard clips (the tutor plays these exact names): idle, wave, think, point, nod, happy_hop, turn_point_up",
+    "No 'FaceScreen' material: the tutor draws the screen face on it (materials: tripo_mat_8308ef61)",
+    "No face layout file (/Users/williamtower/projects/tripo-models/characters/shard/gen/v1.layout.json): the tutor needs uvAspect, eyeU, eyeV and eyeRadiusV to draw the face; pass --layout"
+  ],
+  "objects": [
+    {
+      "name": "tripo_node_8308ef61",
+      "tris": 19252,
+      "faces": 9626,
+      "quads": 9626,
+      "ngons": 0,
+      "verts": 9628,
+      "non_manifold_edges": 0,
+      "open_boundary_edges": 0,
+      "loose_verts": 0,
+      "materials": [
+        "tripo_mat_8308ef61"
+      ],
+      "shape_keys": [],
+      "max_bone_influences": 0,
+      "verts_over_4_influences": 0,
+      "unapplied_transform": false
+    }
+  ],
+  "textures": [
+    {
+      "name": "tripo_image_8308ef61_0",
+      "size": [
+        4096,
+        4096
+      ],
+      "packed": true
+    },
+    {
+      "name": "tripo_image_8308ef61_1",
+      "size": [
+        4096,
+        4096
+      ],
+      "packed": true
+    },
+    {
+      "name": "tripo_image_8308ef61_2",
+      "size": [
+        4096,
+        4096
+      ],
+      "packed": true
+    },
+    {
+      "name": "tripo_image_8308ef61_3",
+      "size": [
+        4096,
+        4096
+      ],
+      "packed": true
+    }
+  ],
+  "actions": []
+}

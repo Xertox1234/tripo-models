@@ -1,0 +1,204 @@
+{
+  "model": "/Users/williamtower/projects/tripo-models/characters/shard/export/shard_web_plain.glb",
+  "blender": "5.3.0",
+  "summary": {
+    "triangles": 17898,
+    "stray_objects": [],
+    "mesh_objects": 2,
+    "armatures": 1,
+    "bones": 30,
+    "actions": 11,
+    "shape_keys": [],
+    "materials": 2,
+    "textures": 4,
+    "symmetry_score": 0.939
+  },
+  "dimensions_m": {
+    "width_x": 0.339,
+    "depth_y": 0.994,
+    "height_z": 0.923,
+    "min": [
+      -0.169,
+      -0.497,
+      -0.0
+    ],
+    "max": [
+      0.169,
+      0.497,
+      0.923
+    ]
+  },
+  "budgets": {
+    "triangles": {
+      "value": 17898,
+      "max": 30000,
+      "ok": true
+    },
+    "largest_texture": {
+      "value": 1024,
+      "max": 1024,
+      "ok": true
+    },
+    "bones": {
+      "value": 30,
+      "max": 60,
+      "ok": true
+    },
+    "file_mb": {
+      "value": 0.89,
+      "max": 1.0,
+      "ok": true
+    }
+  },
+  "all_budgets_ok": true,
+  "learning_studio": {
+    "standard_clips_missing": [],
+    "face": "screen",
+    "face_screen_material": true,
+    "face_screen_uvs": true,
+    "layout_file": "/Users/williamtower/projects/tripo-models/characters/shard/export/shard.layout.json",
+    "face_ok": true,
+    "app_ready": true
+  },
+  "warnings": [],
+  "objects": [
+    {
+      "name": "ShardBody",
+      "tris": 16154,
+      "faces": 16154,
+      "quads": 0,
+      "ngons": 0,
+      "verts": 11628,
+      "non_manifold_edges": 0,
+      "open_boundary_edges": 6658,
+      "loose_verts": 0,
+      "materials": [
+        "ShardBody"
+      ],
+      "shape_keys": [],
+      "max_bone_influences": 4,
+      "verts_over_4_influences": 0,
+      "unapplied_transform": false
+    },
+    {
+      "name": "FaceScreen",
+      "tris": 1744,
+      "faces": 1744,
+      "quads": 0,
+      "ngons": 0,
+      "verts": 909,
+      "non_manifold_edges": 0,
+      "open_boundary_edges": 72,
+      "loose_verts": 0,
+      "materials": [
+        "FaceScreen"
+      ],
+      "shape_keys": [],
+      "max_bone_influences": 4,
+      "verts_over_4_influences": 0,
+      "unapplied_transform": false
+    }
+  ],
+  "textures": [
+    {
+      "name": "Color",
+      "size": [
+        1024,
+        1024
+      ],
+      "packed": true
+    },
+    {
+      "name": "Normal",
+      "size": [
+        1024,
+        1024
+      ],
+      "packed": true
+    },
+    {
+      "name": "ShardEmissive",
+      "size": [
+        1024,
+        1024
+      ],
+      "packed": true
+    },
+    {
+      "name": "tripo_image_4f78392a_2-tripo_image_4f78392a_1",
+      "size": [
+        1024,
+        1024
+      ],
+      "packed": true
+    }
+  ],
+  "actions": [
+    {
+      "name": "curl_rest",
+      "start": 1,
+      "end": 108,
+      "frames": 108
+    },
+    {
+      "name": "ear_flick",
+      "start": 1,
+      "end": 20,
+      "frames": 20
+    },
+    {
+      "name": "happy_hop",
+      "start": 1,
+      "end": 40,
+      "frames": 40
+    },
+    {
+      "name": "idle",
+      "start": 1,
+      "end": 97,
+      "frames": 97
+    },
+    {
+      "name": "nod",
+      "start": 1,
+      "end": 34,
+      "frames": 34
+    },
+    {
+      "name": "point",
+      "start": 1,
+      "end": 62,
+      "frames": 62
+    },
+    {
+      "name": "sit_listen",
+      "start": 1,
+      "end": 96,
+      "frames": 96
+    },
+    {
+      "name": "tail_swirl",
+      "start": 1,
+      "end": 56,
+      "frames": 56
+    },
+    {
+      "name": "think",
+      "start": 1,
+      "end": 80,
+      "frames": 80
+    },
+    {
+      "name": "turn_point_up",
+      "start": 1,
+      "end": 76,
+      "frames": 76
+    },
+    {
+      "name": "wave",
+      "start": 1,
+      "end": 66,
+      "frames": 66
+    }
+  ]
+}

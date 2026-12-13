@@ -26,6 +26,11 @@ const params = new URLSearchParams(location.search)
 const glbUrl = params.get('glb')
 const layoutUrl = params.get('layout')
 const framing = params.get('framing') === 'bust' ? 'bust' : 'full'
+// Optional: start on this expression, so a headless screenshot can show each one.
+const startExpression = params.get('expression')
+// Optional: hold this clip at t seconds (paused), so a headless screenshot can show a pose.
+const holdClip = params.get('clip')
+const holdTime = Number(params.get('t') ?? '0')
 const FOV = 26
 
 function writeStatus(state: Record<string, unknown>): void {
@@ -77,6 +82,11 @@ async function main(): Promise<void> {
   faceCanvas.width = 512
   faceCanvas.height = Math.round(512 / (layout?.uvAspect ?? 1))
   const face = layout ? createFaceScreen(faceCanvas.getContext('2d')!, faceCanvas.width, faceCanvas.height, layout) : null
+  if (face && startExpression && (EXPRESSIONS as string[]).includes(startExpression)) {
+    face.setExpression(startExpression as Expression)
+    face.update(1, 0) // finish the swap now: headless screenshots come after only a few frames
+    face.update(1, 0)
+  }
   const faceTexture = new CanvasTexture(faceCanvas)
   faceTexture.flipY = false
   faceTexture.colorSpace = SRGBColorSpace
@@ -109,7 +119,15 @@ async function main(): Promise<void> {
   mixer.addEventListener('finished', (e: { action: AnimationAction }) => {
     if (e.action === current) play(SPEC.clips.idle)
   })
-  play(SPEC.clips.idle)
+  const held = holdClip ? actions.get(holdClip) : undefined
+  if (held) {
+    held.reset().play()
+    held.time = Number.isFinite(holdTime) ? holdTime : 0
+    held.paused = true
+    current = held
+  } else {
+    play(SPEC.clips.idle)
+  }
 
   const required: string[] = [SPEC.clips.idle, ...GESTURES]
   const state = {
