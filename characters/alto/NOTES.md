@@ -239,3 +239,19 @@
     On `/tutor-demo` the lesson size and the lesson footer show his head and shoulders, and wave
     plays. Tutor tests 61 passed, tsc clean. Learning Studio commits ce982e4 (model) and 0f009cc
     (camera), pushed on feat/headaudio-lipsync.
+  - 2026-12-13: portrait, face sheet and clean-up.
+    Portrait: `work/portrait.sh` (with `portrait.ts`, `portrait.html`) renders
+    `export/alto-portrait.webp` (640 x 800, transparent) from the hand-over GLB with the app's
+    scene code and the robot's own "full" view, so the still lines up with the live robot. Copied
+    over Learning Studio's `robot-portrait.webp` (the old picture is in that repo's git history).
+    The first render showed his hands cut by the 4:5 frame, so the robot's full view moved back:
+    from [0.34, 0.58, 3.0] at [0, 0.5, 0] (bust unchanged).
+    Browser test on `/tutor-demo` (Vite, no backend): both hands in the full view, all six
+    gestures play (wave, think, point, nod, happy hop, turn and point up), happy face and the
+    speaking pulse draw, the new portrait loads (640 x 800), no console errors. Tutor tests 61
+    passed, tsc clean. Not tested: a real lesson with the backend.
+    Face sheet: `work/face/*.png` and `sheet.png` re-shot from `export/alto_web_plain.glb`, so
+    they show the satin visor (`face_shots.sh` printed no viewer status on this run; the tracked
+    `status.json` was kept).
+    Clean-up: the two `.bak-2026-12-12` files in Learning Studio were deleted (the person said
+    so), the dev server stopped, the worktree's `.claude/launch.json` removed.
