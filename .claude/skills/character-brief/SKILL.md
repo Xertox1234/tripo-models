@@ -75,4 +75,4 @@ Update STATUS.md:
 - `Stage: 2 concept`, `Next: new-character (concept)`, `Waiting for: nothing`;
 - `Current file: concept/brief.md`.
 
-Tell the person in one line: the brief is approved, next is 4 sample concepts. Then invoke `new-character`. The concept prompts, the views and the Tripo settings must all follow the brief.
+Tell the person in one line: the brief is approved, next is 4 sample concepts. Then invoke `new-character`. The concept prompts, the views and the 3D settings must all follow the brief, and every prompt is logged as a run in `kb/log/runs.jsonl` (`python3 kb/kb.py log`) with the story in `characters/<name>/PROMPTS.md`.

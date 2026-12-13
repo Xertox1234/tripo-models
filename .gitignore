@@ -22,3 +22,6 @@ __pycache__/
 # Built tutor viewer bundle (bash scripts/viewer/build.sh)
 scripts/viewer/viewer.js
 scripts/viewer/viewer.stub.js
+
+# Knowledge base index (rebuilt from kb/ text files)
+kb/kb.sqlite
