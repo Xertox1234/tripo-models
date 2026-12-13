@@ -1,0 +1,32 @@
+{
+ "character": "orb",
+ "body": "biped",
+ "rig": "OrbRig",
+ "about": "Orb's profile for the gesture library (scripts/gestures). His gestures were copied into the biped library from his rig and from work/make_tutor_v3.py, which stay the source of truth for his finished files; this profile exists to prove the engine rebuilds his clips (tests/proof_gestures_roundtrip.sh). rest_correction: his rest pose has the arms straight down; the biped reference is his standing pose (arms out 44 degrees, hands turned 80 about their length). overrides: his big helmet hides an arm raised high, so in turn_point_up his upper arm stays level with the forearm straight up; the library's own pose raises the arm to 150 degrees.",
+ "bones": {
+  "root": "root", "torso": "torso", "head": "head",
+  "shoulder.L": "shoulder.L", "elbow.L": "elbow.L", "hand.L": "hand.L",
+  "fingers.L": ["finger0.L", "finger1.L", "finger2.L", "finger3.L"], "thumb.L": "thumb.L",
+  "shoulder.R": "shoulder.R", "elbow.R": "elbow.R", "hand.R": "hand.R",
+  "fingers.R": ["finger0.R", "finger1.R", "finger2.R", "finger3.R"], "thumb.R": "thumb.R",
+  "leg.L": "leg.L", "knee.L": "knee.L", "foot.L": "foot.L",
+  "leg.R": "leg.R", "knee.R": "knee.R", "foot.R": "foot.R"
+ },
+ "rest_correction": {
+  "shoulder.L": [0, -44, 0], "shoulder.R": [0, 44, 0],
+  "elbow.L": [-10, 12, 0], "elbow.R": [-10, -12, 0],
+  "hand.L": [0, 0, 80], "hand.R": [0, 0, -80]
+ },
+ "clips": {
+  "idle": "idle", "wave": "wave", "think": "think", "point": "point", "nod": "nod",
+  "happy_hop": "happy_hop", "turn_point_up": "turn_point_up",
+  "orb_cheer": "cheer", "orb_clap": "clap", "orb_curious": "curious", "orb_dance": "dance", "orb_hop": "hop",
+  "orb_no": "no", "orb_oops": "oops", "orb_shrug": "shrug", "orb_spin": "spin"
+ },
+ "overrides": {
+  "turn_point_up": {
+   "point_up": {"shoulder.R": [0.0, 56.0, 0.0], "elbow.R": [-7.6652, 71.6423, -16.9881]},
+   "point_up_b": {"shoulder.R": [0.0, 56.0, 0.0], "elbow.R": [-34.6411, 82.3041, -43.4045]}
+  }
+ }
+}

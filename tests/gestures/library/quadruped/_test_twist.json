@@ -1,0 +1,3 @@
+{"name": "_test_twist", "body": "quadruped", "kind": "authored", "loop": false, "fps": 24,
+ "poses": {"spun": {"upper_arm.L": [0, 0, 120]}},
+ "keys": [{"frame": 1, "pose": null, "root": [0, 0, 0]}, {"frame": 10, "pose": "spun", "root": [0, 0, 0]}]}

@@ -1,0 +1,14 @@
+{
+ "name": "nod", "body": "quadruped", "kind": "authored", "loop": false, "fps": 24,
+ "poses": {
+  "nod_down": {"neck": [10.0, 0.0, 0.0], "head": [14.0, 0.0, 0.0], "ear.L": [[5.5488, -1.5115, -1.7867], [0.0, 0.0, 0.0]], "ear.R": [[5.5488, 1.5115, 1.7867], [0.0, 0.0, 0.0]]},
+  "nod_up": {"neck": [-2.0, 0.0, 0.0], "head": [-4.0, 0.0, 0.0]}
+ },
+ "keys": [
+  {"frame": 1, "pose": null, "root": [0.0, 0.0, 0.0]},
+  {"frame": 9, "pose": "nod_down", "root": [0.0, 0.0, 0.0]},
+  {"frame": 17, "pose": "nod_up", "root": [0.0, 0.0, 0.0]},
+  {"frame": 25, "pose": "nod_down", "root": [0.0, 0.0, 0.0]},
+  {"frame": 34, "pose": null, "root": [0.0, 0.0, 0.0]}
+ ]
+}

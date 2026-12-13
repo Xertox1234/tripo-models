@@ -1,0 +1,23 @@
+{
+ "name": "biped",
+ "about": "Two legs, two arms. Roles and reference pose taken from Orb. Reference: standing, arms down and a little out from the sides (Orb's standing arms), character facing -Y, +Z up, .L on +X.",
+ "roles": {
+  "root": {"required": true},
+  "torso": {"required": true},
+  "head": {"required": true},
+  "shoulder": {"required": true, "sided": true},
+  "elbow": {"required": true, "sided": true},
+  "hand": {"required": false, "sided": true},
+  "fingers": {"required": false, "sided": true, "chain": true},
+  "thumb": {"required": false, "sided": true},
+  "leg": {"required": true, "sided": true},
+  "knee": {"required": true, "sided": true},
+  "foot": {"required": false, "sided": true}
+ },
+ "reference": {
+  "shoulder.L": [0.6947, 0.0, -0.7193], "shoulder.R": [-0.6947, 0.0, -0.7193],
+  "elbow.L": [0.5219, -0.1736, -0.8352], "elbow.R": [-0.5219, -0.1736, -0.8352],
+  "hand.L": [0.5219, -0.1736, -0.8352], "hand.R": [-0.5219, -0.1736, -0.8352]
+ },
+ "limbs": {"leg": {"upper": "leg", "lower": "knee", "bend": [0, -1, 0]}}
+}

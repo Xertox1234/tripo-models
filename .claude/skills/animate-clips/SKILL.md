@@ -32,18 +32,21 @@ What each standard clip is for in the tutor:
 
 ### 2. Make each clip
 
-- **A source animation exists** (a mocap or library clip for a bending body): retarget it with Auto-Rig Pro Remap onto the rig, then clean it up and trim it.
-- **No source:** key it by hand on the rig. `characters/orb/work/make_tutor_v3.py` is the worked example:
-  - section 1 renames existing actions to the standard names, along with their NLA tracks and strips (an existing `orb_wave` becomes `wave`);
-  - section 2 keys `happy_hop` and `turn_point_up` as a few poses of world-axis turns per bone, from a standing pose, with the root lifted for the hop.
+Clips come from the gesture library (`scripts/gestures/`, see its bullet in `CLAUDE.md`), not from hand-keying in Blender.
+
+- **Write the profile**, `characters/<name>/gestures.json`: the body type (`biped` or `quadruped`, in `scripts/gestures/bodies/`), the rig's name, which bone plays each role, and `clips`: the seven standard clips plus the brief's extras, each mapped to a gesture in `scripts/gestures/library/<body>/`. `characters/shard/gestures.json` and `characters/orb/gestures.json` are the worked examples. A rig whose rest pose is not the body type's reference pose is handled by the engine; a twist it cannot see (a hand turned about its own length) goes in the profile's `rest_correction`.
+- **Apply it:** from the repo root, `Blender -b --factory-startup characters/<name>/work/<name>_rig.blend --python-exit-code 1 -P scripts/gestures/apply.py -- --profile characters/<name>/gestures.json --out characters/<name>/work/<name>_clips.blend`. It prints each clip's frames and any optional roles the rig lacks, and stops without saving when the profile or the rig is wrong.
+- **Tune through the profile**, then apply again: `scale` (how big each role's turns are; `all` resizes every role's turns and the root's movement but not which way the character faces, which is `scale.root`), `limits` (a role's allowed range), `overrides` (one clip's pose changed for this character), `pole` (which way the knees and elbows bend when a limb is placed). Never edit the actions by hand: the next apply replaces them.
+- **A gesture the library lacks:** write it as a new file in `scripts/gestures/library/<body>/` (authored: named poses of turns per role, then keys; keep every turn under 180 degrees from one key to the next, with a key in between for a bigger one), or bring a source animation in with `scripts/gestures/transfer.py` (FBX, GLB, BVH or .blend, with a map from roles to the source's bones; `--action` when the file has several). `transfer.py` and `extract_cli.py` refuse to replace a library gesture unless given `--force`. A Tripo motion needs a Tripo-rigged copy of the model and spends credits, so ask first.
+- **A body type the library lacks** (floating, six legs): add `scripts/gestures/bodies/<type>.json` first, then its gestures.
 - One action per clip, named exactly as listed, each pushed to its own NLA track of the same name (muted), so the glTF exporter writes every clip (`export_animation_mode="ACTIONS"`). Set `idle` as the active action at the end, and reset the pose to rest.
 - Loops (`idle`) start and end on the same pose. One-shots start and end near the rest pose, so the tutor can blend between them.
-- Keep the hands and raised arms visible from the front. On Orb a raised arm hid behind the big helmet (145 to 160 degrees vanished), so `turn_point_up` uses a level upper arm with the forearm straight up. Check every pose from the front camera.
+- Keep the hands and raised arms visible from the front. On Orb a raised arm hid behind the big helmet (145 to 160 degrees vanished), so his profile overrides `turn_point_up` with a level upper arm and the forearm straight up; the library's own pose raises the arm to 150 degrees. Check every pose from the front camera.
 - For a rigid rig, key only bone rotations and the root's location; there are no weights to fix.
 
 ### 3. Preview
 
-For each clip, render a strip of 4 to 6 frames across the clip from the front (three-quarter for `turn_point_up`) into `work/clips/<clip>.png`, with the clip name and frame numbers under the frames. Render with the sandbox off (Blender needs the GPU). A short video per clip is fine instead, when motion matters more than poses.
+For each clip, render a strip of 4 to 6 frames across the clip from the front (three-quarter for `turn_point_up`) into `work/clips/<clip>.png`, with the clip name and frame numbers on the frames: from the repo root, `Blender -b --factory-startup characters/<name>/work/<name>_clips.blend -P scripts/gestures/preview.py -- characters/<name>/work/clips [clip ...]` draws a front row and a three-quarter row per clip. Render with the sandbox off (Blender needs the GPU). A short video per clip is fine instead, when motion matters more than poses.
 
 ### 4. Approval stop
 
