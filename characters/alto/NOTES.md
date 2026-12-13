@@ -255,3 +255,9 @@
     `status.json` was kept).
     Clean-up: the two `.bak-2026-12-12` files in Learning Studio were deleted (the person said
     so), the dev server stopped, the worktree's `.claude/launch.json` removed.
+  - 2026-12-13: tested in a real lesson (Learning Studio main at eb7950c, Django on 8000, Vite on
+    3000, the dev database's "Puzzle test lesson", card 4). Alto loads live in the lesson footer
+    (head and shoulders, 84 x 105 px), turns for a wrong answer, shows the green tick face for a
+    right one, and the tutor chat opens and answers (POST /api/v1/tutor/ 200). No console errors.
+    Not seen: his speaking pulse during a chat answer (the person switched character mid-test).
+    Seen but not Alto's: the chat answer's inline code wraps one letter per line in the narrow panel.
