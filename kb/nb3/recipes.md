@@ -7,7 +7,7 @@ description: Copy-paste Runware requests for NB3 jobs in the character pipeline,
 Each recipe is a request that worked. Always add your own `taskUUID` and `deliveryMethod: "async"`, poll `get_task_details`, and log the run. Full prompt text: `python3 kb/kb.py show <run id>` or `template <id>`.
 
 ## 1. Four-view concept sheet (stage 2)
-From `shard2.r1.sheet3` (picked).
+Best: `orb2.r1.sheet1` (picked, best character so far). Templates `sys.turnaround.orb2` + `tpl.sheet4.house` (generalised) or `tpl.sheet4.orb2` (as run). Earlier: `shard2.r1.sheet3`.
 ```json
 {"model":"google:gemini-nano-banana@3","width":2048,"height":768,"outputFormat":"PNG",
  "settings":{"thinkingLevel":"high","systemPrompt":"<template sys.turnaround.shard2, adapted to the character family>"},
@@ -15,7 +15,7 @@ From `shard2.r1.sheet3` (picked).
  "positivePrompt":"<template tpl.sheet4.shard2 with {VARIANT}>"}
 ```
 - Biped: 2048x1024 per 3 views or wider for 4 (each view ~512 to 680 px wide). Quadruped: 2048x768 per 4 views.
-- Two references at most, each with a role. Variant paragraphs lead with silhouette differences.
+- Two or three references, each with one narrow role (the first: Joe front as quality standard), plus a named leak list. Variant paragraphs lead with silhouette differences and build from simple named parts.
 
 ## 2. Split a sheet into single views (stage 3)
 From `joe.r2.split1_front`, `shard2.r5.split_*`. 1536x1536 PNG, default thinking, reference = the sheet. Prompt template `tpl.split4.shard2` (`{VIEW}`, `{EXTRA}`). About $0.06 each. Regenerate instead of cropping: Meshy accepts only images made on Runware.

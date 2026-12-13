@@ -18,13 +18,18 @@ Official guidance first, then what our runs taught us. Runware's NB3 guides (pro
 
 ## System prompt
 - `settings.systemPrompt` holds rules for every image in a batch: house style, light, camera, what never appears. Keep the user prompt to the subject. Anything put in the system prompt appears in every image, so no one-off details there. [V Runware]
-- Our house-style system prompt for the robot family is template `sys.turnaround.shard2` (`kb.py template sys.turnaround.shard2`). [T]
+- Our house-style system prompt for the robot family is template `sys.turnaround.orb2` (robots), or `sys.turnaround.shard2` (robot animals) (`kb.py template <id>`). Change the glow hex and the look-alike list per character. [T]
+
+## Best result so far: Orb2
+Orb2 is the best character yet (Will, 2026-12-13). Why, and what to copy: `research/orb2-vs-family.md`. In short: design from simple hard-surface parts with glow on their edges; current NB3 sheets as refs with one narrow job each, plus a named leak list; a face plate that covers most of the head; blank-visor views; Meshy `pose: none`, `imageEnhancement: false`. Start sheets from `tpl.sheet4.house`. [T orb2.*]
 
 ## References
 - Reference order is the numbering: the first is "image 1". Name each image by number, say what it shows and what it is for, and what NOT to take from it. [V Runware multi-reference]
 - Name what to keep by category ("keep the proportions, colours, face plate and seam layout"). [V Runware subject consistency]
 - A reference carries only the side it shows; hidden sides are invented. For a full turn, make the missing view and feed it back as a reference. [V]
-- **Fewer references leak less.** Three Alto views pushed Alto's chest hex, wrist bands and knee plates into every gorilla variant; two references with stated roles leaked nothing on Shard. [T joe.r1.findings, shard2.r1.findings]
+- **Narrow roles and a named leak list stop leaks, not just fewer refs.** Three Alto views with the loose role "style family" pushed Alto's chest hex, wrist bands and knee plates into every gorilla variant. Two references with stated roles leaked nothing on Shard. Orb2 used three refs, each with one narrow job ("match its material finish, facet size, seam thickness..."), plus "Do not copy anything of their bodies, ears, muzzles, chest hexagon, wrist or ankle bands, star mark or colours; the glow is crimson, not amber, cyan or silver". Nothing leaked in 6 sheets. [T joe.r1.findings, shard2.r1.findings, orb2.r1.*]
+- Use the newest NB3 sheets in the target style as refs (Orb2 used Alto2's sheet), not older NB2.1-era concepts. [T]
+- Words don't beat the refs' drawing style: "3D render, no outlines" kept the outlined look of the family refs. Meshy turns the outlined drawings into clean 3D anyway. [T orb2.r2.findings]
 - There is no style-reference input: describe the look in words, or say "use image N only for the style". [V]
 - Pose carries over from the input image (model card). To change pose, describe it concretely and, if needed, give a pose reference. [V + I]
 

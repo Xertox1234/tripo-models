@@ -42,6 +42,7 @@ Every claim carries one:
 | `workflow/improvements.md` | Ranked backlog of improvements to the 12-stage workflow, from the Joe/Shard2/Alto2 runs. |
 | `tripo/fallback.md` | Short note on Tripo, only if Meshy is unavailable. |
 | `tools_render_ortho.py` | Headless ortho renders of a GLB (front/left/back/right) without the Mac's Blender. |
+| `research/orb2-vs-family.md` | Why Orb2 is our best character so far, and the prompt/ref/settings recipe to copy. |
 | `research/papers.md` | Papers behind the methods (layer decomposition, perception, multi-view to 3D). |
 | `market/demand.md` | Deciding what kind of character to make for sale. |
 | `market/popular-assets.md` | What game assets sell now, buyer complaints, competition, and ranked product ideas for us. |
