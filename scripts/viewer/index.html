@@ -1,7 +1,11 @@
 <!doctype html>
 <html><head><meta charset="utf-8"><title>Tutor viewer</title>
-<style>body{margin:0;background:#1d2230;color:#ddd;font:13px system-ui}#c{width:420px;height:560px;display:block}
+<style>body{margin:0;background:#1d2230;color:#ddd;font:13px system-ui}#c{display:block}
 #ui{padding:8px;max-width:420px}button{margin:2px}#status{display:none}</style></head>
-<!-- Usage: index.html?glb=<url>&layout=<url>[&framing=bust]. Build viewer.js with scripts/viewer/build.sh. -->
+<!-- Usage: index.html?glb=<url>&layout=<url>[&framing=bust][&w=&h=&dpr=][&bg=light][&bloom=1].
+     viewer.ts lists every parameter. Build viewer.js with scripts/viewer/build.sh.
+     ?bundle=stub loads viewer.stub.js, the bundle with the stand-in bloom module (tests only). -->
 <body><canvas id="c"></canvas><div id="ui"></div><pre id="status"></pre>
-<script type="module" src="viewer.js"></script></body></html>
+<script type="module">
+import(new URLSearchParams(location.search).get('bundle') === 'stub' ? './viewer.stub.js' : './viewer.js')
+</script></body></html>
