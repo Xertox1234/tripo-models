@@ -14,6 +14,8 @@ $B -b --factory-startup $W/shard_face.blend -P $W/export_preview.py -- "$PWD/$W/
 cp $W/shard.layout.json $S/export/shard.layout.json
 zsh scripts/optimize.sh --plain $W/shard_reduced.glb $S/export/shard_web_plain.glb 2>&1 | q
 zsh scripts/optimize.sh $W/shard_reduced.glb $S/export/shard_web.glb 2>&1 | q
+# Learning Studio's copy: the same plain file with its textures as files beside it (see the script).
+python3 scripts/externalize_textures.py $S/export/shard_web_plain.glb $S/export/app shard
 $B -b --factory-startup -P scripts/check_character.py -- $S/export/shard_web_plain.glb --out $S/inspect/web \
   --face screen --layout $S/export/shard.layout.json >/dev/null 2>&1 || true
 bash $W/face_shots.sh /$S/export/shard_web_plain.glb /$S/export/shard.layout.json $S/inspect/web/viewer neutral happy love question | grep STATUS | cut -c1-60

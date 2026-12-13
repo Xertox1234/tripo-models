@@ -42,6 +42,16 @@
     Approved by the person 2026-12-12 (front views in the viewer artifact and the all-sides contact
     sheet); copied from the worktree to the main checkout and re-staged on U34Bolt. The export
     from before both glow changes is kept in `work/glow/backup/`.
+  - 2026-12-12: added to Learning Studio as the fourth tutor, `shard` (branch feat/shard-tutor,
+    pull request 158). The app gets `export/app/`: `shard.glb` with its four textures as files beside it
+    (`scripts/externalize_textures.py`), not `shard_web_plain.glb`. Why: three reads an embedded
+    texture through fetch() on a blob: address, and the site's production `connect-src 'self'`
+    blocks that; checked on the production build served with the real policy. Orb and the robot
+    have no textures, so Shard is the first to need this.
+    In the app: robot's lights and face kit; full view from 3.3 m (she is a metre long and turns
+    side on in turn_point_up), bust view aimed at her head; `spin` plays tail_swirl; `no`, `cheer`
+    and `boost` borrow think and happy_hop. ear_flick, sit_listen and curl_rest are in the file but
+    nothing in the app asks for them yet. Portrait: the app's own full view, 640 x 800.
   - 2026-12-12: glow fix (row 6 reopened, same chain rebuilt, in the worktree copy
     `.claude/worktrees/shard-team-onboarding-069865/characters/shard`; a hook blocks edits to the
     main checkout from a worktree session). The ears and seam lines were near-white in three.js.
