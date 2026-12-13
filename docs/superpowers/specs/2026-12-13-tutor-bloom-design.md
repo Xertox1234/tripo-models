@@ -188,8 +188,9 @@ is built against it with `LS_FRONTEND` while this project is in progress.
 
 ### The viewer's page
 
-The viewer gets a light page option beside its dark one, with the same soft radial pool the app puts
-behind the tutor, so both themes can be shot.
+The viewer gets a light page option beside its dark one, so both themes can be shot. (At first it
+also drew the soft radial pool the app put behind the tutor. The person had that pool removed from
+the app on 2026-12-13, and the viewer follows.)
 
 ## How we know it worked
 

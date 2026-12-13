@@ -3,7 +3,7 @@
 // URL: index.html?glb=<url>&layout=<url>[&framing=bust]. Without layout, no face is drawn.
 // More parameters, all optional:
 //   w, h      canvas size in CSS pixels (420 and 560); dpr: pixel ratio (1)
-//   bg        dark (default) or light: the page colour, with the app's soft pool behind the tutor
+//   bg        dark (default) or light: the page colour
 //   bloom=1   draw with the app's bloom module; strength, radius, face: its settings
 //   speak=1   hold the face at the brightest point of the speaking pulse
 //   expression, clip, t   start on this expression; hold this clip at t seconds
@@ -63,11 +63,9 @@ const bloomSettings: BloomSettings = {
 }
 const holdSpeaking = params.get('speak') === '1'
 const measure = params.get('measure') === '1'
-// The page colours, and the pool of the theme's glow colour the app puts behind a full-body tutor
-// (tutor-avatar.css; the glow is --t-glow of its midnight and frost themes).
+// The page colours. Nothing is drawn behind the tutor, as in the app (tutor-avatar.css).
 const PAGE = light ? '#f5f7fb' : '#1d2230'
 const PAGE_RGB = light ? [245, 247, 251] : [29, 34, 48]
-const POOL = light ? 'rgba(31, 95, 209, 0.16)' : 'rgba(143, 194, 255, 0.38)'
 
 function writeStatus(state: Record<string, unknown>): void {
   const pre = document.getElementById('status')
@@ -102,9 +100,6 @@ async function main(): Promise<void> {
   canvas.style.height = `${height}px`
   document.body.style.background = PAGE
   if (light) document.body.style.color = '#333'
-  if (framing === 'full') {
-    canvas.style.background = `radial-gradient(ellipse 62% 55% at 50% 46%, ${POOL}, transparent 72%)`
-  }
   renderer.setPixelRatio(pixelRatio)
   // resize=1: start on a canvas of another size and shape, and take the asked size only once the
   // glow exists. That is the order the app works in, and it exercises the glow's own resize.
