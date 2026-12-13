@@ -23,6 +23,20 @@ description: Every source the KB cites, with the date read and its trust level
 ## Our own records [T]
 - tripo-models CLAUDE.md and .claude/skills (new-character, inspect-character, slim-and-export), characters/joe and characters/shard2 NOTES.md, STATUS.md, PROMPTS.md, characters/bakeoff RESULTS.md (rounds 1 and 2), learning_studio PRs #164 (Joe) and #169 (Shard rebuild). Source of the blender/, rigging/, export/, qa/ and tripo/ notes.
 
+## Game standards and engines [V unless marked]
+- Fab asset file format and structure requirements: https://dev.epicgames.com/documentation/en-us/fab/asset-file-format-and-structure-requirements-in-fab
+- Unreal 5.9: auto retargeting https://dev.epicgames.com/documentation/en-us/unreal-engine/auto-retargeting-in-unreal-engine ; skeletal mesh LODs https://dev.epicgames.com/documentation/en-us/unreal-engine/skeletal-mesh-lods-in-unreal-engine ; skeletal mesh rendering paths https://dev.epicgames.com/documentation/en-us/unreal-engine/skeletal-mesh-rendering-paths-in-unreal-engine
+- Unity 6 configuring the Avatar: https://docs.unity.com/en-us/engine/6000.7/manual/assets-and-media/asset-types/models/importing/configuringthe-avatar
+- Godot retargeting 3D skeletons (page exists, details not extracted): https://docs.godotengine.org/en/stable/tutorials/assets_pipeline/retargeting_3d_skeletons.html
+- Apple ARKit BlendShapeLocation (52 names): https://developer.apple.com/documentation/arkit/arfaceanchor/blendshapelocation
+- Android geometry optimisation: https://developer.android.com/games/optimize/geometry
+- CGTrader polygon count help: https://help.cgtrader.com/hc/en-us/articles/360015142757
+- Adobe Mixamo rigging help: https://helpx.adobe.com/creative-cloud/help/mixamo-rigging-animation.html
+
+## Blender add-ons (store pages, 2026-12-13)
+- Auto-Rig Pro https://superhivemarket.com/products/auto-rig-pro/faq ; Faceit https://superhivemarket.com/products/faceit ; SimpleBake https://superhivemarket.com/products/simplebake---simple-pbr-and-other-baking-in-blender-2 ; UVPackmaster 4 https://superhivemarket.com/products/uvpackmaster/ ; RetopoFlow 4 https://superhivemarket.com/products/retopoflow ; Zen UV https://www.artstation.com/marketplace/p/A33Ga/zen-uv-for-blender [V]
+- Add-on round-ups [C]: https://app.cinevva.com/guides/best-blender-addons-game-developers ; https://www.strayspark.studio/blog/top-blender-addons-game-developers-2026
+
 ## Community and press [C]
 - OpenArt, Nano Banana 3 prompt guide (suggested by Will): https://openart.ai/blog/nano-banana-3-prompt-guide/ . Sentence prompts, labelled parts, hex colours, positive phrasing, one change per edit; mentions depth/normal/segmentation outputs.
 - Atlabs, Ultimate Nano Banana 3 prompting guide (suggested by Will): https://www.atlabs.ai/fr/blog/ultimate-nano-banana-3-prompting-guide-2027 . Formula subject/setting/light/camera/details/mood; hex colours; quote text; 2 to 3 key details; layers for background/objects/text.

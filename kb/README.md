@@ -35,6 +35,10 @@ Every claim carries one:
 | `rigging/rig-and-clips.md` | Rigging (rigid vs weighted), the tutor clip contract, animation lessons. |
 | `export/web-and-app.md` | Export to a small web GLB and getting it into Learning Studio. |
 | `qa/checks.md` | What to check before calling a character done (check script, reviewer, budgets). |
+| `blender/addons.md` | What is installed in Blender 5.3, what each add-on is for, and what to buy next (prices). |
+| `game/standards.md` | Making a character game-ready: topology, retopo, UVs, PBR, baking, LODs, budgets per platform. |
+| `game/engines-and-rigs.md` | Export to Unreal, Unity, Godot; humanoid skeleton rules (Epic, Unity, Mixamo); ARKit 52 and visemes. |
+| `game/deliverables.md` | What buyers and Fab expect in a game character pack; listing facts; pre-sale checklist. |
 | `tripo/fallback.md` | Short note on Tripo, only if Meshy is unavailable. |
 | `tools_render_ortho.py` | Headless ortho renders of a GLB (front/left/back/right) without the Mac's Blender. |
 | `research/papers.md` | Papers behind the methods (layer decomposition, perception, multi-view to 3D). |
@@ -45,7 +49,7 @@ Every claim carries one:
 | `log/runs.jsonl`, `log/templates.jsonl` | The prompt log (all generations since the gorilla). |
 | `tests/` | Small experiments with their images and RESULTS.md. |
 
-Order of a character: `nb3/` (concept and views) -> `meshy/` (3D) -> `blender/` -> `rigging/` -> `export/` -> `qa/`. The toolchain notes (blender, rigging, export, qa) were mined from CLAUDE.md, the skills, Joe's and Shard2's NOTES/STATUS, the bake-off RESULTS and learning_studio PRs #164 and #169.
+Order of a character: `nb3/` (concept and views) -> `meshy/` (3D) -> `blender/` -> `rigging/` -> `export/` -> `qa/`. For game assets add `game/` after `meshy/` (it changes the Blender, rigging and export steps). The toolchain notes (blender, rigging, export, qa) were mined from CLAUDE.md, the skills, Joe's and Shard2's NOTES/STATUS, the bake-off RESULTS and learning_studio PRs #164 and #169.
 
 ## Run format (`log/runs.jsonl`)
 
