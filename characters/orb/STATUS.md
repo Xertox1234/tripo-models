@@ -1,5 +1,5 @@
 # orb status
-Stage: complete
+Stage: retired (replaced in Learning Studio by orb2, PR #174, 2026-12-13; Will, 2026-12-14)
 Next: none
 Waiting for: nothing
 Current file: export/orb_web.glb

@@ -14,7 +14,8 @@ Standard library only; git is optional (no git, no git checks). In a linked work
 git ignores (models, blends) are looked up in the main checkout too, since only it has them.
 
 What counts as drift:
-  - a folder with no STATUS.md (unless it has REFERENCE.md: a folder of reference material, not a character)
+  - a folder with no STATUS.md (unless it has REFERENCE.md: a folder of reference material, not a character);
+    a STATUS.md whose Stage: starts with "retired" or "reference" is skipped
   - Current file: names a file that is not there
   - a stage row says todo or doing, but that stage's output is on disk
     (1 concept/brief.md, 4 a model in gen/, 7 a rig .blend in work/, 10 a .glb in export/)
@@ -158,7 +159,7 @@ def check_character(folder: Path, root: Path, use_git: bool,
         return ["no STATUS.md (run the intake, or add REFERENCE.md if this folder is not a character)"], set(), {}
     header, rows, notes = parse_status(status.read_text(errors="replace"))
     stage_line = header.get("Stage", "")
-    if stage_line.lower().startswith("reference"):
+    if stage_line.lower().startswith(("reference", "retired")):
         return [], set(), header
 
     current = header.get("Current file", "").strip()
