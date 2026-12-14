@@ -21,6 +21,7 @@ From the repo root, with the repo venv (needs Python 3.11+ for tomllib; the Mac 
 .venv/bin/python scripts/stages/run.py NAME face                      # work/<file>_face.blend + <file>.layout.json (src: _clips.blend)
 .venv/bin/python scripts/stages/run.py NAME fit-export                # export/<file>_web_plain.glb at <= target_mb
 .venv/bin/python scripts/stages/run.py NAME export --ratio 0.7        # one fixed ratio, work/<file>_reduced.glb
+.venv/bin/python scripts/stages/run.py NAME glow --src B --out DIR    # re-tint the emission map of a built blend (+ --tint, --mix, --strength)
 ```
 
 Options: `--out DIR` writes there instead of work/ (use it for trial runs, e.g. `work/lib_test`),
@@ -38,7 +39,11 @@ Top: `prefix` (object names `<Prefix>Body`, `<Prefix>Rig`), `file`, `body_type`.
   `sharp_deg`, `texture`, `face_check` (fraction of front-facing normals that must face -Y),
   `weld_relative` (scale the weld distance with height), `[slim.glow]`: one colour rule
   (`value_min`, `sat_min`, `sat_max`, `blue_over_red_max`, `red_over_mingb_max`, `red_ge_green`)
-  or `any = [rule, ...]`, plus `strength`.
+  or `any = [rule, ...]`, plus `strength`. Optional `tint = "#RRGGBB"` (the brief's glow colour) and
+  `tint_mix` (0.85): Meshy paints glow pale, and with the app's ACES tone mapping a pale map at
+  strength 1.8 reads cream, pink or grey-blue on screen, so the map is pushed to the tint's hue with
+  its brightness pattern kept (`glowtint.py`). Without `tint` nothing changes. Judge glow colour on
+  the review sheet (the app's renderer), not the check's contact sheet, which clips at 1.8.
 - `[rig]` `weights` = `heat` or `voxel` (+ `voxel_size`, default 0.006; use voxel for Meshy meshes
   that self-intersect), `bones` (`side = true` makes .L/.R with `{s}`; `chain = n` makes n bones from
   head to tail, named with `{i}`), `fix` rules: `fade` (groups, axis z/y/x/absx, range, keep
