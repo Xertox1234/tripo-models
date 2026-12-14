@@ -1,0 +1,55 @@
+{
+ "decal_beast": {
+  "error": "AttributeError: 'Scene' object has no attribute 'gallery_settings'",
+  "trace": "Traceback (most recent call last):\n  File \"/private/tmp/claude-501/s/785305887242/scratchpad/addon_test/test_addons_gltf.py\", line 46, in step\n    R[name] = fn()\n              ~~^^\n  File \"/private/tmp/claude-501/s/785305887242/scratchpad/addon_test/test_addons_gltf.py\", line 66, in decal\n    gs = bpy.context.scene.gallery_settings\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: 'Scene' object has no attribute 'gallery_settings'\n"
+ },
+ "fluffy_maker": {
+  "new_objects": [
+   [
+    "Curves",
+    "CURVES"
+   ]
+  ],
+  "glb": {
+   "bytes": 70248,
+   "meshes": [
+    "Sphere"
+   ],
+   "nodes": [
+    "Curves",
+    "Sphere"
+   ],
+   "materials": [],
+   "images": 0,
+   "emissive": [],
+   "alpha": []
+  }
+ },
+ "cartoon_vfx": {
+  "error": "AttributeError: Calling operator \"bpy.ops.cartoon_vfx.add\" error, could not be found",
+  "trace": "Traceback (most recent call last):\n  File \"/private/tmp/claude-501/s/785305887242/scratchpad/addon_test/test_addons_gltf.py\", line 46, in step\n    R[name] = fn()\n              ~~^^\n  File \"/private/tmp/claude-501/s/785305887242/scratchpad/addon_test/test_addons_gltf.py\", line 103, in vfx\n    r = bpy.ops.cartoon_vfx.add(kind=\"FIRE\")\nAttributeError: Calling operator \"bpy.ops.cartoon_vfx.add\" error, could not be found\n"
+ },
+ "nd": {
+  "bevel": "error: Calling operator \"bpy.ops.nd.bevel\" error, could not be found",
+  "wn": "error: Calling operator \"bpy.ops.nd.wn\" error, could not be found",
+  "triangulate": "error: Calling operator \"bpy.ops.nd.triangulate\" error, could not be found",
+  "modifiers": [],
+  "tris_before_after": [
+   12,
+   6
+  ],
+  "glb": {
+   "bytes": 1728,
+   "meshes": [
+    "Cube"
+   ],
+   "nodes": [
+    "Cube"
+   ],
+   "materials": [],
+   "images": 0,
+   "emissive": [],
+   "alpha": []
+  }
+ }
+}

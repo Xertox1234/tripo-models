@@ -4,7 +4,7 @@ description: What is installed in Blender 5.3 on Will's Mac, what each is for, a
 ---
 # Blender add-ons
 
-Blender **5.3.0** on Will's Mac, config in `~/Library/Application Support/Blender/5.3/`. Inventory read headless and read-only on 2026-12-13. Prices from the stores on 2026-12-13; check before buying (Superhive runs 25% sales a few times a year [C]).
+Blender **5.3.0** on Will's Mac, config in `~/Library/Application Support/Blender/5.3/`. Inventory read headless and read-only on 2026-12-13, and again from the running Blender later that day (15 add-ons). Prices from the stores on 2026-12-13; check before buying (Superhive runs 25% sales a few times a year [C]).
 
 ## Installed
 | Add-on | Version | On? | Use in our pipeline | Evidence |
@@ -13,8 +13,18 @@ Blender **5.3.0** on Will's Mac, config in `~/Library/Application Support/Blende
 | Quad Remesher | 1.4.3 (legacy add-on, commercial licence) | yes | One-click quad retopology for deforming parts; guide with curves/density. Broke shading where shells overlap; lost to Decimate on rigid parts. | [T orb] |
 | Tripo Bridge | 1.1.0 | yes | Imports from Tripo Studio. Fallback only now. | [T] |
 | MCP (Blender Lab) | 1.0.3 (extension) | yes | Lets Claude drive the open Blender. | [T] |
-| ND (HugeMenace) | 2.2.1 (extension) | **no, installed but off** | Non-destructive hard-surface modelling (bevels, booleans, panels). Useful for hand-made robot parts, greebles, weapons/props for a pack. Enable in Preferences > Add-ons. Free. | [V blender.org extensions] |
-| Charge Open Movie Library | 1.0.0 | asset library | Hard-surface objects, materials, FX setups from Blender Studio's film; appears in the Asset Browser. Good kitbash material for props (check its licence, CC-BY [I]). | [V] |
+| ND (HugeMenace) | 2.2.1 (extension) | yes (on since 2026-12-13) | Non-destructive hard-surface modelling (bevels, booleans, panels). Useful for hand-made robot parts, greebles, weapons/props for a pack. Free. About half its tools are modal; booleans, weighted normals and triangulate work from a script with `'INVOKE_DEFAULT'` (addon-guide.md). | [V blender.org extensions] [T 2026-12-13] |
+| Charge Open Movie Library | 1.0.0 | remote asset library | Hard-surface objects, materials, FX setups from Blender Studio's film, streamed from `cdn.extensions.blender.org` into the Asset Browser; the local folder holds only its manifest. Licence **CC0** (manifest), so kitbash freely. | [V manifest 2026-12-13] |
+| Fabric Simulation (3DRedbox) | 1.0.0 (legacy add-on) | **off** | GPU cloth (NeDO solver). **Windows + NVIDIA CUDA only: cannot run on this Mac.** | [V README, code] |
+| Fluffy Maker | 1.0.3 (legacy add-on) | yes | Fur via Quick Fur + presets. Fur does not export to glTF. Renders only. | [T 2026-12-13] |
+| Decal Beast Free (Bala) | 1.0.1 (extension) | yes | Decals as shader projections from an empty; need a bake before export. No decals bundled. | [V code] |
+| Procedural Cartoon VFX (RUIDO VFX) | 1.0.0 (extension) | yes | 2D fire/smoke/explosion/rain/snow planes. glTF keeps only a flat emissive quad. Renders only. | [T 2026-12-13] |
+| ANOMALY (Lark Lab) | 1.0.0 (extension) | yes | Volumetric phenomena, Cycles only. Renders only. | [V Superhive] |
+| Signage Free (Bala) | 1.0.0 (extension) | yes | Shop signs; free edition cannot convert or export. | [V README] |
+| Lazy Select, Floaty, B Home Screen | 1.1.1, 1.0.0, 1.0.9 (extensions) | yes | Interface helpers for the person (Alt+Q selection, floating editors, home screen). | [V] |
+| Render Only Visible | 1.5.0 (extension) | off | F12 renders only what the viewport shows. | [V README] |
+
+**How to drive each of these (scriptable or modal, recipes, glTF survival):** `kb/blender/addon-guide.md`.
 Bundled and on: glTF 2.0 (5.3.43), FBX (5.15.0), BVH, SVG, UV Layout export, Pose Library, Cycles. Bundled but **off**: Rigify, **Node Wrangler** (turn it on: fast texture/material node setup for PBR work), Hydra Storm, VR preview.
 
 ## What a game-character pipeline still lacks

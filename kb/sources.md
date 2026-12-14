@@ -35,6 +35,7 @@ description: Every source the KB cites, with the date read and its trust level
 
 ## Blender add-ons (store pages, 2026-12-13)
 - Auto-Rig Pro https://superhivemarket.com/products/auto-rig-pro/faq ; Faceit https://superhivemarket.com/products/faceit ; SimpleBake https://superhivemarket.com/products/simplebake---simple-pbr-and-other-baking-in-blender-2 ; UVPackmaster 4 https://superhivemarket.com/products/uvpackmaster/ ; RetopoFlow 4 https://superhivemarket.com/products/retopoflow ; Zen UV https://www.artstation.com/marketplace/p/A33Ga/zen-uv-for-blender [V]
+- Installed add-ons, read 2026-12-13 for `blender/addon-guide.md`: each add-on's code, manifest and README under `~/Library/Application Support/Blender/5.3/` [V]; ANOMALY https://superhivemarket.com/products/anomaly-volumetric-light-phenomena ; Signage https://superhivemarket.com/products/signage ; ND docs https://docs.nd.hugemenace.co/ (JavaScript-rendered, not read) ; Fabric Simulation tutorial https://www.youtube.com/watch?v=yJmOP-DjGSM (frames and chapters via yt-dlp) [V]
 - Add-on round-ups [C]: https://app.cinevva.com/guides/best-blender-addons-game-developers ; https://www.strayspark.studio/blog/top-blender-addons-game-developers-2026
 
 ## Community and press [C]

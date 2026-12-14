@@ -37,6 +37,7 @@ Every claim carries one:
 | `export/web-and-app.md` | Export to a small web GLB and getting it into Learning Studio. |
 | `qa/checks.md` | What to check before calling a character done (check script, reviewer, budgets). |
 | `blender/addons.md` | What is installed in Blender 5.3, what each add-on is for, and what to buy next (prices). |
+| `blender/addon-guide.md` | Before using any add-on: can a script drive it, the recipe, what survives glTF, how to learn a new one (incl. YouTube tutorials). |
 | `game/standards.md` | Making a character game-ready: topology, retopo, UVs, PBR, baking, LODs, budgets per platform. |
 | `game/engines-and-rigs.md` | Export to Unreal, Unity, Godot; humanoid skeleton rules (Epic, Unity, Mixamo); ARKit 52 and visemes. |
 | `game/deliverables.md` | What buyers and Fab expect in a game character pack; listing facts; pre-sale checklist. |

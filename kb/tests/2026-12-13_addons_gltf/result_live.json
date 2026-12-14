@@ -1,0 +1,81 @@
+{
+ "decal_beast": {
+  "error": "TypeError: bpy_struct: item.attr = val: enum \"badge.png\" not found in ()",
+  "trace": "Traceback (most recent call last):\n  File \"<string>\", line 29, in run\n  File \"<string>\", line 41, in decal\nTypeError: bpy_struct: item.attr = val: enum \"badge.png\" not found in ()\n"
+ },
+ "cartoon_vfx": {
+  "op": [
+   "FINISHED"
+  ],
+  "obj": "Fire",
+  "type": "MESH",
+  "shader_nodes": [
+   "BSDF_TRANSPARENT",
+   "COMBXYZ",
+   "EMISSION",
+   "MATH",
+   "MIX_SHADER",
+   "OUTPUT_MATERIAL",
+   "SEPXYZ",
+   "TEX_COORD",
+   "TEX_NOISE",
+   "VALUE"
+  ],
+  "modifiers": [],
+  "glb": {
+   "bytes": 1268,
+   "meshes": [
+    "Fire"
+   ],
+   "nodes": [
+    "Fire"
+   ],
+   "materials": [
+    "Cartoon Fire"
+   ],
+   "images": 0,
+   "emissive": [
+    "Cartoon Fire"
+   ],
+   "basecolor_tex": [],
+   "alpha": []
+  }
+ },
+ "nd": {
+  "bevel": [
+   "PASS_THROUGH"
+  ],
+  "wn": [
+   "PASS_THROUGH"
+  ],
+  "triangulate": [
+   "PASS_THROUGH"
+  ],
+  "modifiers": [],
+  "eval_polys": 6,
+  "glb": {
+   "bytes": 1744,
+   "meshes": [
+    "Cube.002"
+   ],
+   "nodes": [
+    "Cube.002"
+   ],
+   "materials": [],
+   "images": 0,
+   "emissive": [],
+   "basecolor_tex": [],
+   "alpha": []
+  }
+ },
+ "signage": {
+  "add_sign_exec": [
+   "CANCELLED"
+  ],
+  "objects": []
+ },
+ "anomaly": {
+  "create": "error: Error: Unknown phenomenon\n",
+  "objects": []
+ }
+}
