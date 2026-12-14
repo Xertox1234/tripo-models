@@ -69,6 +69,22 @@ Will asked about entries on github.com/agmmnn/awesome-blender. Many entries ther
 
 Size note for baked wiggle: each extra animated bone adds roughly frames x 16-28 bytes per clip before key reduction [I]; tutors are already at ~0.96-0.98 MB, so bake only the bones that move and drop flat keys (glTF exporter animation optimisation). Zero-byte alternative: a small spring on those bones in the app (the "app additive layers" idea in kb/rigging/clip-templates.md).
 
+## AI-friendly candidates (researched 2026-12-13)
+"AI-friendly" means Claude can drive the add-on from a script and check the result, with no mouse. Concretely: documented operators that `execute` (or have a Python API), a way to tell when a long job is done, plain output (mesh, weights, images, actions) that survives glTF, and support for Blender 5.3 on macOS. Store pages read 2026-12-13; nothing here is tested yet. extensions.blender.org refuses automated fetches (403), so its listings are unread.
+
+| Add-on | Gap it fills | Script API? | Blender / Mac | Price | Verdict |
+|---|---|---|---|---|---|
+| **Voxel Heat Diffuse Skinning** (Mesh Online) | Weights on messy, non-watertight AI meshes (Shard2's ruff failure) | **Yes, documented**: `bpy.ops.wm.voxel_heat_diffuse_adaptive()`, `wm.iterative_bone_heat()`, `wm.auto_fusion()`, `wm.afu_populate_mask_bones(preset_type="ARP"|"Rigify")`; poll `scene.voxel_job_finished` / `boneheat_job_finished` / `fusion_job_finished`; settings such as `scene.voxel_resolution`. Calls a bundled C++ tool. Influence bones default 8 (set 4 for games). | 3.6-5.3, macOS 10.15+; needs 8 GB RAM | $30 indie | **Best fit. Buy first for bending bodies.** [V store page] |
+| RigMend | One-click humanoid rig for AI meshes (Meshy, Tripo), GLB export presets | Not stated (UI; "Rig Each Selected" batch) | 4.2-5.2 (tested 5.0, 5.2.2) | $24 | Check its operators after buying; humanoids only. [V] |
+| WeightMend | Auto weights that tolerate non-manifold meshes; max influences (default 4) | Not stated (N-panel, Ctrl+P menu entry, so probably an operator [I]) | 4.2-5.0 listed; **5.3 not listed** | $15 | Wait for 5.3 support. [V] |
+| WeightFix (Meshwright) | Finds and fixes weight faults: over 4 bones, not normalised, empty groups | Not stated (UI buttons) | 4.2-5.3 | $14.99 | Cheap QA step; we can also script these checks ourselves. [V] |
+| Atlas Bake | High-to-low bake, ORM packing ("glTF/Unreal use ORM") | Bakes in a headless subprocess, but **no public API** stated | 4.2-5.2, macOS (Metal) | $9 | Good UI tool; for Claude, Blender's own `bpy.ops.object.bake` is more direct. [V] |
+| Bake Manager | Queue of bake jobs, engine naming, JSON recipes | Not stated | 4.2-5.2, pure Python | $10 | Same verdict as Atlas Bake. [V] |
+| UVPackmaster 4 | Best packing | Embedded Python engine for custom packing logic; no bpy names stated | 2.93-5.3; GPU via CUDA/Vulkan, Mac path not stated | $55 | Only if Blender's Pack Islands falls short. [V] |
+| SimpleBake (buy-next #1) | Baking | **Unknown**: no API found | 5.0+ | $20 | Check for a script API before buying; if none, script `object.bake` ourselves. [C] |
+
+MCP bridges (blender-mcp, dcc-mcp-blender, BlenderMCP Pro and others) are not needed: the Blender Lab MCP already gives Claude full Python [T].
+
 ## Rules for add-ons in this repo
 - Scripts must not depend on a paid add-on silently: check `addon_utils.check(<module>)` and fail with a clear message.
 - Record each new add-on here (name, version, date, what it is for) when Will installs it, then mark its claims [T] once used.
