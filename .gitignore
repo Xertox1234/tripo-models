@@ -19,6 +19,10 @@ __pycache__/
 *.jpeg
 *.webp
 *.npy
+*.gif
+
+# Base64 copies of images made for API uploads
+*.b64
 
 # Built tutor viewer bundle (bash scripts/viewer/build.sh)
 scripts/viewer/viewer.js
