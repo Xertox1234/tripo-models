@@ -33,6 +33,7 @@ Every claim carries one:
 | `meshy/recipes.md` | Meshy request templates that worked. |
 | `blender/cleanup.md` | Cleaning a Meshy GLB in Blender (scale, facing, slimming, materials, glow). |
 | `rigging/rig-and-clips.md` | Rigging (rigid vs weighted), the tutor clip contract, animation lessons. |
+- `rigging/clip-templates.md`: research and design for clip templates by body type (stage 8).
 | `export/web-and-app.md` | Export to a small web GLB and getting it into Learning Studio. |
 | `qa/checks.md` | What to check before calling a character done (check script, reviewer, budgets). |
 | `blender/addons.md` | What is installed in Blender 5.3, what each add-on is for, and what to buy next (prices). |
