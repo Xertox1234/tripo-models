@@ -61,6 +61,10 @@ Announce each stage when it starts, in one line: "Stage 7, rig: using rig-charac
   and runs the check and the `model-reviewer` again. It sets the row back to `done` once the
   reviewer passes. A `reopened` row belongs to the stage named in it: Entry checks stop only on
   `todo` and `doing`, so a session resumed mid-way returns to that stage, not to the reopened one.
+- **Drift section:** when the session-start context has a `## Drift` section (from
+  `scripts/status_check.py`), tell the person what it lists before routing any character it names,
+  and fix the STATUS.md from the evidence only with their yes. Run the check with `--prs` before
+  writing "PR open" or "waiting for merge" in a STATUS.md, and again at every stage's Exit.
 - **Disagreement:** when STATUS.md and the folders disagree (for example `Current file:` names a
   file that does not exist, or a `done` stage has no output), say so to the person before
   continuing. Do not guess which one is right.
