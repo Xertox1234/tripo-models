@@ -24,6 +24,7 @@ The inventory and buying advice are in `kb/blender/addons.md`. This note says **
 | Add-on | Script can drive it? | Survives glTF? | For the character pipeline? |
 |---|---|---|---|
 | Auto-Rig Pro | Yes (operators) | Yes (armature, actions) | Yes, stage 7 for bending bodies. See `rigging/rig-and-clips.md`. |
+| Moveset Free | Yes, all execute (after a manual bone map) [T] | Yes (baked Actions) [T] | Extra clips for humanoid tutors (stage 8 extras), not the standard seven. |
 | Quad Remesher | Yes | Yes (mesh) | Yes, stage 6 for deforming parts. Quirk: output unparented, copy `matrix_world`. |
 | Tripo Bridge | Partly (WebSocket from Tripo Studio) | n/a | Fallback import only. |
 | ND | **Partly**: 23 execute, 10 invoke-only (scriptable), 28 modal [T] | Modifiers apply on export; hide or delete cutters | Props and hard-surface parts. |
@@ -36,6 +37,16 @@ The inventory and buying advice are in `kb/blender/addons.md`. This note says **
 | Lazy Select, Floaty, B Home Screen, Render Only Visible | UI helpers | n/a | No; they are for the person at the keyboard. |
 
 ## Character tools
+
+### Moveset Free 1.3.14 (installed 2026-12-13, `bl_ext.user_default.moveset`)
+Procedural animation library for humanoid rigs. Every button is an execute operator. Tested on Joe [T] (`kb/tests/2026-12-13_moveset_joe/`):
+1. Select the armature, make it active, then call `bpy.ops.gait.map_guess()` and `bpy.ops.gait.map_use(on=True)`. **Don't skip this:** its auto-detect calls our `upper_arm.L` / `thigh.L` rigs "rigify" and would use the wrong map.
+2. `bpy.ops.gait.create()`.
+3. `bpy.ops.gait.anim_add(item="act|fist_pump")` (or `pack|emotes`, `pack|dance`…). `lib_anim_items` lists the ids: loco, jumps, emotes, dance, fight, and brisk/weary/drunk manners.
+4. `bpy.ops.gait.bake_one()` bakes the current `scene.gait.mode` to an Action named after it (`idle_normal`, `walk_normal`, `fist_pump`). `gait.bake()` bakes everything.
+5. `bpy.ops.gait.export_anim(filepath=..., fmt="GLB")` exports the rig, its meshes and every Action on it. Rename clips before export; then run `optimize.sh` as usual.
+
+It does not make the seven standard clips (no wave, nod, think, point). Use it for extras, and pick emotes that don't need finger bones (peace_sign and heart_hands fail on Joe).
 
 ### Auto-Rig Pro, Quad Remesher, Tripo Bridge
 Covered where they are used: `rigging/rig-and-clips.md` (ARP, Remap retargeting), `blender/cleanup.md` (Quad Remesher vs Decimate), `tripo/fallback.md`. The project `CLAUDE.md` names all three.
