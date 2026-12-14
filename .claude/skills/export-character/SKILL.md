@@ -70,9 +70,12 @@ Set `Waiting for: review sheet and hand-over`. Show `review_sheet.png`, the numb
 2. **Hand-over:**
 - **Replace in Learning Studio:** back up `~/projects/learning_studio/frontend/src/assets/tutor/robot.glb` and `robot.layout.json` first (copy each to `<file>.bak-<date>` beside it, and say where), then copy the web GLB and layout over them;
 - **Stage on U34Bolt:** check the drive is mounted (`[ "$(df -P /Volumes/U34Bolt 2>/dev/null | awk 'NR==2{print $6}')" = /Volumes/U34Bolt ]`), then copy both into `/Volumes/U34Bolt/learning_studio/<name>/`;
+- **Pull request in Learning Studio** (only when the person asks for it): the files on a branch in a learning_studio worktree, with `review_sheet.png`, the numbers and the reviewer's verdict in the PR description;
 - **Hold it:** copy nothing.
 
-Include the meshopt choice from stage 12 step 5 when it applies. The glow strength goes into the character's kit in Learning Studio's `avatarScene.ts` (`bloom: { strength, radius: 0.4, face: 0.5 }`) and its guard test in `tutorBloom.test.ts`, as in learning_studio PR #177. Never commit in learning_studio; say what changed there so the person can commit it themselves. Stage 12 is done once they have chosen and the copy is made, or they have said to hold it. Record the choice and the date.
+**A merge is the approval (Will, 2026-12-14).** When the hand-over is a pull request and the person merges it before answering question 1, that merge is their approval of the clips, face and glow as shown in the PR. Check it with `gh pr view <N> --json state,mergedAt,mergedBy` (or `python3 scripts/status_check.py --prs`), then record in rows 8, 9 and 12 `approved by merging PR #<N>, <merge date>` plus the glow strength the PR set, and finish the Exit. Until it is merged or answered, keep `Waiting for: review sheet approval or the merge of PR #<N>`. A PR closed without merging is not an approval: ask again.
+
+Include the meshopt choice from stage 12 step 5 when it applies. The glow strength goes into the character's kit in Learning Studio's `avatarScene.ts` (`bloom: { strength, radius: 0.4, face: 0.5 }`) and its guard test in `tutorBloom.test.ts`, as in learning_studio PR #177. Never commit in learning_studio unless the person chose the pull request (then only on its own branch, never on main); otherwise say what changed there so the person can commit it themselves. Stage 12 is done once they have chosen and the copy is made, or they have said to hold it. Record the choice and the date.
 
 ## Exit
 
