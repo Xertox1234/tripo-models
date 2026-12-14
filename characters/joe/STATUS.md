@@ -1,6 +1,6 @@
 # joe status
 Stage: complete
-Next: none (PR #164 open)
+Next: none (learning_studio PR #164 merged 2026-12-13)
 Waiting for: nothing
 Current file: export/joe_web_plain.glb
 

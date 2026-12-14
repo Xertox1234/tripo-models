@@ -1,6 +1,6 @@
 # shard2 status (Shard rebuild to Joe's standard)
-Stage: 12 viewer
-Next: done. Merged to learning_studio main 2026-12-13 (PR #169)
+Stage: complete
+Next: none (learning_studio PR #169 merged 2026-12-13)
 Waiting for: nothing
 Current file: export/shard_web_plain.glb (app copy export/app/)
 
