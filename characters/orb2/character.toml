@@ -1,0 +1,65 @@
+# Orb (rebuild, orb2), chibi robot kid with backpack rockets: config for the shared stage library.
+prefix = "Orb"
+file = "orb"
+body_type = "biped"
+
+[slim]
+source = "work/v1.glb"
+height = 1.0            # the live Orb's app views assume about a metre
+mirror = "-X"
+sharp_deg = 20
+texture = 1024
+face_check = 0.75
+[slim.glow]             # crimson seams, nodes, rim, ear-disc rings, chest node, rocket vents
+value_min = 0.45
+sat_min = 0.45
+blue_over_red_max = 0.6
+red_ge_green = true
+strength = 2.0
+
+[rig]
+template = "biped"           # template lands within ~2.5% of height
+weights = "voxel"       # Meshy mesh; heat failed on Shard2 and Alto2
+voxel_size = 0.006
+bones = [
+  { name = "root",  head = [0, 0, 0],          tail = [0, 0.15, 0] },
+  { name = "hips",  head = [0, 0.0, 0.20],     tail = [0, 0.0, 0.30] , parent = "root" },
+  { name = "spine", head = [0, 0.0, 0.30],     tail = [0, 0.0, 0.42],  parent = "hips",  connect = true },
+  { name = "chest", head = [0, 0.0, 0.42],     tail = [0, 0.0, 0.53],  parent = "spine", connect = true },
+  { name = "neck",  head = [0, 0.0, 0.53],     tail = [0, 0.0, 0.58],  parent = "chest", connect = true },
+  { name = "head",  head = [0, 0.0, 0.58],     tail = [0, 0.0, 0.95],  parent = "neck",  connect = true },
+  { name = "shoulder.{s}",  side = true, head = [0.06, 0.01, 0.50],   tail = [0.17, 0.01, 0.50],   parent = "chest" },
+  { name = "upper_arm.{s}", side = true, head = [0.17, 0.01, 0.50],   tail = [0.225, 0.01, 0.40],  parent = "shoulder.{s}",  connect = true },
+  { name = "forearm.{s}",   side = true, head = [0.225, 0.01, 0.40],  tail = [0.29, -0.03, 0.30],  parent = "upper_arm.{s}", connect = true },
+  { name = "hand.{s}",      side = true, head = [0.29, -0.03, 0.30],  tail = [0.335, -0.05, 0.235], parent = "forearm.{s}",   connect = true },
+  { name = "thigh.{s}",     side = true, head = [0.10, 0.0, 0.20],    tail = [0.11, 0.0, 0.12],    parent = "hips" },
+  { name = "shin.{s}",      side = true, head = [0.11, 0.0, 0.12],    tail = [0.12, 0.0, 0.06],    parent = "thigh.{s}", connect = true },
+  { name = "foot.{s}",      side = true, head = [0.12, 0.0, 0.06],    tail = [0.12, -0.13, 0.02],  parent = "shin.{s}",  connect = true },
+]
+fix = [
+  # short legs: they own nothing above the crotch
+  { kind = "fade", groups = ["thigh.*", "shin.*", "foot.*"], axis = "z", range = [0.19, 0.24], keep = "below", to = "hips" },
+  # the helmet is rigid: everything above the neck ring belongs to the head
+  { kind = "take", group = "head", z = [0.575, 1.1], absx = [0.0, 1.0] },
+]
+
+[face]
+centre = [0.0, 0.755]
+half = [0.178, 0.118]
+n = 2.8
+gap = 0.002
+eyes = [0.08, 0.76, 0.001]    # blank plate: tiny sockets change nothing
+layout = { eye_u = 0.30, eye_v = 0.55, eye_rv = 0.22 }
+weights = "head"
+
+[export]
+target_mb = 0.98
+quantize_normal = 8
+
+[clips]
+template = "biped_chibi"
+extras = ["cheer", "spin", "no"]
+
+[review]
+app = "orb"            # the app character key: its camera views
+strengths = [0, 0.4, 0.8]

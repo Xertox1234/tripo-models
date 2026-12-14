@@ -1,0 +1,182 @@
+{
+  "model": "/Users/williamtower/projects/tripo-models/characters/orb2/export/orb_web_plain.glb",
+  "blender": "5.3.0",
+  "summary": {
+    "triangles": 20576,
+    "stray_objects": [],
+    "mesh_objects": 2,
+    "armatures": 1,
+    "bones": 20,
+    "actions": 10,
+    "shape_keys": [],
+    "materials": 2,
+    "textures": 2,
+    "symmetry_score": 1.0
+  },
+  "dimensions_m": {
+    "width_x": 0.729,
+    "depth_y": 0.467,
+    "height_z": 1.0,
+    "min": [
+      -0.364,
+      -0.237,
+      0.0
+    ],
+    "max": [
+      0.364,
+      0.231,
+      1.0
+    ]
+  },
+  "budgets": {
+    "triangles": {
+      "value": 20576,
+      "max": 30000,
+      "ok": true
+    },
+    "largest_texture": {
+      "value": 1024,
+      "max": 1024,
+      "ok": true
+    },
+    "bones": {
+      "value": 20,
+      "max": 60,
+      "ok": true
+    },
+    "file_mb": {
+      "value": 0.98,
+      "max": 1.0,
+      "ok": true
+    }
+  },
+  "all_budgets_ok": true,
+  "learning_studio": {
+    "standard_clips_missing": [],
+    "face": "screen",
+    "face_screen_material": true,
+    "face_screen_uvs": true,
+    "layout_file": "/Users/williamtower/projects/tripo-models/characters/orb2/export/orb.layout.json",
+    "face_ok": true,
+    "app_ready": true
+  },
+  "warnings": [],
+  "objects": [
+    {
+      "name": "OrbBody",
+      "tris": 18914,
+      "faces": 18914,
+      "quads": 0,
+      "ngons": 0,
+      "verts": 22053,
+      "non_manifold_edges": 0,
+      "open_boundary_edges": 20254,
+      "loose_verts": 0,
+      "materials": [
+        "OrbBody"
+      ],
+      "shape_keys": [],
+      "max_bone_influences": 4,
+      "verts_over_4_influences": 0,
+      "unapplied_transform": false
+    },
+    {
+      "name": "FaceScreen",
+      "tris": 1662,
+      "faces": 1662,
+      "quads": 0,
+      "ngons": 0,
+      "verts": 868,
+      "non_manifold_edges": 0,
+      "open_boundary_edges": 72,
+      "loose_verts": 0,
+      "materials": [
+        "FaceScreen"
+      ],
+      "shape_keys": [],
+      "max_bone_influences": 1,
+      "verts_over_4_influences": 0,
+      "unapplied_transform": false
+    }
+  ],
+  "textures": [
+    {
+      "name": "OrbBase",
+      "size": [
+        1024,
+        1024
+      ],
+      "packed": true
+    },
+    {
+      "name": "OrbEmissive",
+      "size": [
+        1024,
+        1024
+      ],
+      "packed": true
+    }
+  ],
+  "actions": [
+    {
+      "name": "cheer",
+      "start": 1,
+      "end": 56,
+      "frames": 56
+    },
+    {
+      "name": "happy_hop",
+      "start": 1,
+      "end": 38,
+      "frames": 38
+    },
+    {
+      "name": "idle",
+      "start": 1,
+      "end": 205,
+      "frames": 205
+    },
+    {
+      "name": "no",
+      "start": 1,
+      "end": 38,
+      "frames": 38
+    },
+    {
+      "name": "nod",
+      "start": 1,
+      "end": 34,
+      "frames": 34
+    },
+    {
+      "name": "point",
+      "start": 1,
+      "end": 60,
+      "frames": 60
+    },
+    {
+      "name": "spin",
+      "start": 1,
+      "end": 56,
+      "frames": 56
+    },
+    {
+      "name": "think",
+      "start": 1,
+      "end": 78,
+      "frames": 78
+    },
+    {
+      "name": "turn_point_up",
+      "start": 1,
+      "end": 78,
+      "frames": 78
+    },
+    {
+      "name": "wave",
+      "start": 1,
+      "end": 64,
+      "frames": 64
+    }
+  ]
+}
