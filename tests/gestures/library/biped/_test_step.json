@@ -1,0 +1,4 @@
+{"name": "_test_step", "body": "biped", "kind": "authored", "loop": false, "fps": 24,
+ "poses": {},
+ "keys": [{"frame": 1, "pose": null, "root": [0, 0, 0]}, {"frame": 10, "pose": null, "root": [0, 0, 0]}],
+ "limbs": {"leg": [{"frame": 1, "weight": 1, "offset": [0, 0, 0]}, {"frame": 10, "weight": 1, "offset": [0, 0, 0.3]}]}}

@@ -1,0 +1,4 @@
+{"name": "_test_hop30", "body": "biped", "kind": "authored", "loop": false, "fps": 30,
+ "poses": {"up": {"head": [-10, 0, 0]}},
+ "keys": [{"frame": 1, "pose": null, "root": [0, 0, 0]}, {"frame": 15, "pose": "up", "root": [0, 0, 0.1]},
+          {"frame": 30, "pose": null, "root": [0, 0, 0]}]}

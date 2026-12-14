@@ -1,0 +1,6 @@
+{"name": "_test_hop", "body": "quadruped", "kind": "authored", "loop": false, "fps": 24,
+ "poses": {},
+ "keys": [{"frame": 1, "pose": null, "root": [0, 0, 0]}, {"frame": 8, "pose": null, "root": [0, 0, -0.05]},
+          {"frame": 16, "pose": null, "root": [0, 0, 0]}],
+ "limbs": {"front": [{"frame": 1, "weight": 1, "offset": [0, 0, 0]}, {"frame": 16, "weight": 1, "offset": [0, 0, 0]}],
+           "back": [{"frame": 1, "weight": 1, "offset": [0, 0, 0]}, {"frame": 16, "weight": 1, "offset": [0, 0, 0]}]}}

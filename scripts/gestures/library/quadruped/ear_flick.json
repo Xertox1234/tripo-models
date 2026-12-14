@@ -1,0 +1,14 @@
+{
+ "name": "ear_flick", "body": "quadruped", "kind": "authored", "loop": false, "fps": 24,
+ "poses": {
+  "flick": {"head": [-0.4734, 7.1955, -3.6353], "ear.R": [[-39.944, 0.1749, -6.2917], [-18.0249, -6.2259, -5.1742]]},
+  "flick_b": {"head": [-0.1021, 3.1046, -1.8333], "ear.R": [[8.3918, -1.9, 2.3059], [0.0, 0.0, 0.0]]}
+ },
+ "keys": [
+  {"frame": 1, "pose": null, "root": [0.0, 0.0, 0.0]},
+  {"frame": 5, "pose": "flick", "root": [0.0, 0.0, 0.0]},
+  {"frame": 9, "pose": "flick_b", "root": [0.0, 0.0, 0.0]},
+  {"frame": 13, "pose": "flick", "root": [0.0, 0.0, 0.0]},
+  {"frame": 20, "pose": null, "root": [0.0, 0.0, 0.0]}
+ ]
+}

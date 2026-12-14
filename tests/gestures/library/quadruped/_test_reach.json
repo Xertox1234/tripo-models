@@ -1,0 +1,6 @@
+{"name": "_test_reach", "body": "quadruped", "kind": "authored", "loop": false, "fps": 24,
+ "poses": {"look": {"head": [10, 0, 0]}},
+ "keys": [{"frame": 1, "pose": null, "root": [0, 0, 0]}, {"frame": 10, "pose": "look", "root": [0, 0, 0]},
+          {"frame": 20, "pose": null, "root": [0, 0, 0]}],
+ "limbs": {"front": [{"frame": 1, "weight": 1, "offset": [0, 0, 0]}, {"frame": 10, "weight": 1, "offset": [0.05, -0.3, 0.1]},
+                     {"frame": 20, "weight": 1, "offset": [0, 0, 0]}]}}

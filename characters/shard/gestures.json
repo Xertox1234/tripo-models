@@ -1,0 +1,25 @@
+{
+ "character": "shard",
+ "body": "quadruped",
+ "rig": "ShardRig",
+ "about": "Shard's profile for the gesture library (scripts/gestures). Her gestures were copied into the quadruped library from work/make_clips.py, which stays the source of truth for her finished files; this profile exists to prove the engine rebuilds her clips (tests/proof_gestures_roundtrip.sh).",
+ "bones": {
+  "root": "root", "hips": "hips", "spine": "spine", "chest": "chest", "neck": "neck", "head": "head",
+  "tail": ["tail_01", "tail_02", "tail_03", "tail_04", "tail_05", "tail_06"],
+  "ear.L": ["ear_01.L", "ear_02.L"], "ear.R": ["ear_01.R", "ear_02.R"],
+  "upper_arm.L": "upper_arm.L", "forearm.L": "forearm.L", "front_paw.L": "front_paw.L",
+  "upper_arm.R": "upper_arm.R", "forearm.R": "forearm.R", "front_paw.R": "front_paw.R",
+  "thigh.L": "thigh.L", "shin.L": "shin.L", "hock.L": "hock.L", "back_paw.L": "back_paw.L",
+  "thigh.R": "thigh.R", "shin.R": "shin.R", "hock.R": "hock.R", "back_paw.R": "back_paw.R"
+ },
+ "scale": {"all": 1.0},
+ "pole": {
+  "front": {"angle": 90, "offset": [0, 0.89766, 0]},
+  "back": {"angle": -90, "offset": [0, -1.00652, 0]}
+ },
+ "clips": {
+  "idle": "idle", "wave": "wave", "think": "think", "point": "point", "nod": "nod",
+  "happy_hop": "happy_hop", "turn_point_up": "turn_point_up",
+  "tail_swirl": "tail_swirl", "curl_rest": "curl_rest", "sit_listen": "sit_listen", "ear_flick": "ear_flick"
+ }
+}
