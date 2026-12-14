@@ -1,7 +1,7 @@
 # orb2 status (Orb rebuild to Joe's standard)
-Stage: 11 check
-Next: model-reviewer on export/orb_web_plain.glb (never run), then Will's recorded yes to clips, face and glow
-Waiting for: reviewer PASS; Will's approval of clips and face is not recorded (the model is already live: learning_studio PR #174 merged 2026-12-13)
+Stage: 12 viewer
+Next: record Will's yes to clips, face and glow on inspect/review_sheet.png (the current export; clips_overview.jpg and face_sheet.jpg show the pre-slim mesh)
+Waiting for: Will's approval of clips, face and glow (the model is already live: learning_studio PR #174 merged 2026-12-13)
 Current file: export/orb_web_plain.glb
 
 | # | Stage      | Skill             | State | Approved / note |
@@ -16,5 +16,5 @@ Current file: export/orb_web_plain.glb
 | 8 | Clips      | animate-clips     | done  | 7 standard + cheer, spin, no (work/make_clips.py); inspect/clips_overview.jpg, inspect/review_sheet.png; approval not recorded |
 | 9 | Face       | add-face          | done  | FaceScreen superellipse, rigid on head; export/orb.layout.json (eyeU .30, eyeV .55); inspect/face_sheet.jpg; approval not recorded |
 |10 | Export     | export-character  | done  | fit-export ratio 0.716 -> export/orb_web_plain.glb 0.965 MB (965,436 B), 20,006 tris; app copy export/app/ (orb.glb + 2 webp); portrait export/orb-portrait.webp |
-|11 | Check      | export-character  | doing | inspect/web/report.json: app_ready, face_ok, no standard clips missing, symmetry 1.0; reviewer not run (remote session) |
+|11 | Check      | export-character  | done  | export/inspect/orb_web_plain/report.json: 20,006 tris, 0.97 MB, 1,024 px, 20 bones, 10 clips, app_ready, face_ok, symmetry 1.0; reviewer PASS 2026-12-14 (notes: rockets nearly vanish in side view after the rear slim; FaceScreen 1,662 tris; glow hazy at 0.8 on the light page; inspect/web/ is the pre-slim check) |
 |12 | Viewer     | export-character  | done  | review sheet inspect/review_sheet.png; replaced the `orb` tutor in Learning Studio, PR #174 merged 2026-12-13 |
