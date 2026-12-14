@@ -15,7 +15,7 @@ Best: `orb2.r1.sheet1` (picked, best character so far). Templates `sys.turnaroun
  "positivePrompt":"<template tpl.sheet4.shard2 with {VARIANT}>"}
 ```
 - Biped: 2048x1024 per 3 views or wider for 4 (each view ~512 to 680 px wide). Quadruped: 2048x768 per 4 views.
-- Two or three references, each with one narrow role (the first: Joe front as quality standard), plus a named leak list. Variant paragraphs lead with silhouette differences and build from simple named parts.
+- Two or three references, each with one narrow role, plus a named leak list. Best image 1 (2026-12-13): a clean ortho render of a Meshy model in the target finish, passed by URL, as the finish and render style ref ("render this sheet the same way, with no drawn outlines"). This removes the drawn-outline look (`nb3ab.C_render_ref`). Before that, image 1 was Joe's front view as the quality standard. Variant paragraphs lead with silhouette differences and build from simple named parts.
 
 ## 2. Split a sheet into single views (stage 3)
 From `joe.r2.split1_front`, `shard2.r5.split_*`. 1536x1536 PNG, default thinking, reference = the sheet. Prompt template `tpl.split4.shard2` (`{VIEW}`, `{EXTRA}`). About $0.06 each. Regenerate instead of cropping: Meshy accepts only images made on Runware.
