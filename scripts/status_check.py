@@ -185,11 +185,15 @@ def check_character(folder: Path, root: Path, use_git: bool,
             problems.append(f"not committed: {', '.join(parts)} file(s) in {rel.as_posix()}/")
 
     prs: set[int] = set()
+    settled: set[int] = set()  # PRs some header line already calls merged or closed
     for key in ("Stage", "Next", "Waiting for"):
         value = header.get(key, "")
+        found = {int(n) for n in PR_REF.findall(value)}
         if re.search(r"\b(merged|closed)\b", value, re.I):
-            continue  # the line already says the PR is done
-        prs |= {int(n) for n in PR_REF.findall(value)}
+            settled |= found
+        else:
+            prs |= found
+    prs -= settled
     return problems, prs, header
 
 
