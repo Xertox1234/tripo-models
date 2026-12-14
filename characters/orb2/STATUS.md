@@ -1,20 +1,20 @@
-# orb2 status
-Stage: 1 brief
-Next: character-brief
-Waiting for: nothing
-Current file: none
+# orb2 status (Orb rebuild to Joe's standard)
+Stage: 11 check
+Next: model-reviewer on export/orb_web_plain.glb (never run), then Will's recorded yes to clips, face and glow
+Waiting for: reviewer PASS; Will's approval of clips and face is not recorded (the model is already live: learning_studio PR #174 merged 2026-12-13)
+Current file: export/orb_web_plain.glb
 
 | # | Stage      | Skill             | State | Approved / note |
 |---|------------|-------------------|-------|-----------------|
-| 1 | Brief      | character-brief   | todo  |                 |
-| 2 | Concept    | new-character     | todo  |                 |
-| 3 | Turnaround | new-character     | todo  |                 |
-| 4 | Generate   | new-character     | todo  |                 |
-| 5 | Check      | inspect-character | todo  |                 |
-| 6 | Clean up   | slim-mesh         | todo  |                 |
-| 7 | Rig        | rig-character     | todo  |                 |
-| 8 | Clips      | animate-clips     | todo  |                 |
-| 9 | Face       | add-face          | todo  |                 |
-|10 | Export     | export-character  | todo  |                 |
-|11 | Check      | export-character  | todo  |                 |
-|12 | Viewer     | export-character  | todo  |                 |
+| 1 | Brief      | character-brief   | done  | concept/brief.md approved 2026-12-13 (Will answered the interview: dark red glow, legs, keep only the chibi build) |
+| 2 | Concept    | new-character     | done  | NB3 4-view sheets (runs orb2.r1.* to r3.*); Will picked sheet 1 with the rockets from sheet 2, 2026-12-13 -> concept/chosen_rockets.png |
+| 3 | Turnaround | new-character     | done  | NB3 splits front/left/back + blank-visor edits (orb2.r3.*) -> views/; no separate approval recorded |
+| 4 | Generate   | new-character     | done  | 2 Meshy 7.5 N1 runs (orb2.r4.*); Will picked A (pose none) over B (a-pose, half-open fingers) 2026-12-13 -> gen/a_posenone.glb; inspect/gen/meshy_compare.jpg |
+| 5 | Check      | inspect-character | done  | inspect/gen (renders of both variants); no reviewer verdict recorded |
+| 6 | Clean up   | slim-mesh         | done  | 1.0 m, mirrored -X (error 0.30%), crimson glow 3.5% of texture; rear slimmed (work/slim_rear.py, Will: "perfect in every way") 2026-12-13; inspect/rear_compare.jpg |
+| 7 | Rig        | rig-character     | done  | OrbRig 19 deform bones + root from character.toml (shared stage library); helmet rigid on head; inspect/rig/ |
+| 8 | Clips      | animate-clips     | done  | 7 standard + cheer, spin, no (work/make_clips.py); inspect/clips_overview.jpg, inspect/review_sheet.png; approval not recorded |
+| 9 | Face       | add-face          | done  | FaceScreen superellipse, rigid on head; export/orb.layout.json (eyeU .30, eyeV .55); inspect/face_sheet.jpg; approval not recorded |
+|10 | Export     | export-character  | done  | fit-export ratio 0.716 -> export/orb_web_plain.glb 0.965 MB (965,436 B), 20,006 tris; app copy export/app/ (orb.glb + 2 webp); portrait export/orb-portrait.webp |
+|11 | Check      | export-character  | doing | inspect/web/report.json: app_ready, face_ok, no standard clips missing, symmetry 1.0; reviewer not run (remote session) |
+|12 | Viewer     | export-character  | done  | review sheet inspect/review_sheet.png; replaced the `orb` tutor in Learning Studio, PR #174 merged 2026-12-13 |
