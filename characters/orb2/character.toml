@@ -16,6 +16,9 @@ sat_min = 0.45
 blue_over_red_max = 0.6
 red_ge_green = true
 strength = 2.0
+tint = "#C41E3A"          # the brief's glow colour; pushed past it for the app's tone mapping (Will, 2026-12-14)
+tint_mix = 1.0
+tint_push = 2.0
 
 [rig]
 template = "biped"           # template lands within ~2.5% of height

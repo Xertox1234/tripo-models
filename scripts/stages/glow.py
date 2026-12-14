@@ -1,6 +1,6 @@
 """Glow stage: re-tint the emission map of an already-built blend (see glowtint.py).
 
-  .venv/bin/python scripts/stages/run.py NAME glow [--src BLEND] [--out DIR] [--tint #RRGGBB] [--mix 0.85] [--strength S]
+  .venv/bin/python scripts/stages/run.py NAME glow [--src BLEND] [--out DIR] [--tint #RRGGBB] [--mix 0.85] [--push 1.0] [--strength S]
 
 Opens --src (default work/<file>_face.blend), recolours the image <Prefix>Emissive with
 [slim.glow] tint / tint_mix (or --tint / --mix), sets the body's emission strength to
@@ -20,7 +20,7 @@ from common import Ctx, log  # noqa: E402
 from glowtint import tint  # noqa: E402
 
 ctx = Ctx([("--src", {"default": None}), ("--tint", {"default": None}), ("--mix", {"type": float, "default": None}),
-           ("--strength", {"type": float, "default": None})])
+           ("--strength", {"type": float, "default": None}), ("--push", {"type": float, "default": None})])
 src = Path(ctx.args.src) if ctx.args.src else ctx.dir / "work" / f"{ctx.file}_face.blend"
 bpy.ops.wm.open_mainfile(filepath=str(src))
 
@@ -37,7 +37,8 @@ if old is None:
 size = cast(tuple[int, int], tuple(old.size))
 w, h = size
 px = np.array(old.pixels[:], dtype=np.float32).reshape(h, w, 4)
-new_rgb = tint(px[..., :3], cast(str, target), mix)
+push = ctx.args.push if ctx.args.push is not None else float(g.get("tint_push", 1.0))
+new_rgb = tint(px[..., :3], cast(str, target), mix, push)
 px[..., :3] = new_rgb
 old.name = f"{P}Emissive_painted"
 emi = bpy.data.images.new(f"{P}Emissive", w, h, alpha=False)
@@ -62,7 +63,7 @@ if strength is not None:
     bsdf = next(n for n in nt.nodes if n.bl_idname == "ShaderNodeBsdfPrincipled")
     sock = cast(bpy.types.NodeSocketFloat, bsdf.inputs["Emission Strength"])
     sock.default_value = float(strength)
-log("glow", f"tinted {P}Emissive toward {target} (mix {mix}), {users} node(s); emission strength {strength}")
+log("glow", f"tinted {P}Emissive toward {target} (mix {mix}, push {push}), {users} node(s); emission strength {strength}")
 out = ctx.out("face.blend")
 bpy.ops.wm.save_as_mainfile(filepath=str(out))
 log("glow", "saved", out)

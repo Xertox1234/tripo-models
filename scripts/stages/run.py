@@ -5,7 +5,7 @@
       rig takes [--template biped|quadruped] (bones from landmarks); clips takes [--template T] [--check-only]
   .venv/bin/python scripts/stages/run.py NAME fit-export [--out DIR] [--src BLEND] [--target-mb 0.98]
   .venv/bin/python scripts/stages/run.py NAME review [--src GLB] [--out DIR]
-  .venv/bin/python scripts/stages/run.py NAME glow [--src BLEND] [--out DIR] [--tint #RRGGBB] [--mix M] [--strength S]
+  .venv/bin/python scripts/stages/run.py NAME glow [--src BLEND] [--out DIR] [--tint #RRGGBB] [--mix M] [--push P] [--strength S]
 
 review draws one sheet (bloom at [review] strengths on dark and light pages, every face, every clip)
 with the app's own tutor code in headless Chrome: inspect/review_sheet.png. [review] app = the app's
@@ -55,6 +55,7 @@ def main() -> None:
     ap.add_argument("--tint")
     ap.add_argument("--mix", type=float)
     ap.add_argument("--strength", type=float)
+    ap.add_argument("--push", type=float)
     a = ap.parse_args()
     cdir = ROOT / "characters" / a.name
     cfg = tomllib.loads((cdir / "character.toml").read_text())
@@ -84,6 +85,8 @@ def main() -> None:
         extra += ["--tint", a.tint]
     if a.mix is not None:
         extra += ["--mix", str(a.mix)]
+    if a.push is not None:
+        extra += ["--push", str(a.push)]
     if a.strength is not None:
         extra += ["--strength", str(a.strength)]
     if a.stage != "fit-export":

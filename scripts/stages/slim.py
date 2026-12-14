@@ -148,7 +148,8 @@ if glow_cfg:
     em = np.zeros_like(px); em[..., :3] = rgb * glow[..., None]; em[..., 3] = 1.0
     if glow_cfg.get("tint"):  # opt-in: painted glow is pale; tint it toward the brief's colour (glowtint.py)
         from glowtint import tint as tint_glow
-        em[..., :3] = tint_glow(em[..., :3], str(glow_cfg["tint"]), float(cast(float, glow_cfg.get("tint_mix", 0.85))))
+        em[..., :3] = tint_glow(em[..., :3], str(glow_cfg["tint"]), float(cast(float, glow_cfg.get("tint_mix", 0.85))),
+                                   float(cast(float, glow_cfg.get("tint_push", 1.0))))
         log("slim", f"glow tinted toward {glow_cfg['tint']}")
     emi = bpy.data.images.new(f"{P}Emissive", TEX, TEX, alpha=False)
     emi.pixels[:] = em.ravel()
