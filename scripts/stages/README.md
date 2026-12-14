@@ -24,7 +24,28 @@ From the repo root, with the repo venv (needs Python 3.11+ for tomllib; the Mac 
 .venv/bin/python scripts/stages/run.py NAME glow --src B --out DIR    # re-tint the emission map of a built blend (+ --tint, --mix, --strength)
 ```
 
-Options: `--out DIR` writes there instead of work/ (use it for trial runs, e.g. `work/lib_test`),
+## Build: every stage in one command
+
+```
+.venv/bin/python scripts/stages/run.py NAME build                         # slim -> rig -> clips -> face -> fit-export -> review
+.venv/bin/python scripts/stages/run.py NAME build --out characters/NAME/work/trial   # trial build, character's files untouched
+.venv/bin/python scripts/stages/run.py NAME build --from clips --to fit-export      # rebuild part of the chain
+.venv/bin/python scripts/stages/run.py NAME check-config                  # just check character.toml
+```
+
+`build.py` skips a stage whose config sections, scripts and input are unchanged since its last build; a
+stage that ran makes every later one run; `--from S` rebuilds S onwards. It never overwrites an output
+it did not make, or one changed since (a hand edit in Blender), unless `--force`. It copies the face
+layout into `export/`, and logs seconds per stage to `work/build_log.jsonl` (state in
+`work/build_state.json`). `--out` must be inside the repo (the review page serves it). Joe builds from
+`work/v1.glb` to the review sheet in about 1 minute, choosing ratio 0.650 and a 0.969 MB GLB, as shipped.
+
+Every stage checks `character.toml` first (`config.py`): unknown keys (with a did-you-mean), wrong types
+and enum values, missing files, and the keys the stage needs. Add a key to `SCHEMA` in `config.py` when a
+stage script starts reading it. `scripts/new_character.sh --body biped_chibi|biped_stocky|biped_long_arm|quadruped NAME`
+writes a starter config from `scripts/character_template.toml`.
+
+ writes there instead of work/ (use it for trial runs, e.g. `work/lib_test`),
 `--src BLEND` picks the input file. Blender is `$BLENDER` or `/Applications/Blender.app/Contents/MacOS/Blender`.
 `NAME` is the folder under characters/ (`shard2`); `file` in the config names the outputs (`shard`).
 

@@ -6,6 +6,16 @@
   .venv/bin/python scripts/stages/run.py NAME fit-export [--out DIR] [--src BLEND] [--target-mb 0.98]
   .venv/bin/python scripts/stages/run.py NAME review [--src GLB] [--out DIR]
   .venv/bin/python scripts/stages/run.py NAME glow [--src BLEND] [--out DIR] [--tint #RRGGBB] [--mix M] [--push P] [--strength S]
+  .venv/bin/python scripts/stages/run.py NAME build [--from STAGE] [--to STAGE] [--force] [--out DIR]
+  .venv/bin/python scripts/stages/run.py NAME check-config
+
+build runs slim -> rig -> clips -> face -> fit-export -> review in one go (see build.py): it skips a stage
+whose inputs, config section and scripts are unchanged since its last build, refuses to overwrite an
+output it did not make (or one changed by hand since) unless --force, copies the face layout into
+export/, and logs minutes per stage to work/build_log.jsonl. --out DIR builds everything into DIR instead
+(a trial build that leaves the character's files alone).
+
+Every stage first checks character.toml (config.py): unknown keys, wrong types and missing files stop it.
 
 review draws one sheet (bloom at [review] strengths on dark and light pages, every face, every clip)
 with the app's own tutor code in headless Chrome: inspect/review_sheet.png. [review] app = the app's
@@ -25,6 +35,10 @@ import subprocess
 import sys
 import tomllib
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import build  # noqa: E402
+import config  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 BLENDER = os.environ.get("BLENDER", "/Applications/Blender.app/Contents/MacOS/Blender")
@@ -56,14 +70,34 @@ def main() -> None:
     ap.add_argument("--mix", type=float)
     ap.add_argument("--strength", type=float)
     ap.add_argument("--push", type=float)
+    ap.add_argument("--from", dest="from_stage")
+    ap.add_argument("--to", dest="to_stage")
+    ap.add_argument("--force", action="store_true")
     a = ap.parse_args()
     cdir = ROOT / "characters" / a.name
+    errors, warnings = config.check(a.name, None if a.stage == "check-config" else a.stage)
+    for w in warnings:
+        print(f"[config] warning: {w}")
+    if errors:
+        sys.exit("character.toml: " + "; ".join(errors))
+    if a.stage == "check-config":
+        print(f"[config] {a.name}: ok")
+        return
+    if a.stage == "build":
+        build.build(a.name, a.from_stage, a.to_stage, a.force, a.out)
+        return
     cfg = tomllib.loads((cdir / "character.toml").read_text())
     file = cfg.get("file", a.name)
     if a.stage == "review":
         rv = cfg.get("review", {})
-        glb = a.src or f"characters/{a.name}/export/{file}_web_plain.glb"
-        layout = f"characters/{a.name}/export/{file}.layout.json"
+        def rel(p: Path) -> str:  # the page server serves the repo root, so paths must be inside it
+            p = p.resolve()
+            if not p.is_relative_to(ROOT):
+                sys.exit(f"review: {p} must be inside {ROOT}")
+            return str(p.relative_to(ROOT))
+        glb = rel(Path(a.src)) if a.src else f"characters/{a.name}/export/{file}_web_plain.glb"
+        trial_layout = Path(a.out) / f"{file}.layout.json" if a.out else None
+        layout = rel(trial_layout) if trial_layout and trial_layout.exists() else f"characters/{a.name}/export/{file}.layout.json"
         out_dir = Path(a.out) if a.out else cdir / "inspect"
         out_dir.mkdir(parents=True, exist_ok=True)
         out = out_dir / "review_sheet.png"

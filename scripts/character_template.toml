@@ -1,0 +1,44 @@
+# {{name}}: config for the shared stage library (scripts/stages/README.md).
+# Made by new_character.sh; fill it in stage by stage. Check it with
+#   .venv/bin/python scripts/stages/run.py {{name}} check-config
+prefix = "{{Prefix}}"     # object names {{Prefix}}Body, {{Prefix}}Rig, ...
+file = "{{name}}"         # file names {{name}}_slim.blend, {{name}}_web_plain.glb, ...
+body_type = "{{body_type}}"
+
+[slim]                    # stage 6
+source = "work/v1.glb"    # the picked generation, copied from gen/
+height = 1.0              # metres; 0 keeps the generated height
+mirror = "-X"             # which side to keep when symmetrising ("" = no mirror)
+sharp_deg = 20
+texture = 1024
+face_check = 0.75
+[slim.glow]               # which painted pixels glow: measure them on the texture first
+value_min = 0.6
+sat_min = 0.4
+strength = 2.0
+
+[rig]                     # stage 7
+template = "{{rig_template}}"   # bones placed from body landmarks; write `bones = [...]` to place them by hand
+weights = "voxel"         # Meshy meshes self-intersect: voxel weights; "heat" only if it works
+voxel_size = 0.006
+
+[clips]                   # stage 8
+template = "{{clip_template}}"
+extras = []               # optional clips the template offers (scripts/stages/README.md, Clips)
+
+# [face]                  # stage 9: measure the face plate on the slim model, then uncomment
+# centre = [0.0, 0.0]     # x, z of the plate centre
+# half = [0.0, 0.0]       # half width, half height
+# n = 2.8
+# gap = 0.002
+# eyes = [0.0, 0.0, 0.001]
+# layout = { eye_u = 0.30, eye_v = 0.55, eye_rv = 0.22 }
+# weights = "head"        # "head" (rigid helmet) or "copy" (from the body)
+
+[export]                  # stage 10
+target_mb = 0.98
+quantize_normal = 8
+
+[review]                  # stage 12
+strengths = [0, 0.4, 0.8]
+# app = "{{name}}"        # the app's character key, once it is in Learning Studio
