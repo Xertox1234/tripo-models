@@ -22,6 +22,8 @@ What counts as drift:
   - a stage row says done but stage 10's export is missing
   - Stage: complete while a row is still todo or doing
   - files in characters/<name>/ that git would commit but are not committed (untracked or modified)
+  - stage 6 or 11 done with no "reviewer PASS" in its note
+  - Stage: complete with stage 8 or 9 done but no "approved" in its note
   - with --prs: a PR named in the Stage/Next/Waiting lines that is already merged or closed
 And for the repo: kb/ and scripts/ changes not committed, and local branches with commits not on main.
 """
@@ -36,7 +38,7 @@ import sys
 from pathlib import Path
 
 HEADER_KEYS = ("Stage", "Next", "Waiting for", "Current file")
-ROW = re.compile(r"^\|\s*(\d+)\s*\|[^|]*\|[^|]*\|\s*([^|]*?)\s*\|")
+ROW = re.compile(r"^\|\s*(\d+)\s*\|[^|]*\|[^|]*\|\s*([^|]*?)\s*\|(.*)$")
 PR_REF = re.compile(r"(?:PR\s*#?|pull request\s+#?)(\d+)", re.I)
 
 # Output that proves a stage ran: stage number -> globs under the character folder.
@@ -48,9 +50,19 @@ EVIDENCE = {
 }
 
 
-def parse_status(text: str) -> tuple[dict[str, str], dict[int, str]]:
+# Gates a done row must show in its note: the reviewer's PASS (stages 6 and 11, any time) and a dated
+# approval (stages 8 and 9, checked once the character is complete; before that the note may say
+# "approval on review sheet").
+REVIEWER_ROWS = (6, 11)
+APPROVAL_ROWS = (8, 9)
+REVIEWER_PASS = re.compile(r"reviewer PASS", re.I)
+APPROVED = re.compile(r"\bapproved\b", re.I)
+
+
+def parse_status(text: str) -> tuple[dict[str, str], dict[int, str], dict[int, str]]:
     header: dict[str, str] = {}
     rows: dict[int, str] = {}
+    notes: dict[int, str] = {}
     for line in text.splitlines():
         line = line.rstrip("\r")
         for key in HEADER_KEYS:
@@ -59,7 +71,8 @@ def parse_status(text: str) -> tuple[dict[str, str], dict[int, str]]:
         m = ROW.match(line)
         if m:
             rows[int(m.group(1))] = m.group(2).strip().lower()
-    return header, rows
+            notes[int(m.group(1))] = m.group(3).strip().strip("|").strip()
+    return header, rows, notes
 
 
 def has_evidence(folders: list[Path], stage: int) -> list[str]:
@@ -143,7 +156,7 @@ def check_character(folder: Path, root: Path, use_git: bool,
         if (folder / "REFERENCE.md").is_file():
             return [], set(), {}
         return ["no STATUS.md (run the intake, or add REFERENCE.md if this folder is not a character)"], set(), {}
-    header, rows = parse_status(status.read_text(errors="replace"))
+    header, rows, notes = parse_status(status.read_text(errors="replace"))
     stage_line = header.get("Stage", "")
     if stage_line.lower().startswith("reference"):
         return [], set(), header
@@ -173,6 +186,14 @@ def check_character(folder: Path, root: Path, use_git: bool,
         still = [n for n, s in sorted(rows.items()) if is_open(s)]
         if still:
             problems.append(f"Stage: complete, but rows {', '.join(map(str, still))} are still todo/doing")
+
+    for n in REVIEWER_ROWS:
+        if rows.get(n, "").startswith("done") and not REVIEWER_PASS.search(notes.get(n, "")):
+            problems.append(f"stage {n} is done without a recorded reviewer PASS")
+    if number == 13:
+        for n in APPROVAL_ROWS:
+            if rows.get(n, "").startswith("done") and not APPROVED.search(notes.get(n, "")):
+                problems.append(f"stage {n} is done without a recorded approval")
 
     if use_git:
         untracked, modified = uncommitted(root, rel.as_posix())

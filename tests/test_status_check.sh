@@ -16,7 +16,7 @@ status() {
   { echo "# x status"; echo "Stage: $stage"; echo "Next: none"; echo "Waiting for: nothing"
     echo "Current file: $current"; echo
     echo "| # | Stage | Skill | State | Approved / note |"; echo "|---|---|---|---|---|"
-    local n=1; for s in "$@"; do printf '|%2d | S | k | %s | |\n' "$n" "$s"; n=$((n+1)); done
+    local n=1; for s in "$@"; do printf '|%2d | S | k | %s | %s |\n' "$n" "$s" "${NOTE-reviewer PASS, approved 2026-12-14}"; n=$((n+1)); done
   } > "$dir/STATUS.md"
 }
 DONE="done done done done done done done done done done done done"
@@ -59,6 +59,20 @@ has nostatus "nostatus: no STATUS.md"
 has untracked "behind: not committed:"
 printf '%s\n' "$out" | grep -q -- "- good:" && fail good-silent "good reported: $out" || pass good-silent
 printf '%s\n' "$out" | grep -q -- "- ref:" && fail ref-silent "ref reported: $out" || pass ref-silent
+
+# gates: done rows with no reviewer PASS (6, 11) or, once complete, no approval (8, 9).
+NOTE="" status "$R/characters/gates" complete none $DONE
+mkdir -p "$R/characters/gates/export" && touch "$R/characters/gates/export/g.glb"
+NOTE="" status "$R/characters/midway" "12 viewer" none $DONE
+mkdir -p "$R/characters/midway/export" && touch "$R/characters/midway/export/m.glb"
+out="$(python3 "$CHECK" --root "$R")"
+has gate-reviewer6 "gates: stage 6 is done without a recorded reviewer PASS"
+has gate-reviewer11 "gates: stage 11 is done without a recorded reviewer PASS"
+has gate-approval8 "gates: stage 8 is done without a recorded approval"
+has gate-approval9 "gates: stage 9 is done without a recorded approval"
+printf '%s\n' "$out" | grep -q -- "midway: stage 8 is done without a recorded approval" \
+  && fail gate-midway "approval demanded before complete" || pass gate-midway
+rm -rf "$R/characters/gates" "$R/characters/midway"
 
 # branch: a local branch with a commit not on main.
 git -C "$R" checkout -q -b side && git -C "$R" commit -q --allow-empty -m side && git -C "$R" checkout -q main
