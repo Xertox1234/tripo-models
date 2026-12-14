@@ -1,0 +1,23 @@
+{
+ "name": "quadruped",
+ "about": "Four legs, a tail and ears. Roles taken from Shard, whose rest pose is the reference, so no directions are listed yet; add them when a second quadruped stands differently.",
+ "roles": {
+  "root": {"required": true},
+  "hips": {"required": true},
+  "spine": {"required": true},
+  "chest": {"required": true},
+  "neck": {"required": true},
+  "head": {"required": true},
+  "tail": {"required": false, "chain": true},
+  "ear": {"required": false, "sided": true, "chain": true},
+  "upper_arm": {"required": true, "sided": true},
+  "forearm": {"required": true, "sided": true},
+  "front_paw": {"required": false, "sided": true},
+  "thigh": {"required": true, "sided": true},
+  "shin": {"required": true, "sided": true},
+  "hock": {"required": false, "sided": true},
+  "back_paw": {"required": false, "sided": true}
+ },
+ "reference": {},
+ "limbs": {"front": {"upper": "upper_arm", "lower": "forearm", "bend": [0, 1, 0]}, "back": {"upper": "thigh", "lower": "shin", "bend": [0, -1, 0]}}
+}

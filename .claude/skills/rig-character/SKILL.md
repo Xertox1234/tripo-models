@@ -26,7 +26,7 @@ Track these as todos.
 Read the body type in `concept/brief.md` and NOTES.md, and save the work copy as `work/<name>_rig.blend` before changing anything (Blender MCP).
 - **Rigid robot:** a simple armature, and every part parented to a bone (parent type Bone), with no skin weights and no armature modifier (CLAUDE.md "Rigid parts"). This is the cheapest rig and what Orb uses (`OrbRig`).
 - **Floating or no legs:** the same as a rigid robot, with no leg bones; the root bone carries the bob and the hop.
-- **Bending body:** Auto-Rig Pro (Smart, then Match to Rig, then bind with its skinning). Use the humanoid or quadruped preset that fits the brief.
+- **Bending body:** Auto-Rig Pro (Smart, then Match to Rig, then bind with its skinning). Use the humanoid or quadruped preset that fits the brief. A character whose clips come from the gesture library needs a lean rig (no constraints or controllers, at most 60 bones; the library keys the deform bones directly), as in `characters/shard/work/make_rig.py`; the library does not drive Auto-Rig Pro's control rig.
 
 If the body type is missing or unclear, ask the person before rigging; that is a gap in the brief, not Claude's call.
 

@@ -1,0 +1,4 @@
+{"name": "_test_bigturn", "body": "biped", "kind": "authored", "loop": false, "fps": 24,
+ "poses": {"most": {"root": [0, 0, 270]}, "round": {"root": [0, 0, 360]}},
+ "keys": [{"frame": 1, "pose": null, "root": [0, 0, 0]}, {"frame": 13, "pose": "most", "root": [0, 0, 0]},
+          {"frame": 25, "pose": "round", "root": [0, 0, 0]}]}

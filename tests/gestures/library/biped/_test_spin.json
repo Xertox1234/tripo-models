@@ -1,0 +1,4 @@
+{"name": "_test_spin", "body": "biped", "kind": "authored", "loop": false, "fps": 24,
+ "poses": {"away": {"root": [0, 0, 180], "shoulder.R": [0, 170, 0], "head": [-20, 30, 0]}},
+ "keys": [{"frame": 1, "pose": null, "root": [0, 0, 0]}, {"frame": 25, "pose": "away", "root": [0, 0, 0.05]},
+          {"frame": 49, "pose": null, "root": [0, 0, 0]}]}

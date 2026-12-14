@@ -1,0 +1,4 @@
+{"name": "_test_nod", "body": "biped", "kind": "authored", "loop": false, "fps": 24,
+ "poses": {"down": {"head": [14, 0, 0], "fingers.L": {"turn": [0, 30, 0], "taper": 1.0}}, "up": {"head": [-4, 0, 0]}},
+ "keys": [{"frame": 1, "pose": null, "root": [0, 0, 0]}, {"frame": 9, "pose": "down", "root": [0, 0, 0.1]},
+          {"frame": 17, "pose": "up", "root": [0, 0, 0]}, {"frame": 34, "pose": null, "root": [0, 0, 0]}]}
