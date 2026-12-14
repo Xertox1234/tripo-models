@@ -17,6 +17,7 @@ Evidence: characters/{joe,shard2,alto2}/NOTES.md and STATUS.md, their work/ scri
 
 ## Status
 - 2026-12-13: items 1 and 2 done (Will chose the shared library). `scripts/stages/` + `characters/{joe,shard2,alto2}/character.toml`; all three rebuild to their shipped blends exactly at every stage [T]. fit-export picks 0.650 / 0.694 / 0.584 for Joe / Shard2 / Alto2 (0.969 / 0.972 / 0.970 MB) in ~40 s [T]. Clips (stage 8) and rig templates by body type (item 3) are next.
+- 2026-12-13: item 3, clip half, done: `run.py NAME clips` from body-type templates with automatic checks; all 41 shipped clips reproduced exactly (kb/rigging/clip-templates.md). Rig templates (landmark-placed bones) are still open.
 
 ## Ranked improvements [I]
 1. **Shared stage library + one config per character.** `scripts/stages/` with `slim.py`, `rig.py` (voxel-proxy weights built in), `face.py`, `export.py`, driven by `characters/<name>/character.toml` (height, mirror, emission rule, rig template, clip template, face ellipse, export target). Per-character code shrinks to the config plus real one-offs. Biggest saving: new characters become config, and a fix lands once for all.

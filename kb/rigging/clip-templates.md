@@ -4,7 +4,7 @@ description: Read before building stage 8 (clips) for a new character or changin
 ---
 # Clip templates by body type
 
-Research and design, 2026-12-13. This is item 3 of `workflow/improvements.md`. Evidence tags: [V] official, [T] tested here, [C] community, [I] inferred.
+Research and design, 2026-12-13. This is item 3 of `workflow/improvements.md`. **Built 2026-12-13** (Will: "yes"): `scripts/stages/clips.py`, `cliplib.py`, `clip_templates/` (usage in `scripts/stages/README.md`). Evidence tags: [V] official, [T] tested here, [C] community, [I] inferred.
 
 ## Where we are
 - Stage 8 is the last stage that is still per-character code. Joe, Alto2 and Orb2 each have their own `work/make_clips.py` (231 to 249 lines). Each was copied from the previous character's script. [T]
@@ -68,3 +68,12 @@ Research and design, 2026-12-13. This is item 3 of `workflow/improvements.md`. E
 - Disney Research, "Animating an Autonomous 3D Talking Avatar" (2019): arxiv.org/abs/1903.05448
 - NVIDIA ACE default animation graph: docs.nvidia.com/ace/latest/modules/animation_graph_microservice/default_animation_graph.html
 - three.js additive blending guide: salivity.github.io/three.js/article/three-js-additive-animations-and-blendmode-guide
+
+## Built (2026-12-13)
+- The engine is `cliplib.py` (Poser and key writer, plus the quadruped IK pass) and the `clips.py` stage (template, extras, tempo/amplitude/bounce, checks, proportion-based template suggestion). The four templates are the shipped scripts' poses, with arm rest and leg lengths read from the rig and root offsets scaled by height. [T]
+- All 41 shipped clips are reproduced exactly (0.0000°). Every approved clip passes the checks after calibration:
+  - rest tolerance 2.5°, because Shard's IK-baked clips sit about 2° off rest;
+  - foot slide limit 10 mm for bipeds and 25 mm for quadrupeds;
+  - Alto's sit_listen is marked `moves_feet`. [T]
+- Cross-test, Orb built from `biped_stocky`: arm through the helmet in wave (3 frames) and cheer (5), and the hand hidden behind the helmet in turn_point_up (16). From `biped_long_arm`: wave (4) and turn_point_up (6). Orb's own `biped_chibi` passes. So the checks catch the real helmet-clearance problem, and picking the template by proportions matters. [T]
+- Not done yet: automatic fixes (for example pushing raised arms outward until they clear the head), the app-side additive layers, and the instructor postures.

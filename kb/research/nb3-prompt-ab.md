@@ -29,4 +29,10 @@ Head share is measured on the front view's silhouette (top of head to neck, over
 - Pass a `media_storage` upload by its `mediaURL`, not its UUID. Twice, the UUID gave "could not be found in storage" as a reference.
 - Keep at most 3 refs. Drop the proportion guide.
 
-Next to confirm downstream: split C's views and run Meshy (~$1.40) to check that render-style inputs give a cleaner mesh than drawn ones.
+## Confirmed through Meshy (runs `nb3ab.C_split_*`, `nb3ab.C_*_blank`, `nb3ab.C_meshy`, $1.50)
+C's views were split at 1536, the eyes removed on the front and left, then run through Meshy 7.5 N1 (pose none, imageEnhancement off). Compared with shipped Orb2, using the ortho front renders:
+- head share 47.5% vs 42.7%: the bigger head carries into 3D;
+- the glow is continuous crisp seam lines instead of dotted constellation nodes (glow is 6.0% vs 4.1% of the figure);
+- the visor is clean, and the finish quality is the same;
+- the arms are still at about 30°.
+The design differs from shipped Orb2: no rockets, and the hexagon chest node. Image: `research/nb3_render_ref_meshy_compare.jpg`.

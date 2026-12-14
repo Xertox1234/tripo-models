@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Run a stage of the shared library on a character, outside Blender.
 
-  .venv/bin/python scripts/stages/run.py NAME slim|rig|face|export [--out DIR] [--src BLEND] [--ratio R]
+  .venv/bin/python scripts/stages/run.py NAME slim|rig|clips|face|export [--out DIR] [--src BLEND] [--ratio R]
+      clips also takes [--template T] [--check-only]
   .venv/bin/python scripts/stages/run.py NAME fit-export [--out DIR] [--src BLEND] [--target-mb 0.98]
 
 fit-export bisects the decimate ratio: for each try it runs export.py, then
@@ -43,6 +44,8 @@ def main() -> None:
     ap.add_argument("--src")
     ap.add_argument("--ratio", type=float)
     ap.add_argument("--target-mb", type=float)
+    ap.add_argument("--template")
+    ap.add_argument("--check-only", action="store_true")
     a = ap.parse_args()
     cdir = ROOT / "characters" / a.name
     cfg = tomllib.loads((cdir / "character.toml").read_text())
@@ -52,6 +55,10 @@ def main() -> None:
         extra += ["--out", a.out]
     if a.src:
         extra += ["--src", a.src]
+    if a.template:
+        extra += ["--template", a.template]
+    if a.check_only:
+        extra += ["--check-only"]
     if a.stage != "fit-export":
         if a.ratio is not None:
             extra += ["--ratio", str(a.ratio)]

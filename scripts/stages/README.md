@@ -1,8 +1,8 @@
 # Shared stage library
 
-One set of Blender scripts for stages 6 (slim), 7 (rig), 9 (face) and 10 (export), driven by
+One set of Blender scripts for stages 6 (slim), 7 (rig), 8 (clips), 9 (face) and 10 (export), driven by
 `characters/<name>/character.toml`. Per-character code is the config plus real one-offs (an
-`extra` hook such as Shard's star). Clips (stage 8) are still per character: `work/make_clips.py`.
+`extra` hook such as Shard's star). Clips come from body-type templates in `clip_templates/` (see below).
 
 Proven 2026-12-13: Joe, Shard2 and Alto2 rebuilt from their `work/v1.glb` give the same meshes,
 weights, bones, face and layout as their hand-written scripts (compare.py: 0.000 mm, weight
@@ -15,7 +15,9 @@ From the repo root, with the repo venv (needs Python 3.11+ for tomllib; the Mac 
 ```
 .venv/bin/python scripts/stages/run.py NAME slim                      # work/<file>_slim.blend + .glb, glow_mask.png
 .venv/bin/python scripts/stages/run.py NAME rig                       # work/<file>_rig.blend (src: _slim.blend)
-# stage 8: clips stay per character -> work/<file>_clips.blend
+.venv/bin/python scripts/stages/run.py NAME clips                     # work/<file>_clips.blend + _clips_check.json (src: _rig.blend)
+.venv/bin/python scripts/stages/run.py NAME clips --template biped_chibi --out work/try   # try another body type
+.venv/bin/python scripts/stages/run.py NAME clips --check-only --src work/<file>_clips.blend   # check existing clips
 .venv/bin/python scripts/stages/run.py NAME face                      # work/<file>_face.blend + <file>.layout.json (src: _clips.blend)
 .venv/bin/python scripts/stages/run.py NAME fit-export                # export/<file>_web_plain.glb at <= target_mb
 .venv/bin/python scripts/stages/run.py NAME export --ratio 0.7        # one fixed ratio, work/<file>_reduced.glb
@@ -47,3 +49,34 @@ Top: `prefix` (object names `<Prefix>Body`, `<Prefix>Rig`), `file`, `body_type`.
 - `[export]` `target_mb` (default 0.98), `quantize_normal` (8), `ratio_min` (0.3).
 
 Examples: characters/joe (biped, heat), shard2 (quadruped, voxel, tail chain, star extra), alto2 (biped bear, voxel, rigid face).
+
+## Clips (stage 8)
+
+`clips.py` builds the 7 standard clips plus the chosen extras from a template, writes one action per
+clip on its own muted NLA track, and checks every clip (`<file>_clips_check.json`, warnings in the log):
+start and end at rest (idle loops), arms clear the head (and forearms/hands the torso), hands not
+hidden behind the head from the front, planted feet don't slide (bipeds 10 mm, quadrupeds 25 mm).
+
+| Template | From | Head / arm (of height) | Extras |
+|---|---|---|---|
+| `biped_long_arm` | Joe | 0.235 / 0.513 | chest_tap, knuckle_lean, shrug |
+| `biped_stocky` | Alto2 | 0.270 / 0.405 | sit_listen, cheer, stretch_yawn |
+| `biped_chibi` | Orb2 | 0.389 / 0.338 | cheer, spin, no |
+| `quadruped` | Shard2 | (Euler, IK paws) | tail_swirl, curl_rest, sit_listen, ear_flick |
+
+Poses are world-axis turns and arm directions (bipeds) or bone-local Euler turns (quadruped), so a
+template carries to any rig with the same bone names; arm rest directions and leg lengths come from
+the rig, and root offsets scale with height. With no `template` in the config, the nearest biped
+template by proportions is used; the log always names the nearest. A template may name optional
+bones (Alto's ears); a rig without them skips those keys.
+
+Config `[clips]`: `template`, `extras` (list), `tempo` (>1 slower), `amplitude` (scales turns),
+`bounce` (scales vertical root motion), `extra` (a script with P, clips, X, Y, Z for one-off clips).
+
+Proven 2026-12-13: Joe, Alto2, Orb2 and Shard2 rebuilt from their rigs match their hand-written
+`make_clips.py` clips exactly (`compare_clips.py`: 0.0000 deg, 0.000 mm on every frame of all 41
+clips), and every approved clip passes the checks. Cross-test: Orb with `biped_stocky` or
+`biped_long_arm` warns on wave/cheer (arm through the helmet) and turn_point_up (hand hidden
+behind the helmet), the problems the old Orb really had.
+
+Compare clips: `Blender -b -P scripts/stages/compare_clips.py -- A.blend B.blend PREFIX`.

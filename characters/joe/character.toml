@@ -55,3 +55,7 @@ weights = "copy"
 [export]
 target_mb = 0.98
 quantize_normal = 8
+
+[clips]
+template = "biped_long_arm"
+extras = ["chest_tap", "knuckle_lean", "shrug"]
