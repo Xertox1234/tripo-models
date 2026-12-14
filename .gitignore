@@ -30,3 +30,4 @@ scripts/viewer/viewer.stub.js
 
 # Knowledge base index (rebuilt from kb/ text files)
 kb/kb.sqlite
+kb/log/pending/

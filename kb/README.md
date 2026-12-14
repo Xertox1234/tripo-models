@@ -6,7 +6,7 @@ What we know about making sellable 3D characters with this workshop's fixed tool
 
 1. Before any generation, read the topic notes for that model (below) and run `python3 kb/kb.py search <words>` for the job at hand ("turnaround quadruped", "blank visor", "a-pose").
 2. Start a prompt from the best earlier run, not from scratch: `python3 kb/kb.py runs --purpose concept_sheet_4view --verdict picked`, then `python3 kb/kb.py show <id>` prints its settings, references and the full prompt.
-3. After every generation, log it: write the run as JSON and `python3 kb/kb.py log run.json`. One object per result (see "Run format"). Put lessons that hold beyond one character in the topic note too.
+3. Make the call with `python3 scripts/gen/runware.py run JOB.json`: it logs the run with its real cost, and you set the verdict after with `kb.py verdict`. For a run made another way, write the run as JSON and `python3 kb/kb.py log run.json`. One object per result (see "Run format"). Put lessons that hold beyond one character in the topic note too.
 4. When a source or test changes what we believe, edit the note and its evidence tag; don't append a contradiction.
 
 `kb.sqlite` is an index built automatically from the text files on every command; it is gitignored. Never edit it. If FTS5 is missing in a Python build, search falls back to plain LIKE.

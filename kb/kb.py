@@ -16,6 +16,7 @@ command rebuilds it when a source file is newer, so it never goes stale.
   python3 kb/kb.py lessons [--tag reference-leak]
   python3 kb/kb.py stats                       spend and counts per character/model
   python3 kb/kb.py log run.json                append run(s) (a JSON object or list; '-' = stdin)
+  python3 kb/kb.py verdict joe.r1.sheet1 picked --result "..."   set a run's verdict (and result, tags)
   python3 kb/kb.py add-template t.json         append a template
   python3 kb/kb.py sql "select id, cost from runs where verdict='picked'"
 """
@@ -233,6 +234,29 @@ def cmd_log(_con, a):
     print(f"logged {len(new)} run(s) to kb/log/runs.jsonl")
 
 
+def cmd_verdict(_con, a):
+    """Set the verdict (and optionally result and extra tags) of logged runs, in place."""
+    if a.verdict not in VERDICTS:
+        sys.exit(f"verdict must be one of {sorted(VERDICTS)}")
+    runs = read_jsonl(RUNS)
+    hit = [r for r in runs if r["id"] in a.ids]
+    missing = set(a.ids) - {r["id"] for r in hit}
+    if missing:
+        sys.exit(f"not logged: {sorted(missing)}")
+    for r in hit:
+        r["verdict"] = a.verdict
+        if a.result is not None:
+            r["result"] = a.result
+        if a.tag:
+            r["tags"] = sorted(set(r.get("tags") or []) | set(a.tag))
+    tmp = RUNS + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        for r in runs:
+            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+    os.replace(tmp, RUNS)
+    print(f"{len(hit)} run(s) set to {a.verdict}")
+
+
 def cmd_add_template(_con, a):
     existing = {t["id"] for t in read_jsonl(TEMPLATES)}
     new = load_input(a.file)
@@ -264,12 +288,14 @@ def main():
     s = sub.add_parser("lessons"); s.add_argument("--tag")
     sub.add_parser("stats")
     s = sub.add_parser("log"); s.add_argument("file")
+    s = sub.add_parser("verdict"); s.add_argument("ids", nargs="+"); s.add_argument("verdict")
+    s.add_argument("--result"); s.add_argument("--tag", action="append")
     s = sub.add_parser("add-template"); s.add_argument("file")
     s = sub.add_parser("sql"); s.add_argument("query")
     sub.add_parser("build")
     a = p.parse_args()
-    if a.cmd in ("log", "add-template"):
-        return {"log": cmd_log, "add-template": cmd_add_template}[a.cmd](None, a)
+    if a.cmd in ("log", "add-template", "verdict"):
+        return {"log": cmd_log, "add-template": cmd_add_template, "verdict": cmd_verdict}[a.cmd](None, a)
     con = build(force=a.cmd == "build")
     if a.cmd == "build":
         print("built", DB, "| fts5:", has_fts(con))

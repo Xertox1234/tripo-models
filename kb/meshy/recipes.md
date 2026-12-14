@@ -4,7 +4,7 @@ description: Copy-paste Meshy 7.5 requests that worked, each from a logged run
 ---
 # Meshy 7.5: recipes
 
-Always: own `taskUUID`, `deliveryMethod: "async"`, poll `get_task_details`, views as Runware image UUIDs (never `media_storage` uploads), log the run with `kb.py log`.
+Always: run it with `scripts/gen/runware.py` (own `taskUUID`, async, polling and logging built in), views as Runware image UUIDs (never `media_storage` uploads), log the run with `kb.py log`.
 
 ## 1. Stylised biped tutor (default)
 From `orb2.r4.A_posenone` and `alto2.r3.B_posenone` (both picked); earlier `joe.r2.m1`.
