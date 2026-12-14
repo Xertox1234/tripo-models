@@ -19,7 +19,7 @@ Read `CLAUDE.md` first for the budgets, clip names, layout and rules. This skill
 
 - **Images (concepts, sheets, views): Nano Banana 3** on Runware, `google:gemini-nano-banana@3`.
 - **3D: Meshy 7.5** on Runware, `meshy:meshy@7.5`, with the `meshy-n1` texture and 3 or 4 views. It beat Tripo v3.1, Tripo H3.5, Rodin Gen-2, TRELLIS.2 and SAM 3D on Alto (`characters/bakeoff/`) and on the gorilla (`characters/gorilla/PROMPTS.md`, round 2).
-- Tripo (Tripo Studio MCP) is the fallback: see "Fallback: Tripo" at the end. Use another model only when the person chooses it.
+- Tripo is no longer used (Will, 2026-12-14); its old notes are in `kb/tripo/fallback.md`. Use another model only when the person chooses it.
 
 Model names, parameters and prompt wording change. Before each call, use the Runware skills and MCP instead of anything remembered:
 - `list_models` to confirm the model still exists, and `runware-models` if a newer one may suit better (say so; don't switch without the person).
@@ -95,16 +95,6 @@ Track the steps of the current part as todos. Every later step reads the brief, 
 - Inspect each variant (run the check from `inspect-character` with `--out inspect/gen_v<n>`); for a quick side-by-side, `characters/bakeoff/work/standardize.py` and `render_views.py` work on any GLB. Read each report and contact sheet.
 - **Approval stop:** set `Waiting for: pick a variant`, show the contact sheets with a line each on what the reports found, and ask with AskUserQuestion which variant to take forward (or to generate again).
 - Copy the pick into `work/` (for example `work/v2.glb`) before any change, and note the pick and why in NOTES.md.
-
-### Fallback: Tripo
-
-Use Tripo when the person asks, for a cheap draft, or for a rigid robot that needs separate parts (`generate_parts`, which Meshy doesn't do). Tripo goes through the Tripo Studio MCP (server `tripo`, the Studio plan's credits), not through Runware. Before the first call of a session, read the `tripo` tool schemas (ToolSearch `+tripo`) and build the request from them.
-- `tripo_multiview_to_model` takes the views in named slots `front`, `left`, `back`, `right` (front plus at least one other). Each view must be uploaded: `tripo_create_image_upload_grant` (PNG, JPEG or WebP, up to 20 MiB), PUT the file to its `upload_url` with the returned headers, and pass the grant's `object_key`.
-- Each submission takes its own `idempotency_key`; reusing one returns the first task. Recover an unknown outcome with `tripo_get_model_task_by_idempotency_key`; never submit a replacement. Poll `tripo_get_model_task`. The tools state no costs and spend credits on every submission.
-- As of Dec 2026: `family`, `model_version` and `texture` are required; always set `face_limit` (HD v3.1 defaults to 1,000,000). HD v3.5 is triangles only. `generate_parts` needs `texture: false` and works with triangles; with quads one test failed. Export with `tripo_export_model` then `tripo_get_model_export`; a quad model must go out as FBX to keep its quads.
-- Starting points: rigid robots, triangles, face limit about 15,000, texture and PBR on; bending characters, quads, 8,000 to 10,000.
-- Credits (confirmed in Tripo Studio's Usage History, 2026-12-12, HD v3.1): multiview to model 15, generate parts 30, quads 5; exports free; failed tasks refunded. Texture 10 (2K) and PBR 5 are estimates. Ask for the cost OK in credits, and check the real charge after the first variant.
-- The bake-off budget recipe: Tripo H3.5 on Runware (`tripo:v3.5@0`), 3 to 4 views, `forwardAxis -y`, `removeLighting`, face limit about 15,000, then flat materials (`standardize.py --flat`). It bills the Runware balance, not the Studio credits, so only when the person picks it.
 
 ## Exit
 

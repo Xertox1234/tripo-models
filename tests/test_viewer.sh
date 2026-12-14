@@ -19,9 +19,9 @@ echo "$BUILT"
 # The bloom checks need the app's bloom module. An app checkout without it gets the stand-in, and
 # those checks are skipped, not failed.
 case "$BUILT" in *bloomStub*) HAVE_BLOOM=0 ;; *) HAVE_BLOOM=1 ;; esac
-# REQUIRE_BLOOM=1 makes a missing module a failure. Use it once the app's checkout has the module,
-# so a run that skipped every bloom check cannot pass for a tested one.
-if [ "$HAVE_BLOOM" = 0 ] && [ "${REQUIRE_BLOOM:-0}" = 1 ]; then
+# A missing module is a failure by default (the app has had it since PR 177), so a run that skipped
+# every bloom check cannot pass for a tested one. REQUIRE_BLOOM=0 skips them, for an older app branch.
+if [ "$HAVE_BLOOM" = 0 ] && [ "${REQUIRE_BLOOM:-1}" = 1 ]; then
   echo "FAIL: REQUIRE_BLOOM=1, but the app's checkout has no tutorBloom.ts (LS_FRONTEND)"; exit 1
 fi
 # A second bundle with the stand-in for the bloom module (picked in the page with ?bundle=stub), so

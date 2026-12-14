@@ -56,7 +56,7 @@ fi
 
 # real: no argument and no CLAUDE_PROJECT_DIR, so the hook finds the repo from its own path.
 if run_hook real; then
-  has real "orb: stage complete" && pass real || fail real "orb line missing"
+  has real "joe: stage complete" && pass real || fail real "joe line missing"
 fi
 
 # drift: a character whose STATUS.md is behind its files gets a Drift section (needs the check script in ROOT).

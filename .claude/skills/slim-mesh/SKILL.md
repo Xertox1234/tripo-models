@@ -39,10 +39,6 @@ Open the work copy in Blender (Blender MCP). Save it as `work/<name>_slim.blend`
 - **Not Quad Remesher on layered or rigid shells:** on Orb's helmet it broke shading where the glass and shell layers overlap.
 - **Keep smooth shading:** after decimating a curved part, add a Data Transfer modifier (face corner data, custom normals, nearest face interpolated) from the hidden full-res copy, so low-poly curves shade like the original. Then bake it in (apply the modifiers): a live Data Transfer makes the glTF exporter re-evaluate it every animation frame, which takes minutes. Orb's `characters/orb/work/rebuild_v2.py` does both.
 - **Spend triangles where people look:** keep them on the biggest curved surface (the head) and take them from small parts.
-- **Tripo can also reduce a model, for credits.** Blender is the default here because it is free and keeps part names. The Tripo Studio MCP (server `tripo`) has two tools; read their schemas first, and ask the person before spending credits:
-  - `tripo_remesh_model`: 500 to 50,000 faces, triangles or quads, only for a whole model with no texture, parts or rig (estimate: 5 credits for triangles, 10 for quads).
-  - `tripo_smart_low_poly_model`: triangles 500 to 20,000 or quads 500 to 10,000, can bake the texture (`do_bake`), and needs `part_names` from `tripo_get_model_asset` (estimate: 30 credits).
-  - Both work on a model in the Tripo account, not on a local file. Export the result, save it in `work/`, and run the same check on it.
 - Keep part names and the materials the app looks up by name. Note in NOTES.md if a build script can regenerate the model and overwrite this work (Orb's `build_orb.py` did).
 
 ### 4. Check
