@@ -1,0 +1,308 @@
+[
+ {
+  "id": "nb3ab.B0_baseline",
+  "date": "2026-12-13",
+  "character": "orb2",
+  "round": 3,
+  "purpose": "concept_sheet_4view",
+  "model": "google:gemini-nano-banana@3",
+  "settings": {
+   "width": 2048,
+   "height": 768,
+   "thinkingLevel": "high"
+  },
+  "refs": [
+   {
+    "n": 1,
+    "uuid": "6379b62d-93a9-4c09-80f8-8f7523684119",
+    "role": "quality standard: Joe front view"
+   },
+   {
+    "n": 2,
+    "uuid": "67dc9b11-a0e4-4fa6-a913-ef5520989c49",
+    "role": "construction: Alto2 chosen sheet"
+   },
+   {
+    "n": 3,
+    "uuid": "ff0455a4-1515-4813-ac8d-c507788a72f8",
+    "role": "face plate: Shard concept"
+   }
+  ],
+  "systemPrompt": "You make character design turnaround sheets that a 3D modeller will turn into a game-ready model. House style for this character family: stylised low-poly robots built from large flat bevelled facets of opaque smoky charcoal glass (#2B2F36 to #3A404A), semi-glossy, with thin glowing deep crimson red (#C41E3A) seam lines between some facets that form constellation-like lines with small glowing nodes where they meet, a faint iridescent sheen only on the facet edges, and a smooth, slightly curved, matte black face plate with a thin glowing crimson rim and two large, soft, rounded glowing eyes. Chunky, friendly, toy-like proportions. Every edge is softly bevelled, so nothing looks sharp. Always: a plain flat light-grey background, soft even diffuse studio light, no cast shadows, no rim light, no glare or reflections, orthographic eye-level views with no perspective or foreshortening. Never: text, labels, numbers, logos, watermarks, props, ground plane, particles, sparkles in the air, see-through, glass-dome or transparent parts, glossy mirror reflections, teeth, claws, spikes, horns, narrow or angry eyes, an aggressive or looming pose, or any resemblance to existing characters such as Astro Boy, Mega Man, EVE or WALL-E, BB-8, Daft Punk or Iron Man.",
+  "prompt": "A character turnaround sheet for a 3D modeller: Orb, a small chibi robot kid, a curious, cheerful beginner's buddy who is the youngest-feeling tutor in his family. Keep his identity: a chibi build where one big round helmet head is about half of his total height and much wider than his shoulders, a tiny rounded torso, short thin arms, and short legs ending in big chunky boots. Image 1 is a robot gorilla from the same family and is the quality standard: match its material finish, facet size, seam thickness, glow brightness and level of detail. Image 2 is a robot bear from the same family: match how its faceted plates, two-tone panels and face plate rim are built. Image 3 is a robot fox from the same family: match its face plate shape and rim. Do not copy anything of their bodies, ears, muzzles, chest hexagon, wrist or ankle bands, star mark or colours; Orb's glow is deep crimson red, not amber, cyan or silver.\n\nLayout: exactly four full-body views of the same robot in one row, evenly spaced, at the same scale, feet on the same ground line, nothing cropped and nothing overlapping. From left to right: 1, the front view, the robot facing the viewer; 2, the robot's own left side in true profile, with his face pointing at the left edge of the image; 3, the back view, seen from directly behind; 4, the robot's own right side in true profile, with his face pointing at the right edge of the image.\n\nThe pose is identical in all four views and suits rigging: standing upright, legs straight and slightly apart, boots flat on the ground, head level and facing straight forward. Both arms hang out and down at about 45 degrees from the body, with a clear gap of open background between each arm and the body and between the two legs. The hands are closed round mitten fists with no separate fingers. The left and right halves of the body are mirror-symmetric. The face plate is big and covers most of the front of the helmet, so it reads clearly at small size; the two eyes glow soft ice blue.\n\nOrb design: Classic Orb, the faithful rebuild: a smooth round faceted helmet like a space helmet, a round disc on each side of the helmet like headphones with a glowing crimson ring, a ridge running front to back over the top of the helmet with a thin crimson seam; a small barrel-shaped torso with one small glowing crimson node in the chest centre; thin segmented arms; tall chunky boots with a crimson seam around each top.\n\nWhat each view shows: the face plate and eyes appear in the front view and at the edge of the helmet in the side views, never in the back view. The back view shows the back of the helmet, the back of the torso and the backs of the arms and legs. The same robot, with the same proportions, colours and seam layout, in all four views.",
+  "output": {
+   "imageUUID": "7230d4ab-1235-4a3b-8a2a-5ebccbd76005",
+   "taskUUID": "c8a12121",
+   "file": "kb/tests/2026-12-13_nb3_prompt_ab/B0.png"
+  },
+  "cost": 0.108,
+  "verdict": "mixed",
+  "result": "Noise check: same prompt and refs as orb2.r1.sheet1. Near-identical result (mean pixel diff 11/255, head 42% of height in both, same outlined drawing look). NB3 is very repeatable for a fixed prompt + refs, so single-run A/B differences of a few points are meaningful only when they are visible.",
+  "tags": [
+   "prompt-ab",
+   "4view",
+   "chibi",
+   "baseline"
+  ]
+ },
+ {
+  "id": "nb3ab.A_4k",
+  "date": "2026-12-13",
+  "character": "orb2",
+  "round": 3,
+  "purpose": "concept_sheet_4view",
+  "model": "google:gemini-nano-banana@3",
+  "settings": {
+   "width": 6122,
+   "height": 2624,
+   "thinkingLevel": "high"
+  },
+  "refs": [
+   {
+    "n": 1,
+    "uuid": "6379b62d-93a9-4c09-80f8-8f7523684119",
+    "role": "quality standard: Joe front view"
+   },
+   {
+    "n": 2,
+    "uuid": "67dc9b11-a0e4-4fa6-a913-ef5520989c49",
+    "role": "construction: Alto2 chosen sheet"
+   },
+   {
+    "n": 3,
+    "uuid": "ff0455a4-1515-4813-ac8d-c507788a72f8",
+    "role": "face plate: Shard concept"
+   }
+  ],
+  "systemPrompt": "You make character design turnaround sheets that a 3D modeller will turn into a game-ready model. House style for this character family: stylised low-poly robots built from large flat bevelled facets of opaque smoky charcoal glass (#2B2F36 to #3A404A), semi-glossy, with thin glowing deep crimson red (#C41E3A) seam lines between some facets that form constellation-like lines with small glowing nodes where they meet, a faint iridescent sheen only on the facet edges, and a smooth, slightly curved, matte black face plate with a thin glowing crimson rim and two large, soft, rounded glowing eyes. Chunky, friendly, toy-like proportions. Every edge is softly bevelled, so nothing looks sharp. Always: a plain flat light-grey background, soft even diffuse studio light, no cast shadows, no rim light, no glare or reflections, orthographic eye-level views with no perspective or foreshortening. Never: text, labels, numbers, logos, watermarks, props, ground plane, particles, sparkles in the air, see-through, glass-dome or transparent parts, glossy mirror reflections, teeth, claws, spikes, horns, narrow or angry eyes, an aggressive or looming pose, or any resemblance to existing characters such as Astro Boy, Mega Man, EVE or WALL-E, BB-8, Daft Punk or Iron Man.",
+  "prompt": "A character turnaround sheet for a 3D modeller: Orb, a small chibi robot kid, a curious, cheerful beginner's buddy who is the youngest-feeling tutor in his family. Keep his identity: a chibi build where one big round helmet head is about half of his total height and much wider than his shoulders, a tiny rounded torso, short thin arms, and short legs ending in big chunky boots. Image 1 is a robot gorilla from the same family and is the quality standard: match its material finish, facet size, seam thickness, glow brightness and level of detail. Image 2 is a robot bear from the same family: match how its faceted plates, two-tone panels and face plate rim are built. Image 3 is a robot fox from the same family: match its face plate shape and rim. Do not copy anything of their bodies, ears, muzzles, chest hexagon, wrist or ankle bands, star mark or colours; Orb's glow is deep crimson red, not amber, cyan or silver.\n\nLayout: exactly four full-body views of the same robot in one row, evenly spaced, at the same scale, feet on the same ground line, nothing cropped and nothing overlapping. From left to right: 1, the front view, the robot facing the viewer; 2, the robot's own left side in true profile, with his face pointing at the left edge of the image; 3, the back view, seen from directly behind; 4, the robot's own right side in true profile, with his face pointing at the right edge of the image.\n\nThe pose is identical in all four views and suits rigging: standing upright, legs straight and slightly apart, boots flat on the ground, head level and facing straight forward. Both arms hang out and down at about 45 degrees from the body, with a clear gap of open background between each arm and the body and between the two legs. The hands are closed round mitten fists with no separate fingers. The left and right halves of the body are mirror-symmetric. The face plate is big and covers most of the front of the helmet, so it reads clearly at small size; the two eyes glow soft ice blue.\n\nOrb design: Classic Orb, the faithful rebuild: a smooth round faceted helmet like a space helmet, a round disc on each side of the helmet like headphones with a glowing crimson ring, a ridge running front to back over the top of the helmet with a thin crimson seam; a small barrel-shaped torso with one small glowing crimson node in the chest centre; thin segmented arms; tall chunky boots with a crimson seam around each top.\n\nWhat each view shows: the face plate and eyes appear in the front view and at the edge of the helmet in the side views, never in the back view. The back view shows the back of the helmet, the back of the torso and the backs of the arms and legs. The same robot, with the same proportions, colours and seam layout, in all four views.",
+  "output": {
+   "imageUUID": "39015192-a894-4965-8d09-4ac01573363d",
+   "taskUUID": "7d00efda",
+   "file": "kb/tests/2026-12-13_nb3_prompt_ab/A_4k.png"
+  },
+  "cost": 0.164,
+  "verdict": "mixed",
+  "result": "6122x2624 (4K 21:9). Same design and the same outlined drawing look as the baseline, just 3.4x the pixels per view (figure 2226 px tall vs 652). Not a quality change; +52% cost. Use 4K only for a final sheet you will split or show; splits are regenerated at 1536 anyway.",
+  "tags": [
+   "prompt-ab",
+   "4view",
+   "chibi",
+   "size"
+  ]
+ },
+ {
+  "id": "nb3ab.B_labelled",
+  "date": "2026-12-13",
+  "character": "orb2",
+  "round": 3,
+  "purpose": "concept_sheet_4view",
+  "model": "google:gemini-nano-banana@3",
+  "settings": {
+   "width": 2048,
+   "height": 768,
+   "thinkingLevel": "high"
+  },
+  "refs": [
+   {
+    "n": 1,
+    "uuid": "6379b62d-93a9-4c09-80f8-8f7523684119",
+    "role": "quality standard: Joe front view"
+   },
+   {
+    "n": 2,
+    "uuid": "67dc9b11-a0e4-4fa6-a913-ef5520989c49",
+    "role": "construction: Alto2 chosen sheet"
+   },
+   {
+    "n": 3,
+    "uuid": "ff0455a4-1515-4813-ac8d-c507788a72f8",
+    "role": "face plate: Shard concept"
+   }
+  ],
+  "systemPrompt": "You make character design turnaround sheets that a 3D modeller will turn into a game-ready model. House style for this character family: stylised low-poly robots built from large flat bevelled facets of opaque smoky charcoal glass (#2B2F36 to #3A404A), semi-glossy, with thin glowing deep crimson red (#C41E3A) seam lines between some facets that form constellation-like lines with small glowing nodes where they meet, a faint iridescent sheen only on the facet edges, and a smooth, slightly curved, matte black face plate with a thin glowing crimson rim and two large, soft, rounded glowing eyes. Chunky, friendly, toy-like proportions. Every edge is softly bevelled, so nothing looks sharp. Always: a plain flat light-grey background, soft even diffuse studio light, no cast shadows, no rim light, no glare or reflections, orthographic eye-level views with no perspective or foreshortening. Never: text, labels, numbers, logos, watermarks, props, ground plane, particles, sparkles in the air, see-through, glass-dome or transparent parts, glossy mirror reflections, teeth, claws, spikes, horns, narrow or angry eyes, an aggressive or looming pose, or any resemblance to existing characters such as Astro Boy, Mega Man, EVE or WALL-E, BB-8, Daft Punk or Iron Man.",
+  "prompt": "TASK: a character turnaround sheet for a 3D modeller, of Orb, a small chibi robot kid, a curious, cheerful beginner's buddy and the youngest tutor in his family.\n\nREFERENCES:\n- Image 1 (robot gorilla, same family) = the quality standard. Match: material finish, facet size, seam thickness, glow brightness, level of detail.\n- Image 2 (robot bear, same family) = construction. Match: how faceted plates, two-tone panels and the face plate rim are built.\n- Image 3 (robot fox, same family) = face plate. Match: face plate shape and rim.\n- Take nothing else from any reference: not their bodies, ears, muzzles, chest hexagon, wrist or ankle bands, star mark or colours.\n\nLAYOUT: exactly four full-body views of the same robot in one row, evenly spaced, same scale, feet on one ground line, nothing cropped, nothing overlapping. Left to right: 1 front view, facing the viewer; 2 his own left side in true profile, face pointing at the left edge; 3 back view, from directly behind; 4 his own right side in true profile, face pointing at the right edge.\n\nPROPORTIONS (must hold in every view): extreme chibi. The helmet head is as tall as the torso and legs together, so the top half of the figure is head; the head is about twice as wide as the torso. Tiny rounded torso, no bigger than the face plate. Short thin arms that reach only to the hips. Very short legs with big chunky boots.\n\nPOSE (identical in all views, for rigging): standing upright, legs straight and slightly apart, boots flat, head level and facing forward. Each arm hangs out and down at 45 degrees from the body, with open background between arm and body and between the legs. Hands are closed round mitten fists. Left and right halves mirror-symmetric.\n\nDESIGN (Classic Orb): a smooth round faceted helmet like a space helmet; a round disc on each side of the helmet like headphones, with a glowing deep crimson ring; a ridge running front to back over the top with a thin crimson seam; a big face plate covering most of the front of the helmet, with two soft ice-blue glowing eyes; a small barrel-shaped torso with one small glowing crimson node in the chest centre; thin segmented arms; tall chunky boots with a crimson seam around each top. The glow is deep crimson red throughout.\n\nVIEW RULES: the face plate and eyes show in the front view and at the helmet edge in the side views, never in the back view. The back view shows the back of the helmet, torso, arms and legs. Same robot, same proportions, colours and seam layout in all four views.\n\nLOOK: clean solid shapes with crisp bevelled facet edges, smooth matte-to-semi-gloss charcoal surfaces, evenly lit like a product shot on plain light grey.",
+  "output": {
+   "imageUUID": "4fb7af03-eca2-41fd-8ff2-323d000a4f21",
+   "taskUUID": "e0f8d46e",
+   "file": "kb/tests/2026-12-13_nb3_prompt_ab/B_struct.png"
+  },
+  "cost": 0.107,
+  "verdict": "mixed",
+  "result": "Labelled blocks (TASK/REFERENCES/LAYOUT/PROPORTIONS/POSE/DESIGN/VIEW RULES/LOOK). Head 46% (vs 42%), head a little wider. Still outlined drawing. Chest node became a hexagon (leak from the Alto ref despite 'chest hexagon' in the leak list). Small gain.",
+  "tags": [
+   "prompt-ab",
+   "4view",
+   "chibi",
+   "structure"
+  ]
+ },
+ {
+  "id": "nb3ab.C_render_ref",
+  "date": "2026-12-13",
+  "character": "orb2",
+  "round": 3,
+  "purpose": "concept_sheet_4view",
+  "model": "google:gemini-nano-banana@3",
+  "settings": {
+   "width": 2048,
+   "height": 768,
+   "thinkingLevel": "high"
+  },
+  "refs": [
+   {
+    "n": 1,
+    "uuid": "cdfc43fa-4fbd-44ec-a234-eaa433c2dd61",
+    "url": "https://mm.runware.ai/media-storage/ws/10/id/cdfc43fa-4fbd-44ec-a234-eaa433c2dd61.jpg",
+    "role": "finish and render style: 3D render of the Alto hard-surface Meshy model (media_storage upload, passed as URL)"
+   },
+   {
+    "n": 2,
+    "uuid": "67dc9b11-a0e4-4fa6-a913-ef5520989c49",
+    "role": "construction: Alto2 chosen sheet"
+   },
+   {
+    "n": 3,
+    "uuid": "ff0455a4-1515-4813-ac8d-c507788a72f8",
+    "role": "face plate: Shard concept"
+   }
+  ],
+  "systemPrompt": "You make character design turnaround sheets that a 3D modeller will turn into a game-ready model. House style for this character family: stylised low-poly robots built from large flat bevelled facets of opaque smoky charcoal glass (#2B2F36 to #3A404A), semi-glossy, with thin glowing deep crimson red (#C41E3A) seam lines between some facets that form constellation-like lines with small glowing nodes where they meet, a faint iridescent sheen only on the facet edges, and a smooth, slightly curved, matte black face plate with a thin glowing crimson rim and two large, soft, rounded glowing eyes. Chunky, friendly, toy-like proportions. Every edge is softly bevelled, so nothing looks sharp. Always: a plain flat light-grey background, soft even diffuse studio light, no cast shadows, no rim light, no glare or reflections, orthographic eye-level views with no perspective or foreshortening. Never: text, labels, numbers, logos, watermarks, props, ground plane, particles, sparkles in the air, see-through, glass-dome or transparent parts, glossy mirror reflections, teeth, claws, spikes, horns, narrow or angry eyes, an aggressive or looming pose, or any resemblance to existing characters such as Astro Boy, Mega Man, EVE or WALL-E, BB-8, Daft Punk or Iron Man.",
+  "prompt": "A character turnaround sheet for a 3D modeller: Orb, a small chibi robot kid, a curious, cheerful beginner's buddy who is the youngest-feeling tutor in his family. Keep his identity: a chibi build where one big round helmet head is about half of his total height and much wider than his shoulders, a tiny rounded torso, short thin arms, and short legs ending in big chunky boots. Image 1 is a 3D model render of a robot bear from the same family and is the quality standard for the finish: match its material, facet size, seam thickness, glow brightness and level of detail, and render this sheet the same way, as a clean 3D render of a real model with soft studio light. Image 2 is the same robot bear as a concept drawing: match how its faceted plates, two-tone panels and face plate rim are built. Image 3 is a robot fox from the same family: match its face plate shape and rim. Do not copy anything of their bodies, ears, muzzles, paws, chest hexagon, wrist or ankle bands, star mark or colours; Orb's glow is deep crimson red, not amber, cyan or silver.\n\nLayout: exactly four full-body views of the same robot in one row, evenly spaced, at the same scale, feet on the same ground line, nothing cropped and nothing overlapping. From left to right: 1, the front view, the robot facing the viewer; 2, the robot's own left side in true profile, with his face pointing at the left edge of the image; 3, the back view, seen from directly behind; 4, the robot's own right side in true profile, with his face pointing at the right edge of the image.\n\nThe pose is identical in all four views and suits rigging: standing upright, legs straight and slightly apart, boots flat on the ground, head level and facing straight forward. Both arms hang out and down at about 45 degrees from the body, with a clear gap of open background between each arm and the body and between the two legs. The hands are closed round mitten fists with no separate fingers. The left and right halves of the body are mirror-symmetric. The face plate is big and covers most of the front of the helmet, so it reads clearly at small size; the two eyes glow soft ice blue.\n\nOrb design: Classic Orb, the faithful rebuild: a smooth round faceted helmet like a space helmet, a round disc on each side of the helmet like headphones with a glowing crimson ring, a ridge running front to back over the top of the helmet with a thin crimson seam; a small barrel-shaped torso with one small glowing crimson node in the chest centre; thin segmented arms; tall chunky boots with a crimson seam around each top.\n\nWhat each view shows: the face plate and eyes appear in the front view and at the edge of the helmet in the side views, never in the back view. The back view shows the back of the helmet, the back of the torso and the backs of the arms and legs. The same robot, with the same proportions, colours and seam layout, in all four views.",
+  "output": {
+   "imageUUID": "42722b54-6c81-4847-91a3-5d8adaa8363b",
+   "taskUUID": "5c2f1a90-6b7e-4d3a-9f21-c0a1b2d3e4f8",
+   "file": "kb/tests/2026-12-13_nb3_prompt_ab/C_render.jpg"
+  },
+  "cost": 0.11,
+  "verdict": "good",
+  "result": "WINNER. Image 1 = a real 3D render (Alto hard-surface Meshy model) instead of a drawn sheet. First NB3 sheet with no drawn outlines: soft 3D shading, reads as a render of a real model. Head 47% (vs 42%), figure fills 90% of the frame. Seams became clean panel lines instead of constellation dots (simpler for Meshy). Leaks: chest node a hexagon; arms still ~30 deg, not 45. Gotcha: a media_storage UUID as reference failed ('could not be found in storage') twice; passing its mediaURL worked.",
+  "tags": [
+   "prompt-ab",
+   "4view",
+   "chibi",
+   "render-ref",
+   "winner"
+  ]
+ },
+ {
+  "id": "nb3ab.D_guide",
+  "date": "2026-12-13",
+  "character": "orb2",
+  "round": 3,
+  "purpose": "concept_sheet_4view",
+  "model": "google:gemini-nano-banana@3",
+  "settings": {
+   "width": 2048,
+   "height": 768,
+   "thinkingLevel": "high"
+  },
+  "refs": [
+   {
+    "n": 1,
+    "uuid": "6379b62d-93a9-4c09-80f8-8f7523684119",
+    "role": "quality standard: Joe front view"
+   },
+   {
+    "n": 2,
+    "uuid": "67dc9b11-a0e4-4fa6-a913-ef5520989c49",
+    "role": "construction: Alto2 chosen sheet"
+   },
+   {
+    "n": 3,
+    "uuid": "ff0455a4-1515-4813-ac8d-c507788a72f8",
+    "role": "face plate: Shard concept"
+   },
+   {
+    "n": 4,
+    "uuid": "96ef1675-638f-4c94-8e7f-dc413cfa5a62",
+    "role": "proportion and pose guide: grey mannequin, head 50%, arms 45 deg, 4-view layout"
+   }
+  ],
+  "systemPrompt": "You make character design turnaround sheets that a 3D modeller will turn into a game-ready model. House style for this character family: stylised low-poly robots built from large flat bevelled facets of opaque smoky charcoal glass (#2B2F36 to #3A404A), semi-glossy, with thin glowing deep crimson red (#C41E3A) seam lines between some facets that form constellation-like lines with small glowing nodes where they meet, a faint iridescent sheen only on the facet edges, and a smooth, slightly curved, matte black face plate with a thin glowing crimson rim and two large, soft, rounded glowing eyes. Chunky, friendly, toy-like proportions. Every edge is softly bevelled, so nothing looks sharp. Always: a plain flat light-grey background, soft even diffuse studio light, no cast shadows, no rim light, no glare or reflections, orthographic eye-level views with no perspective or foreshortening. Never: text, labels, numbers, logos, watermarks, props, ground plane, particles, sparkles in the air, see-through, glass-dome or transparent parts, glossy mirror reflections, teeth, claws, spikes, horns, narrow or angry eyes, an aggressive or looming pose, or any resemblance to existing characters such as Astro Boy, Mega Man, EVE or WALL-E, BB-8, Daft Punk or Iron Man.",
+  "prompt": "A character turnaround sheet for a 3D modeller: Orb, a small chibi robot kid, a curious, cheerful beginner's buddy who is the youngest-feeling tutor in his family. Keep his identity: a chibi build where one big round helmet head is about half of his total height and much wider than his shoulders, a tiny rounded torso, short thin arms, and short legs ending in big chunky boots. Image 1 is a robot gorilla from the same family and is the quality standard: match its material finish, facet size, seam thickness, glow brightness and level of detail. Image 2 is a robot bear from the same family: match how its faceted plates, two-tone panels and face plate rim are built. Image 3 is a robot fox from the same family: match its face plate shape and rim. Image 4 is a plain grey proportion and pose guide in the same four-view layout: match its proportions exactly (the head is half of the total height and much wider than the torso), its arm angle and the gaps between arms, body and legs; take no design, shapes or colours from it. Do not copy anything of their bodies, ears, muzzles, chest hexagon, wrist or ankle bands, star mark or colours; Orb's glow is deep crimson red, not amber, cyan or silver.\n\nLayout: exactly four full-body views of the same robot in one row, evenly spaced, at the same scale, feet on the same ground line, nothing cropped and nothing overlapping. From left to right: 1, the front view, the robot facing the viewer; 2, the robot's own left side in true profile, with his face pointing at the left edge of the image; 3, the back view, seen from directly behind; 4, the robot's own right side in true profile, with his face pointing at the right edge of the image.\n\nThe pose is identical in all four views and suits rigging: standing upright, legs straight and slightly apart, boots flat on the ground, head level and facing straight forward. Both arms hang out and down at about 45 degrees from the body, with a clear gap of open background between each arm and the body and between the two legs. The hands are closed round mitten fists with no separate fingers. The left and right halves of the body are mirror-symmetric. The face plate is big and covers most of the front of the helmet, so it reads clearly at small size; the two eyes glow soft ice blue.\n\nOrb design: Classic Orb, the faithful rebuild: a smooth round faceted helmet like a space helmet, a round disc on each side of the helmet like headphones with a glowing crimson ring, a ridge running front to back over the top of the helmet with a thin crimson seam; a small barrel-shaped torso with one small glowing crimson node in the chest centre; thin segmented arms; tall chunky boots with a crimson seam around each top.\n\nWhat each view shows: the face plate and eyes appear in the front view and at the edge of the helmet in the side views, never in the back view. The back view shows the back of the helmet, the back of the torso and the backs of the arms and legs. The same robot, with the same proportions, colours and seam layout, in all four views.",
+  "output": {
+   "imageUUID": "3b52cb5c-aeee-4a62-b7c0-4acae19baf92",
+   "taskUUID": "0316059f",
+   "file": "kb/tests/2026-12-13_nb3_prompt_ab/D_guide.png"
+  },
+  "cost": 0.104,
+  "verdict": "mixed",
+  "result": "Image 4 = grey proportion/pose mannequin. Head 45%; arms unchanged (~30 deg); more constellation seams. Still outlined. Small gain on head only.",
+  "tags": [
+   "prompt-ab",
+   "4view",
+   "chibi",
+   "proportion-guide"
+  ]
+ },
+ {
+  "id": "nb3ab.E_combined",
+  "date": "2026-12-13",
+  "character": "orb2",
+  "round": 3,
+  "purpose": "concept_sheet_4view",
+  "model": "google:gemini-nano-banana@3",
+  "settings": {
+   "width": 2048,
+   "height": 768,
+   "thinkingLevel": "high"
+  },
+  "refs": [
+   {
+    "n": 1,
+    "uuid": "cdfc43fa-4fbd-44ec-a234-eaa433c2dd61",
+    "url": "https://mm.runware.ai/media-storage/ws/10/id/cdfc43fa-4fbd-44ec-a234-eaa433c2dd61.jpg",
+    "role": "finish and render style: 3D render of the Alto hard-surface Meshy model (media_storage upload, passed as URL)"
+   },
+   {
+    "n": 2,
+    "uuid": "67dc9b11-a0e4-4fa6-a913-ef5520989c49",
+    "role": "construction: Alto2 chosen sheet"
+   },
+   {
+    "n": 3,
+    "uuid": "ff0455a4-1515-4813-ac8d-c507788a72f8",
+    "role": "face plate: Shard concept"
+   },
+   {
+    "n": 4,
+    "uuid": "96ef1675-638f-4c94-8e7f-dc413cfa5a62",
+    "role": "proportion and pose guide: grey mannequin, head 50%, arms 45 deg, 4-view layout"
+   }
+  ],
+  "systemPrompt": "You make character design turnaround sheets that a 3D modeller will turn into a game-ready model. House style for this character family: stylised low-poly robots built from large flat bevelled facets of opaque smoky charcoal glass (#2B2F36 to #3A404A), semi-glossy, with thin glowing deep crimson red (#C41E3A) seam lines between some facets that form constellation-like lines with small glowing nodes where they meet, a faint iridescent sheen only on the facet edges, and a smooth, slightly curved, matte black face plate with a thin glowing crimson rim and two large, soft, rounded glowing eyes. Chunky, friendly, toy-like proportions. Every edge is softly bevelled, so nothing looks sharp. Always: a plain flat light-grey background, soft even diffuse studio light, no cast shadows, no rim light, no glare or reflections, orthographic eye-level views with no perspective or foreshortening. Never: text, labels, numbers, logos, watermarks, props, ground plane, particles, sparkles in the air, see-through, glass-dome or transparent parts, glossy mirror reflections, teeth, claws, spikes, horns, narrow or angry eyes, an aggressive or looming pose, or any resemblance to existing characters such as Astro Boy, Mega Man, EVE or WALL-E, BB-8, Daft Punk or Iron Man.",
+  "prompt": "TASK: a character turnaround sheet for a 3D modeller, of Orb, a small chibi robot kid, a curious, cheerful beginner's buddy and the youngest tutor in his family, rendered as a clean 3D render of a real model.\n\nREFERENCES:\n- Image 1 (3D render of a robot bear, same family) = the finish and render style. Match: material, facet size, seam thickness, glow brightness, soft studio shading, and render this sheet the same way, with no drawn outlines.\n- Image 2 (the same robot bear as a concept drawing) = construction. Match: how faceted plates, two-tone panels and the face plate rim are built.\n- Image 3 (robot fox, same family) = face plate. Match: face plate shape and rim.\n- Image 4 (plain grey mannequin in the same four-view layout) = proportions and pose only. Match: head size, arm angle and the gaps between arms, body and legs. Take no shapes, design or colour from it.\n- Take nothing else from any reference: not their bodies, ears, muzzles, paws, chest hexagon, wrist or ankle bands, star mark or colours.\n\nLAYOUT: exactly four full-body views of the same robot in one row, evenly spaced, same scale, feet on one ground line, nothing cropped, nothing overlapping. Left to right: 1 front view, facing the viewer; 2 his own left side in true profile, face pointing at the left edge; 3 back view, from directly behind; 4 his own right side in true profile, face pointing at the right edge.\n\nPROPORTIONS (must hold in every view): extreme chibi. The helmet head is as tall as the torso and legs together, so the top half of the figure is head; the head is about twice as wide as the torso. Tiny rounded torso, no bigger than the face plate. Short thin arms that reach only to the hips. Very short legs with big chunky boots.\n\nPOSE (identical in all views, for rigging): standing upright, legs straight and slightly apart, boots flat, head level and facing forward. Each arm hangs out and down at 45 degrees from the body, with open background between arm and body and between the legs. Hands are closed round mitten fists. Left and right halves mirror-symmetric.\n\nDESIGN (Classic Orb): a smooth round faceted helmet like a space helmet; a round disc on each side of the helmet like headphones, with a glowing deep crimson ring; a ridge running front to back over the top with a thin crimson seam; a big face plate covering most of the front of the helmet, with two soft ice-blue glowing eyes; a small barrel-shaped torso with one small round glowing crimson dot in the chest centre; thin segmented arms; tall chunky boots with a crimson seam around each top. The glow is deep crimson red throughout.\n\nVIEW RULES: the face plate and eyes show in the front view and at the helmet edge in the side views, never in the back view. The back view shows the back of the helmet, torso, arms and legs. Same robot, same proportions, colours and seam layout in all four views.\n\nLOOK: a clean 3D render of a real model, like image 1: solid shapes with softly bevelled facet edges, smooth matte-to-semi-gloss charcoal surfaces, soft even studio light on plain light grey.",
+  "output": {
+   "imageUUID": "e0864d3b-8c86-4ff0-9f33-4e300b671420",
+   "taskUUID": "7e1d4c22-5a3b-4f6e-8d90-1b2c3d4e5f60",
+   "file": "kb/tests/2026-12-13_nb3_prompt_ab/E_combined.jpg"
+  },
+  "cost": 0.11,
+  "verdict": "mixed",
+  "result": "C + labelled blocks + proportion guide + 'small round dot' chest. Mostly 3D-rendered but thin dark outlines crept back (the mannequin and drawn refs pull toward drawing); back of helmet lost its glow seams; chest still a hexagon despite 'round dot'. Worse than C alone: more refs dilute the render ref.",
+  "tags": [
+   "prompt-ab",
+   "4view",
+   "chibi",
+   "combined"
+  ]
+ },
+ {
+  "id": "nb3ab.findings",
+  "date": "2026-12-13",
+  "character": "orb2",
+  "round": 3,
+  "purpose": "lessons",
+  "model": "google:gemini-nano-banana@3",
+  "settings": null,
+  "refs": null,
+  "prompt": null,
+  "verdict": "lesson",
+  "tags": [
+   "lesson",
+   "prompt-ab"
+  ],
+  "result": "Biggest lever for NB3 sheet quality is the reference image, not the wording: a real 3D render as image 1 (the finish/style ref) removes the drawn-outline look that 'clean 3D render' wording never fixed, and enlarges the head (42->47%). Labelled blocks and a mannequin guide give only +3-4 points of head size. 4K changes resolution, not quality. Fewer refs is better: adding a guide and drawn refs dilutes the render ref. Strong ref features (Alto's chest hexagon) leak even when named in the leak list and when the prompt asks for a round dot. Arms stayed ~30 deg in every run: words and a guide don't move them. NB3 is highly repeatable for fixed prompt+refs (baseline repeat nearly identical)."
+ }
+]

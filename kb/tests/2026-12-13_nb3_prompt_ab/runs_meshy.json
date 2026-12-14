@@ -1,0 +1,242 @@
+[
+ {
+  "id": "nb3ab.C_split_front",
+  "date": "2026-12-13",
+  "character": "orb2",
+  "round": 4,
+  "purpose": "view_split",
+  "model": "google:gemini-nano-banana@3",
+  "settings": {
+   "width": 1536,
+   "height": 1536,
+   "outputFormat": "PNG",
+   "thinkingLevel": "medium"
+  },
+  "refs": [
+   {
+    "n": 1,
+    "uuid": "42722b54-6c81-4847-91a3-5d8adaa8363b",
+    "role": "render-ref sheet C"
+   }
+  ],
+  "prompt": "Image 1 is a character turnaround sheet with four views of one small chibi robot: the front view on the far left, his left-side profile second, the back view third and his right-side profile on the far right. Make a single image showing only the front view (the far-left figure), on its own. Copy that figure exactly: the same robot, view angle, pose, proportions, facets, seam lines, glow colour and colour placement, including the round headphone-like ear discs with crimson rings, the ridge over the helmet, the crimson chest node and the crimson seams at the boot tops, and the same clean 3D-render look with soft shading and no drawn outlines. Change nothing about the character. Full body, centred, filling most of the frame with a small even margin, feet near the bottom, nothing cropped. Plain flat light-grey background, soft even light, no cast shadows. Do not show the other three views. No text, labels or borders.",
+  "output": {
+   "imageUUID": "509bcb30-b9bb-4170-aa9c-0a602a3aa422",
+   "taskUUID": "a1c3e5f7-1111-4a2b-9c3d-000000000a01",
+   "file": "kb/tests/2026-12-13_nb3_prompt_ab/C_front.png"
+  },
+  "cost": 0.06,
+  "verdict": "good",
+  "result": "Faithful copy, render look kept.",
+  "tags": [
+   "prompt-ab",
+   "split",
+   "render-ref"
+  ]
+ },
+ {
+  "id": "nb3ab.C_split_left",
+  "date": "2026-12-13",
+  "character": "orb2",
+  "round": 4,
+  "purpose": "view_split",
+  "model": "google:gemini-nano-banana@3",
+  "settings": {
+   "width": 1536,
+   "height": 1536,
+   "outputFormat": "PNG",
+   "thinkingLevel": "medium"
+  },
+  "refs": [
+   {
+    "n": 1,
+    "uuid": "42722b54-6c81-4847-91a3-5d8adaa8363b",
+    "role": "render-ref sheet C"
+   }
+  ],
+  "prompt": "Image 1 is a character turnaround sheet with four views of one small chibi robot: the front view on the far left, his left-side profile second, the back view third and his right-side profile on the far right. Make a single image showing only his left-side profile (the second figure from the left, face pointing at the left edge), on its own. Copy that figure exactly: the same robot, view angle, pose, proportions, facets, seam lines, glow colour and colour placement, including the round headphone-like ear disc with its crimson ring, the ridge over the helmet and the crimson seams at the boot tops, and the same clean 3D-render look with soft shading and no drawn outlines. Change nothing about the character. Full body, centred, filling most of the frame with a small even margin, feet near the bottom, nothing cropped. Plain flat light-grey background, soft even light, no cast shadows. Do not show the other three views. No text, labels or borders.",
+  "output": {
+   "imageUUID": "c8a8e789-6e08-42f8-aa8c-5ec0a0a1f631",
+   "taskUUID": "a1c3e5f7-1111-4a2b-9c3d-000000000a02",
+   "file": "kb/tests/2026-12-13_nb3_prompt_ab/C_left.png"
+  },
+  "cost": 0.06,
+  "verdict": "good",
+  "result": "Faithful copy, render look kept.",
+  "tags": [
+   "prompt-ab",
+   "split",
+   "render-ref"
+  ]
+ },
+ {
+  "id": "nb3ab.C_split_back",
+  "date": "2026-12-13",
+  "character": "orb2",
+  "round": 4,
+  "purpose": "view_split",
+  "model": "google:gemini-nano-banana@3",
+  "settings": {
+   "width": 1536,
+   "height": 1536,
+   "outputFormat": "PNG",
+   "thinkingLevel": "medium"
+  },
+  "refs": [
+   {
+    "n": 1,
+    "uuid": "42722b54-6c81-4847-91a3-5d8adaa8363b",
+    "role": "render-ref sheet C"
+   }
+  ],
+  "prompt": "Image 1 is a character turnaround sheet with four views of one small chibi robot: the front view on the far left, his left-side profile second, the back view third and his right-side profile on the far right. Make a single image showing only the back view (the third figure from the left, seen from directly behind), on its own. Copy that figure exactly: the same robot, view angle, pose, proportions, facets, seam lines, glow colour and colour placement, including the ear discs, the ridge over the back of the helmet and the seam pattern on the back, and the same clean 3D-render look with soft shading and no drawn outlines. Change nothing about the character. Full body, centred, filling most of the frame with a small even margin, feet near the bottom, nothing cropped. Plain flat light-grey background, soft even light, no cast shadows. Do not show the other three views. No text, labels or borders.",
+  "output": {
+   "imageUUID": "a9316a14-e047-4e74-98e2-b5298ecd4813",
+   "taskUUID": "a1c3e5f7-1111-4a2b-9c3d-000000000a03",
+   "file": "kb/tests/2026-12-13_nb3_prompt_ab/C_back.png"
+  },
+  "cost": 0.06,
+  "verdict": "good",
+  "result": "Faithful copy, render look kept.",
+  "tags": [
+   "prompt-ab",
+   "split",
+   "render-ref"
+  ]
+ },
+ {
+  "id": "nb3ab.C_front_blank",
+  "date": "2026-12-13",
+  "character": "orb2",
+  "round": 4,
+  "purpose": "edit",
+  "model": "google:gemini-nano-banana@3",
+  "settings": {
+   "width": 1536,
+   "height": 1536,
+   "outputFormat": "PNG",
+   "thinkingLevel": "medium"
+  },
+  "refs": [
+   {
+    "n": 1,
+    "uuid": "509bcb30-b9bb-4170-aa9c-0a602a3aa422",
+    "role": "front split"
+   }
+  ],
+  "prompt": "Edit image 1, the front view of a small chibi robot. Change one thing: remove the two glowing eyes, so the face plate becomes empty, plain smooth matte black with no eyes, the same black all over, like a switched-off screen. Keep the thin glowing crimson rim around the face plate. Keep everything else about image 1 exactly as it is: the robot's pose, size and position, the helmet, ear discs, ridge, facets, glowing seams, chest node, arms, boots, the background, the light and the clean 3D-render look.",
+  "output": {
+   "imageUUID": "be57e447-d104-4363-b5b1-f1449036d2f5",
+   "taskUUID": "a1c3e5f7-1111-4a2b-9c3d-000000000a04",
+   "file": "kb/tests/2026-12-13_nb3_prompt_ab/C_front_blank.png"
+  },
+  "cost": 0.06,
+  "verdict": "good",
+  "result": "Clean blank visor, rim kept, render look kept.",
+  "tags": [
+   "prompt-ab",
+   "blank-visor",
+   "render-ref"
+  ]
+ },
+ {
+  "id": "nb3ab.C_left_blank",
+  "date": "2026-12-13",
+  "character": "orb2",
+  "round": 4,
+  "purpose": "edit",
+  "model": "google:gemini-nano-banana@3",
+  "settings": {
+   "width": 1536,
+   "height": 1536,
+   "outputFormat": "PNG",
+   "thinkingLevel": "medium"
+  },
+  "refs": [
+   {
+    "n": 1,
+    "uuid": "c8a8e789-6e08-42f8-aa8c-5ec0a0a1f631",
+    "role": "left split"
+   }
+  ],
+  "prompt": "Edit image 1, the left-side profile of a small chibi robot. Remove the glowing eye: the whole face plate becomes plain, unlit, smooth matte black with no eye on it, like a switched-off screen seen from the side. Keep the thin glowing crimson rim around the face plate. Keep everything else about image 1 exactly as it is: the robot's pose, size and position, the helmet, ear disc, ridge, facets, the glowing seams on the body, arms, boots, the background, the light and the clean 3D-render look.",
+  "output": {
+   "imageUUID": "4bb8f7d9-ff43-4825-8259-046511c1e6c8",
+   "taskUUID": "a1c3e5f7-1111-4a2b-9c3d-000000000a05",
+   "file": "kb/tests/2026-12-13_nb3_prompt_ab/C_left_blank.png"
+  },
+  "cost": 0.06,
+  "verdict": "good",
+  "result": "Clean blank visor, rim kept, render look kept.",
+  "tags": [
+   "prompt-ab",
+   "blank-visor",
+   "render-ref"
+  ]
+ },
+ {
+  "id": "nb3ab.C_meshy",
+  "date": "2026-12-13",
+  "character": "orb2",
+  "round": 4,
+  "purpose": "3d",
+  "model": "meshy:meshy@7.5",
+  "settings": {
+   "textureModel": "meshy-n1",
+   "pose": "none",
+   "topology": "triangle",
+   "polyCount": 25000,
+   "remesh": true,
+   "imageEnhancement": false,
+   "outputFormat": "GLB"
+  },
+  "refs": [
+   {
+    "n": 1,
+    "uuid": "be57e447-d104-4363-b5b1-f1449036d2f5",
+    "role": "front, blank visor"
+   },
+   {
+    "n": 2,
+    "uuid": "4bb8f7d9-ff43-4825-8259-046511c1e6c8",
+    "role": "left, blank visor"
+   },
+   {
+    "n": 3,
+    "uuid": "a9316a14-e047-4e74-98e2-b5298ecd4813",
+    "role": "back"
+   }
+  ],
+  "prompt": null,
+  "output": {
+   "fileUUID": "b8f22f2b-0b62-454c-ae7d-7238862661ab",
+   "taskUUID": "a1c3e5f7-1111-4a2b-9c3d-000000000a06",
+   "file": "kb/tests/2026-12-13_nb3_prompt_ab/meshy_C.glb"
+  },
+  "cost": 1.2,
+  "verdict": "good",
+  "result": "Render-ref inputs carry through Meshy: head share 47.5% vs 42.7% for shipped Orb2 (front render silhouette), glow seams continuous crisp lines instead of dotted constellation nodes (glow pixels 6.0% vs 4.1% of the figure), clean blank visor, same finish quality. Arms still ~30 deg. Design differs from shipped Orb2 (no rockets, hexagon chest node leaked from Alto ref). Compare: kb/research/nb3_render_ref_meshy_compare.jpg.",
+  "tags": [
+   "prompt-ab",
+   "meshy",
+   "render-ref"
+  ]
+ },
+ {
+  "id": "nb3ab.C_meshy_findings",
+  "date": "2026-12-13",
+  "character": "orb2",
+  "round": 4,
+  "purpose": "lessons",
+  "model": "meshy:meshy@7.5",
+  "settings": null,
+  "refs": null,
+  "prompt": null,
+  "verdict": "lesson",
+  "tags": [
+   "lesson",
+   "render-ref"
+  ],
+  "result": "Confirmed downstream: a sheet made with a 3D-render ref (nb3ab.C_render_ref) gives a Meshy model with the bigger head (47.5% vs 42.7%) and clean continuous glow lines; finish quality unchanged. Make the render ref the default image 1 for new sheets."
+ }
+]

@@ -32,6 +32,8 @@ description: Inputs, texture model, pose, polycount and known failure modes for 
 - **Meshy pulls stylised proportions toward realism.** Shard (big head, chunky body) came back with the head ~20% smaller relative to the body, a leaner, shallower body, thinner legs and the head lower and more forward, in all 6 runs; imageEnhancement off didn't help. Texture stayed faithful. [T shard2.r7.findings]
 - Fix in Blender (head x1.2 with a smooth falloff into the neck looked closest), or exaggerate the views before Meshy (untested). Compare with orthographic renders against the views, framed tight; small perspective renders hid the drift. [T, I]
 - Joe (a gorilla, closer to a realistic build) did not show it. Expect drift on chibi or big-head designs. [I]
+- Alto2 (a big-head upright bear, 3 blank-visor views, a-pose and pose none) kept the head size in both runs: the drift looks quadruped-specific, not big-head-specific. [T alto2.r3.A_apose, alto2.r3.B_posenone]
+- `pose: none` on a biped kept the concept's arm angle (~20 deg, with a gap) and closed mitten fists; `a-pose` spread the arms wide, opened one hand and added knee pads that were not in the views. Prefer `none` when the concept already has clear arm gaps. [T alto2.r3.*]
 
 ## Polycount and topology
 - `polyCount: 25000`, triangle: lands exactly; fits the 30k budget; raw ~5 MB, ~0.6 MB plain after optimize. Joe then went to 0.97 MB with decimate 0.65 + 8-bit normals. [T]
