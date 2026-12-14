@@ -1,0 +1,31 @@
+{
+ "tail_stiff": 150.0,
+ "ear_stiff": 1500.0,
+ "damp": 1.0,
+ "max_deg": {
+  "idle": 3.7,
+  "wave": 3.1,
+  "think": 4.2,
+  "point": 51.0,
+  "nod": 3.8,
+  "happy_hop": 71.7,
+  "turn_point_up": 42.6,
+  "tail_swirl": 23.6,
+  "curl_rest": 64.5,
+  "sit_listen": 76.8,
+  "ear_flick": 10.5
+ },
+ "tail_tip_min_z_mm": {
+  "idle": 320,
+  "wave": 335,
+  "think": 335,
+  "point": 335,
+  "nod": 335,
+  "happy_hop": 258,
+  "turn_point_up": 334,
+  "tail_swirl": 335,
+  "curl_rest": -12,
+  "sit_listen": -137,
+  "ear_flick": 335
+ }
+}
