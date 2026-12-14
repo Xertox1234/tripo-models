@@ -43,6 +43,8 @@ Top: `prefix` (object names `<Prefix>Body`, `<Prefix>Rig`), `file`, `body_type`.
   that self-intersect), `bones` (`side = true` makes .L/.R with `{s}`; `chain = n` makes n bones from
   head to tail, named with `{i}`), `fix` rules: `fade` (groups, axis z/y/x/absx, range, keep
   below/above, `to`, optional `keep_if_z_above`) and `take` (group, z and absx ranges).
+  `template` = `biped` or `quadruped` places the bones from landmarks when there are no `bones`
+  (see Rig templates below); `ears`, `tail` (biped), `tail_bones` (quadruped, 6), `[rig.adjust]`.
 - `[face]` `centre` [x, z], `half` [w, h], `n` (superellipse power), `gap`, `eyes` [x, z, r], `notch`
   [z, half-width, depth] (optional), `layout` {eye_u, eye_v, eye_rv}, `weights` = `copy` (from the
   body, `drop` = ["ear_*"]) or `head` (rigid), `extra` = a script run with ctx, body, rig, face, X, Y, Z.
@@ -80,6 +82,34 @@ clips), and every approved clip passes the checks. Cross-test: Orb with `biped_s
 behind the helmet), the problems the old Orb really had.
 
 Compare clips: `Blender -b -P scripts/stages/compare_clips.py -- A.blend B.blend PREFIX`.
+
+## Rig templates (stage 7)
+
+`scripts/stages/rig_templates.py` voxelises the slim body (128 cells over the height, closed by a
+voxel remesh), slices it, and finds landmarks from the parts in each slice: crotch (legs merge), leg
+line and toe, armpit (arms merge), arm centre line and hand tip, neck and head start (the torso
+narrows), ears (two parts on top), tail (rearmost point, or the long part behind the hips for a
+quadruped). `biped()` and `quadruped()` turn them into the usual bone list with our bone names, so
+clip templates, weight fixes and the app work unchanged.
+
+```
+[rig]
+template = "biped"        # or "quadruped"; used when there are no [[rig.bones]], or with --template
+ears = true               # biped extras (default false); quadruped: ears default true, tail_bones = 6
+tail = true
+[rig.adjust]              # optional offsets after placement (.L side or centre bone; .R mirrors)
+"hand.L" = { tail = [0, 0, 0.03] }
+```
+
+`run.py NAME rig` writes `work/<file>_template_bones.toml` whenever a template is set: paste it into
+character.toml to freeze and hand-tune the rig. With both bones and a template the log prints how far
+each template joint is from the config's. `run.py NAME rig --template biped --out DIR` builds a rig
+from the template even when bones exist (to try it).
+
+Proven 2026-12-14 (kb/tests/2026-12-14_rig_templates): on Joe, Alto2, Orb2 and Shard2 the template
+joints land a mean 2.0-3.7% of height from the hand-placed ones (max 7.8%, Joe's hand tip), and the
+rigs built from the templates pass every clip check (41 of 41 clips) with the same clips. The shipped
+rigs (explicit bones) are unchanged: compare.py gives 0.000 mm. Test: tests/test_rig_templates.sh.
 
 ## Review sheet
 

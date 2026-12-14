@@ -12,6 +12,13 @@ Mined 2026-12-13 from the rig-character and animate-clips skills and the NOTES.m
 - Budget: under 60 bones; no face bones (the face is a screen); no finger or ear bones unless a clip needs them. Name bones with `.L`/`.R`. Rest pose = the A-pose of the model, on z = 0, facing -Y.
 - Meshy's Rigging API (biped/quadruped, outside Runware) is untested and gives a generic skeleton; our clips and app expect our own bone names. [I]
 
+- **Rig templates (2026-12-14)**: `[rig] template = "biped" | "quadruped"` places the bones from
+  landmarks probed on a voxel copy of the body (scripts/stages/rig_templates.py, README "Rig
+  templates"). On the four shipped tutors it lands within a mean 2-3.7% of height of the hand-placed
+  joints and all 41 clips pass their checks on the template rigs. Start a new character from the
+  template, check the pose test and review sheet, and freeze/tune via work/<file>_template_bones.toml.
+  Fitted on 3 bipeds and 1 quadruped: expect to adjust a new body type (long tail, wings, no neck). [T]
+
 ## Weights
 - Heat weights, then limit to 4 influences and normalise (glTF keeps 4). [skill]
 - Fix-ups that recurred [T]:

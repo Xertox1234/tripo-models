@@ -21,6 +21,7 @@ Evidence: characters/{joe,shard2,alto2}/NOTES.md and STATUS.md, their work/ scri
 - 2026-12-14: item 4 built: `run.py NAME review` -> inspect/review_sheet.png (bloom strengths on dark/light page, all 22 faces, all clips) with the app's tutor code in headless Chrome; first sheet Shard2 in 17 s. No character has bloom switched on in the app yet; the sheet is where to pick strengths.
 - 2026-12-14: glow strengths picked from the sheets (learning_studio PR 177); skill tune-ups (item 5, 6) committed 4a1ef62.
 - 2026-12-14: mesh overlap check added (`scripts/mesh_overlap.py`, wired into check_character): crossing and hidden faces per mesh. All shipped tutors pass clean (kb/tests/2026-12-14_overlap). Rig templates (item 3, rig half) next.
+- 2026-12-14: item 3, rig half, done: `[rig] template = "biped" | "quadruped"` places bones from voxel landmarks; mean 2.0-3.7% of height from the hand-placed rigs, all 41 clips pass on template rigs (kb/tests/2026-12-14_rig_templates). Every ranked item is now built.
 
 ## Ranked improvements [I]
 1. **Shared stage library + one config per character.** `scripts/stages/` with `slim.py`, `rig.py` (voxel-proxy weights built in), `face.py`, `export.py`, driven by `characters/<name>/character.toml` (height, mirror, emission rule, rig template, clip template, face ellipse, export target). Per-character code shrinks to the config plus real one-offs. Biggest saving: new characters become config, and a fix lands once for all.
