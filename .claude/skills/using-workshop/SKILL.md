@@ -52,8 +52,10 @@ Announce each stage when it starts, in one line: "Stage 7, rig: using rig-charac
 - **States:** `todo`, `doing`, `done`, `skipped (<reason>)`, `reopened (by <skill>: <why>)`. A stage
   is skipped only when the person agrees, with the reason in the row.
 - **Approval** means an explicit yes from the person to the specific thing shown (this brief, these
-  four views, this variant), asked with AskUserQuestion. Record it in the row with the date:
+  four views, this variant, this review sheet), asked with AskUserQuestion. Record it in the row with the date:
   `approved 2026-12-12`.
+- **Time and cost:** when a row goes to `doing`, write the start time in its note (`start 2026-12-14 19:05`); when it goes to `done`, end the note with the time it took and what it spent (`; 42 min, $3.60`, cost from `python3 kb/kb.py runs --character <name>` for that stage's runs, `$0` for Blender-only stages). Pauses waiting for the person count separately (`; 42 min work, 3 h waiting`). This shows where the time goes next round.
+- **One approval for clips, face and glow:** stages 8 and 9 do not stop for approval; the person approves both, and picks the glow strength, on the review sheet at stage 12 (`export-character`). Every other approval stop stays where it is.
 - **Current file:** every stage that writes a new file updates `Current file:`, so a fresh session
   never resumes on an old version.
 - **Going back:** a stage that changes earlier work (for example the face stage removing eye parts

@@ -59,14 +59,20 @@ Track these as todos.
    - the app gets `setMeshoptDecoder(MeshoptDecoder)` on its GLTFLoader: a Learning Studio code change, made only if they say so, never committed; or
    - hand over an uncompressed file: `scripts/optimize.sh --plain characters/<name>/work/<name>_reduced.glb characters/<name>/export/<name>_web_plain.glb` (the same optimize with no meshopt compression), then check it again (stage 11 steps 1 and 2, and still under 1 MB) and in the viewer (`extensionsRequired` must not list `EXT_meshopt_compression`).
 
-### Approval stop: hand-over
+### Review sheet
 
-Set `Waiting for: hand-over choice`. Show the numbers, the reviewer's verdict and `viewer.png`, then ask with AskUserQuestion, every time (never reuse an earlier answer):
+Add `[review]` to `character.toml` if it is missing (`app` = the app's character key once it is in the app, else leave it out; `strengths = [0, 0.4, 0.8]`), then run `.venv/bin/python scripts/stages/run.py <name> review` (about 20 s). It writes `inspect/review_sheet.png`: the web GLB drawn with the app's own tutor code, with the glow at each strength on the app's dark and light pages, every face expression, and every clip at 6 moments. Read it yourself first: faces centred, no clip passing an arm through the head, glow not washing out the body. Headless Chrome is blocked by auto mode in remote sessions; there, ask the person to run the command in Terminal and say "done".
+
+### Approval stop: review sheet and hand-over
+
+Set `Waiting for: review sheet and hand-over`. Show `review_sheet.png`, the numbers and the reviewer's verdict, and ask with AskUserQuestion, every time (never reuse an earlier answer):
+1. **Clips, face and glow:** approve all three, or what to redo. Suggest a glow strength from the sheet (bright white seams wash out a dark body above about 0.2; colours hold to about 0.4). A clip redo reopens row 8 (`reopened (by export-character: <clip> redo)`), a face redo row 9; fix there, export again, and show a new sheet. Record the approval and the chosen strength in rows 8, 9 and 12, with the date.
+2. **Hand-over:**
 - **Replace in Learning Studio:** back up `~/projects/learning_studio/frontend/src/assets/tutor/robot.glb` and `robot.layout.json` first (copy each to `<file>.bak-<date>` beside it, and say where), then copy the web GLB and layout over them;
 - **Stage on U34Bolt:** check the drive is mounted (`[ "$(df -P /Volumes/U34Bolt 2>/dev/null | awk 'NR==2{print $6}')" = /Volumes/U34Bolt ]`), then copy both into `/Volumes/U34Bolt/learning_studio/<name>/`;
 - **Hold it:** copy nothing.
 
-Include the meshopt choice from stage 12 step 5 when it applies. Never commit in learning_studio; say what changed there so the person can commit it themselves. Stage 12 is done once they have chosen and the copy is made, or they have said to hold it. Record the choice and the date.
+Include the meshopt choice from stage 12 step 5 when it applies. The glow strength goes into the character's kit in Learning Studio's `avatarScene.ts` (`bloom: { strength, radius: 0.4, face: 0.5 }`) and its guard test in `tutorBloom.test.ts`, as in learning_studio PR #177. Never commit in learning_studio; say what changed there so the person can commit it themselves. Stage 12 is done once they have chosen and the copy is made, or they have said to hold it. Record the choice and the date.
 
 ## Exit
 

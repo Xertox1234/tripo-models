@@ -60,7 +60,7 @@ If this stage changed a part that clean-up reduced (split the head, removed the 
 
 Export a preview GLB from the work copy to `work/<name>_face.glb` with the export call from `export-character` (no `optimize.sh` needed). Open it in the viewer: serve the repo root with `python3 -m http.server 8765`, then `http://localhost:8765/scripts/viewer/index.html?glb=/characters/<name>/work/<name>_face.glb&layout=/characters/<name>/work/<name>.layout.json&framing=bust`. Build the viewer first with `bash scripts/viewer/build.sh`, every time (it bundles Learning Studio's tutor code, which may have changed). Click through every expression button and save a screenshot of each to `work/face/<expression>.png`.
 
-Set `Waiting for: approval of the face`. Show the screenshots and ask with AskUserQuestion: approve, or what to change (eye size or position, the screen's shape). Adjust the layout or the screen, re-render, and ask again until they say yes to this face. Record the date.
+Look at every screenshot yourself: eyes centred on the screen, the right size, nothing cut off. **The person approves the face on the review sheet at stage 12, together with the clips and the glow** (Will, 2026-12-14), so there is no stop here unless the person asks to see the face now. Tell them in one line that the face is in and where the screenshots are.
 
 #### 6. Check
 
@@ -69,7 +69,7 @@ Run the check from `inspect-character` on `work/<name>_face.blend` (label `face`
 ## Exit
 
 Update STATUS.md:
-- row 9: `done`, note the face and the approval (for example `FaceScreen + work/<name>.layout.json, approved 2026-12-12`), or `skipped (no face in brief)`;
+- row 9: `done`, note the face and `approval on review sheet` (for example `FaceScreen + work/<name>.layout.json, approval on review sheet`), or `skipped (no face in brief)`;
 - `Stage: 10 export`, `Next: export-character`, `Waiting for: nothing`;
 - `Current file: work/<name>_face.blend` (unchanged for face `none`).
 

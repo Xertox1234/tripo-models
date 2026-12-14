@@ -46,7 +46,7 @@ For each clip, render a strip of 4 to 6 frames across the clip from the front (t
 
 ### 4. Approval stop
 
-Set `Waiting for: approval of the clips`. Show every `work/clips/<clip>.png` and ask with AskUserQuestion: approve all, or which clips to redo and why. Redo those, re-render their previews, and ask again until they say yes to these clips. Record the date.
+Look at every `work/clips/<clip>.png` yourself and fix what is wrong before going on. **The person approves the clips on the review sheet at stage 12, together with the face and the glow** (one sheet, one question; Will, 2026-12-14), so there is no stop here unless the person asks to see the clips now. Show them in one line ("10 clips built, previews in work/clips/; you'll approve them on the review sheet").
 
 ### 5. Check
 
@@ -55,7 +55,7 @@ Run the check from `inspect-character` on `work/<name>_clips.blend` (label `clip
 ## Exit
 
 Update STATUS.md:
-- row 8: `done`, note the clips and the approval (for example `7 standard + wave_big, approved 2026-12-12`);
+- row 8: `done`, note the clips and `approval on review sheet` (for example `7 standard + wave_big, approval on review sheet`);
 - `Stage: 9 face`, `Next: add-face`, `Waiting for: nothing`;
 - `Current file: work/<name>_clips.blend`.
 
