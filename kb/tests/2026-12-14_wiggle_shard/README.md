@@ -36,3 +36,6 @@ Works with Wiggle Bones, but for web tutors the bytes cost mesh detail and groun
 exclusion or colliders. A spring on the tail in the app (three.js, 0 bytes, reacts to any clip and to
 blending) is the better default; keep the baked route for game packs (FBX/engine clips) where size is
 not the limit.
+
+## Decision
+Will, 2026-12-14: "I don't think its worth it". No wiggle for the tutors, neither baked nor as an app spring. Revisit only for game packs.
