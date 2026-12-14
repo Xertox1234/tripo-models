@@ -36,7 +36,9 @@ assert r["layout_file"].endswith("orb.layout.json"), r
 assert r["face_ok"] is True, r
 assert r["app_ready"] is True, r'
 
-check v3_no_layout "$ORB_WEB"
+# A copy in a folder with no layout file (export/ now ships orb.layout.json beside orb_web.glb).
+mkdir -p "$T/bare"; cp "$ORB_WEB" "$T/bare/orb_web.glb"
+check v3_no_layout "$T/bare/orb_web.glb"
 expect v3_no_layout '
 assert r["layout_file"] is None, r
 assert r["face_ok"] is False, r

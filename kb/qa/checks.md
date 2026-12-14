@@ -9,6 +9,7 @@ description: What check_character.py and the model-reviewer measure, what they c
 - Writes `report.json` and `contact_sheet.png` (top row textured, bottom wireframe; front, back, left, top, three-quarter).
 - Budgets: triangles 30,000, texture 1,024 px (2,048 with `--hero`), bones 60, file 1 MB (glTF only).
 - `learning_studio` block: `standard_clips_missing`, `face_screen_material`, `face_screen_uvs`, `layout_file`, `face_ok`, `app_ready`. A model can meet every budget and not be app-ready.
+- Overlap (per mesh, `scripts/mesh_overlap.py`, 2026-12-14): `self_intersecting_faces/area_pct` (faces crossing other faces, after welding UV-seam duplicates) and `hidden_faces/area_pct` (faces buried inside, by ray test). Warns over 0.5% crossing or 1% hidden area. Meshy meshes read ~0; see kb/tests/2026-12-14_overlap.
 - Warnings: strays, loose vertices, non-manifold edges, >4 influences, unapplied transforms, feet off the ground, off-centre, symmetry < 0.9, missing clips or face parts.
 - Readings that are normal: symmetry drops after decimation (Orb 0.918 -> 0.835 web); a rigid robot's web file has 0 bones; a raw generation fails on clips, face and often budget.
 

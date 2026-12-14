@@ -10,6 +10,8 @@ MODEL can be .glb, .gltf, .fbx or .blend. Output goes to DIR (default: <model di
   contact_sheet.png  5 fixed views (front, back, left, top, three-quarter) x (textured, wireframe)
 """
 import bpy, bmesh, sys, os, re, json, math, argparse
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import mesh_overlap  # noqa: E402
 from typing import cast
 from mathutils import Vector
 
@@ -130,6 +132,17 @@ for o in all_meshes:
     if non_manifold: warnings.append(f"{o.name}: {non_manifold} non-manifold edges")
     if over4: warnings.append(f"{o.name}: {over4} vertices have more than 4 bone influences (glTF keeps 4)")
     if unapplied: warnings.append(f"{o.name}: unapplied rotation or scale on an unparented mesh (apply transforms)")
+    # crossing and hidden faces (scripts/mesh_overlap.py); limits from Meshy 7.5 raw output, which is
+    # at or under 0.01% crossing and 0.24% hidden by area (Alto2, Shard2, Joe, Orb2; 2026-12-14)
+    if o in meshes and tris <= 200000:
+        ov = mesh_overlap.analyse(o)
+        objs[-1].update({k: v for k, v in ov.items() if not k.startswith("_")})
+        if ov["self_intersecting_area_pct"] > 0.5:
+            warnings.append(f"{o.name}: {ov['self_intersecting_faces']} faces cross other faces "
+                            f"({ov['self_intersecting_area_pct']}% of the area; see scripts/mesh_overlap.py --render)")
+        if ov["hidden_area_pct"] > 1.0:
+            warnings.append(f"{o.name}: {ov['hidden_faces']} faces are hidden inside the mesh "
+                            f"({ov['hidden_area_pct']}% of the area; wasted triangles)")
 
 # ---------- symmetry (mirror across X = centre, measured to the surface) ----------
 # Mirrors sampled vertices across the centre plane and measures the distance to the nearest point on
