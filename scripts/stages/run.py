@@ -2,7 +2,7 @@
 """Run a stage of the shared library on a character, outside Blender.
 
   .venv/bin/python scripts/stages/run.py NAME slim|rig|clips|face|export [--out DIR] [--src BLEND] [--ratio R]
-      clips also takes [--template T] [--check-only]
+      rig takes [--template biped|quadruped] (bones from landmarks); clips takes [--template T] [--check-only]
   .venv/bin/python scripts/stages/run.py NAME fit-export [--out DIR] [--src BLEND] [--target-mb 0.98]
   .venv/bin/python scripts/stages/run.py NAME review [--src GLB] [--out DIR]
 

@@ -20,6 +20,7 @@ any = [
 ]
 
 [rig]
+template = "quadruped"       # template lands within ~2.1% of height
 weights = "voxel"       # heat failed on the self-intersecting ruff
 voxel_size = 0.006
 bones = [

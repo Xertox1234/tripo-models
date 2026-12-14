@@ -17,6 +17,7 @@ sat_max = 0.35
 strength = 1.8
 
 [rig]
+template = "biped"           # bones below were hand-placed; the template lands within ~3.7% of height
 weights = "heat"        # heat worked directly on Joe's body
 bones = [
   { name = "root",  head = [0, 0, 0],        tail = [0, 0.2, 0] },

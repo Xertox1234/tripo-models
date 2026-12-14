@@ -19,6 +19,9 @@ red_ge_green = true
 strength = 1.8
 
 [rig]
+template = "biped"           # with tail and ears; template lands within ~2.2% of height
+tail = true
+ears = true
 weights = "voxel"
 voxel_size = 0.006
 bones = [

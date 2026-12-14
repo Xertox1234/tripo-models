@@ -10,6 +10,12 @@ Config [rig]:
   [[rig.bones]] name, head [x,y,z], tail [x,y,z], parent, connect (bool), side (bool: make .L at +x and
             .R mirrored; "{s}" in name/parent becomes L or R), or chain = n (n connected bones from head
             to tail named name.format(i=1..n), e.g. "tail_{i:02d}"). "root" does not deform.
+  template = "biped" | "quadruped": place the bones from landmarks probed on the body
+            (scripts/stages/rig_templates.py) when no [[rig.bones]] are given, or with --template.
+            Options: ears, tail (biped, default false), tail_bones (quadruped, default 6, 0 = none),
+            [rig.adjust] bone = {head=[dx,dy,dz], tail=[...]} offsets (.L side; .R mirrors).
+            Writes work/<file>_template_bones.toml (paste into character.toml to freeze the rig).
+            With both bones and a template, logs how far each template joint is from the config's.
   [[rig.fix]] weight fixes, applied in order:
     kind="fade": groups (names, "*" wildcard), axis z | y | x | absx, range [lo, hi], keep "below" or
                  "above"; the weight taken goes to `to`. Optional keep_if_z_above (full weight above).
@@ -28,10 +34,35 @@ from mathutils import Vector  # noqa: E402
 
 from common import Ctx, activate, copy_weights, log, sstep  # noqa: E402
 
-ctx = Ctx([("--src", {"default": None})])
+ctx = Ctx([("--src", {"default": None}), ("--template", {"default": None})])
 cfg = ctx.section("rig")
 P = ctx.prefix
 src = Path(ctx.args.src) if ctx.args.src else ctx.dir / "work" / f"{ctx.file}_slim.blend"
+
+bpy.ops.wm.open_mainfile(filepath=str(src))
+template = ctx.args.template or cfg.get("template")
+use_template = bool(ctx.args.template) or (template and not cfg.get("bones"))
+if template:
+    from rig_templates import bones_toml, template_bones
+    tb = template_bones(str(template), ctx.body, cfg)
+    ctx.out("template_bones.toml").write_text(bones_toml(tb))
+    log("rig", f"template {template}: {len(tb)} bone entries -> {ctx.out('template_bones.toml').name}")
+    if cfg.get("bones") and not ctx.args.template:
+        hh = max(v.co.z for v in cast(bpy.types.Mesh, ctx.body.data).vertices)
+        ref = {b["name"]: b for b in cast(list[dict[str, Any]], cfg["bones"])}
+        errs = []
+        for b in tb:
+            if b["name"] in ref and b["name"] != "root":
+                for end in ("head", "tail"):
+                    e = (Vector(b[end]) - Vector(ref[b["name"]][end])).length / hh * 100
+                    errs.append(e)
+                log("rig", f"  template vs config {b['name']}: head "
+                    f"{(Vector(b['head']) - Vector(ref[b['name']]['head'])).length / hh * 100:.1f}% "
+                    f"tail {(Vector(b['tail']) - Vector(ref[b['name']]['tail'])).length / hh * 100:.1f}% of height")
+        if errs:
+            log("rig", f"template vs config: mean {sum(errs) / len(errs):.1f}% max {max(errs):.1f}% of height")
+    if use_template:
+        cfg = dict(cfg, bones=tb)
 
 Bone = tuple[tuple[float, float, float], tuple[float, float, float], str | None, bool]
 bones: dict[str, Bone] = {}
@@ -52,7 +83,6 @@ for b in cast(list[dict[str, Any]], cfg["bones"]):
         h, t = b["head"], b["tail"]
         bones[name] = ((h[0] * m, h[1], h[2]), (t[0] * m, t[1], t[2]), parent, bool(b.get("connect", False)))
 
-bpy.ops.wm.open_mainfile(filepath=str(src))
 scene = bpy.context.scene
 vl = bpy.context.view_layer
 assert scene is not None and vl is not None
