@@ -33,7 +33,7 @@ Core set 1-3: about **$89**. With Faceit: about $167.
 
 ## Free and worth installing
 - **Node Wrangler** (bundled, just enable).
-- **Send to Unreal** (Epic, MIT) if Unreal is a target [C].
+- **Send to Unreal** (Epic, MIT) if Unreal is a target [C]; dormant since 2023, see the awesome-blender check below.
 - **TexTools** (texel density, bake helpers) as a free alternative to Zen UV [C].
 - **LODGen** (needs 4.5+) or **LODify** (4.2+) for LOD chains [C]; or our own Decimate script.
 - **Rokoko Studio Live** (LGPL): retargets between armatures, streams mocap, handles 52 face shapes [C].
@@ -44,6 +44,20 @@ Core set 1-3: about **$89**. With Faceit: about $167.
 - **Better FBX** ($25) [C]: ARP's Game Engine export already writes engine-clean FBX.
 - **Bake Wrangler** ($40 commercial) [C]: node-based and powerful, more setup than SimpleBake.
 History: on 2026-12-12 SimpleBake, Hard Ops and Faceit were on hold; Will said on 2026-12-13 he plans to buy a few more.
+
+## Checked from awesome-blender (2026-12-14)
+Will asked about entries on github.com/agmmnn/awesome-blender. Many entries there are years old; dates below come from the GitHub API and extensions.blender.org on 2026-12-14. "4.2+" on extensions.blender.org means no upper limit is declared; none of these has been load-tested on 5.3 yet.
+
+| Add-on | State | Licence | Fit for us | Verdict |
+|---|---|---|---|---|
+| **Wiggle 2** (shteeve3d, the list's "Wiggle Bones") | Original repo last pushed 2024-04, 66 open issues. Live forks on extensions.blender.org: **Wiggle 2 "RTX Edition"** (Chamiseul, v2.4.2, 4.2+, fixes 5.x API, ~12k downloads, 5.0/5) and **Wiggle Bones** (Hans_Xwh, v1.1.2, 4.5+, rewrite for 5.0+). | GPL-3 | Spring/jiggle on bone chains, then **Bake Wiggle** writes plain keyframes (new action or overwrite, preroll, loop option). The GLB stays plain animation. Targets: Shard2's 6-bone tail and 2-bone ears; Joe/Alto have no soft parts. **Orb2 has no bones for it**: its helmet is rigid on `head` and the rockets ride `chest` (character.toml [rig]). | **Worth a test** (free) as a stage after `clips`: bake follow-through, then re-run clip checks. Use the Chamiseul fork first (most users), Hans_Xwh as backup. [V listings] |
+| Jiggle Physics (naelstrof) | Fork of Wiggle 2 (Verlet), pushed 2026-08, v4.5.3, 4.2+. | GPL-3 | Same job; sphere colliders, squash/stretch, bake. | Alternative if Wiggle 2 forks misbehave on 5.3. [V] |
+| **UV-Packer** (3d-io) | Now "UnwrellaConnect" extension v1.1.1 (2026-07, 4.2+, MIT) that **calls the separate Packer-IO app** (free, Win/Mac). | MIT + free app | Packing only. Blender's own Pack Islands (Exact shape, concave, rotation) already covers our single-atlas tutors; Meshy UVs are already packed. | **Skip** for web tutors. Revisit with Zen UV for game packs; Zen UV ($39) packs too. [V] |
+| **Mesh Utils** (rpopovici) | Last pushed **2020-06**, README targets 2.8x, legacy add-on format. | GPL-3 | Select overlapping geometry (KD/BVH tree), interior faces (AO bake), select by trait. | **Skip**: dead. The idea is good: add an overlap/interior check to `scripts/stages` with `mathutils.bvhtree` (BVHTree.overlap) and a ray test, no add-on needed. [V] |
+| **Blender to Unity FBX Exporter** (EdyJ) | Pushed 2026-04, ~1.3k stars. | MIT | Fixes Unity axis/scale on FBX export. | **Later**, game packs only; ARP's Game Engine export already does Unity. (The list's link actually goes to jayanam/**batex**, a batch FBX exporter, last pushed 2024-08; skip.) [V] |
+| **Send to Unreal / UE to Rigify** (Epic) | Epic's releases stopped 2023-11 (tested to Blender 3.6). Community fork JoshQuake/BlenderTools is **archived** (2024). A 2.4.6 extension sits in the extensions.blender.org review queue. | MIT | Unreal round-trip. | **Skip** until an Unreal pack is real; ARP's export covers UE too. Supersedes the "Send to Unreal" line above. [V] |
+
+Size note for baked wiggle: each extra animated bone adds roughly frames x 16-28 bytes per clip before key reduction [I]; tutors are already at ~0.96-0.98 MB, so bake only the bones that move and drop flat keys (glTF exporter animation optimisation). Zero-byte alternative: a small spring on those bones in the app (the "app additive layers" idea in kb/rigging/clip-templates.md).
 
 ## Rules for add-ons in this repo
 - Scripts must not depend on a paid add-on silently: check `addon_utils.check(<module>)` and fail with a clear message.
