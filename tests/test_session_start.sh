@@ -59,5 +59,18 @@ if run_hook real; then
   has real "orb: stage complete" && pass real || fail real "orb line missing"
 fi
 
+# drift: a character whose STATUS.md is behind its files gets a Drift section (needs the check script in ROOT).
+mkdir -p "$T/drift/characters/zed/export" "$T/drift/scripts"
+cp "$REPO/scripts/status_check.py" "$T/drift/scripts/"
+sed 's/{{name}}/zed/g' "$REPO/scripts/status_template.md" > "$T/drift/characters/zed/STATUS.md"
+touch "$T/drift/characters/zed/export/zed.glb"
+if run_hook drift "$T/drift"; then
+  if ! has drift "## Drift"; then fail drift "no Drift section"
+  elif ! has drift "zed: stage 10 row says todo"; then fail drift "drift line missing"
+  else pass drift; fi
+fi
+# no drift section when the ok fixture has no check script.
+if has ok "## Drift"; then fail nodrift "Drift section without drift"; else pass nodrift; fi
+
 rm -rf "$T"
 [ "$FAIL" -eq 0 ] && echo "ALL PASS" || exit 1

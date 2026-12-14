@@ -57,6 +57,17 @@ for dir in "$ROOT"/characters/*/; do
 done
 [ -z "$chars" ] && chars="- none yet"$'\n'
 
+# Drift: where STATUS.md disagrees with the files, git or each other (scripts/status_check.py, offline).
+# Skipped quietly if python3 or the script is missing; never blocks the session.
+drift=""
+CHECK="$ROOT/scripts/status_check.py"
+if [ -f "$CHECK" ] && command -v python3 >/dev/null 2>&1; then
+  drift="$(python3 "$CHECK" --root "$ROOT" --quiet 2>/dev/null)"
+fi
+if [ -n "$drift" ]; then
+  chars+=$'\n'"## Drift (STATUS.md vs files and git; tell the person before routing)"$'\n'"$drift"$'\n'
+fi
+
 context="<EXTREMELY_IMPORTANT>"$'\n'"$skill"$'\n\n'"## Characters"$'\n'"$chars""</EXTREMELY_IMPORTANT>"
 
 printf '{"hookSpecificOutput":{"hookEventName":"SessionStart","additionalContext":"%s"}}\n' "$(escape_for_json "$context")"
