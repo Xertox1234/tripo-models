@@ -103,6 +103,21 @@ extensions.blender.org blocks page fetches, but its JSON API (`https://extension
 
 MCP bridges (blender-mcp, dcc-mcp-blender, BlenderMCP Pro and others) are not needed: the Blender Lab MCP already gives Claude full Python [T].
 
+## Better than Moveset for extra clips (researched 2026-12-14)
+Moveset failed on Joe because it **generates** motion from a human skeleton scaled by leg length, so a body with non-human proportions gets human stance and arm placement (kb/tests/2026-12-13_moveset_joe). A better source is clips made by hand or captured, transferred as **rotations relative to the rest pose** and then layered on the character's own idle (the `fix_clips.py` step). Our own clip templates (`run.py <name> clips`) stay the source of the seven standard clips; this list is for extras (gestures, dances, game-pack moves). Nothing here is tested yet.
+
+| # | Option | What it gives | Why it should beat Moveset on Joe | Cost / licence | Verdict |
+|---|---|---|---|---|---|
+| 1 | **Quaternius Universal Animation Library 1 + 2**, retargeted with **ARP Remap** (installed) or **Bulletproof Retarget** (free, 11 execute ops, `bpr.auto_map` then `bpr.retarget`) | 120+ (UAL 1) and 130+ (UAL 2, Jan 2026) hand-made game animations on one humanoid rig; Mixamo-compatible | Real keyframed motion, not a generator; the retarget copies rotations, so Joe keeps his own widths. Then `fix_clips.py` keeps his idle stance where a clip has no footwork. | UAL 1 **CC0** [C OpenGameArt]; UAL 2 standard free; the `.blend` source is $14.99 [C itch.io]. CC0 matters: we can sell characters with these clips baked in. | **Try first.** Fully scriptable, $0-15. |
+| 2 | **Tripo text-to-motion / preset retarget** (the `tripo` MCP is already connected) | 1-10 s clips from a text prompt (20 credits each); 100+ preset motions | Any gesture we can describe. Output is on Tripo's skeleton, so it still needs a retarget onto our rig (step 1's tools). | Pro plan credits; task records kept 7 days [C docs.comfy.org] | **Second**, for gestures UAL lacks. |
+| 3 | **Meshy animation API** | Library animations (1-10 per call, about 3 credits each) and Text to Motion, retargeted onto a Meshy rig | Same as Tripo; Meshy rigs only standard bipeds. | Meshy credits (separate from Runware) [V docs.meshy.ai] | Only if Tripo's clips are weak. |
+| 4 | **Cascadeur** (separate app, Apple Silicon) | Hand-keyed animation with AutoPosing (physics-aware posing, finger AutoPosing); video mocap | Best quality for hero gestures; posing respects any proportions because a person poses it. Not scriptable: it is for Will, not Claude. | Free tier is non-commercial and has **no FBX/glTF export**; Indie about $8/month annual (commercial under $100k/year), becomes perpetual after a year [C] | When a hero clip matters more than speed. |
+| 5 | **HY-Motion 1.0** (Tencent, Dec 2025) via the **Motion Gen** add-on (Blender 4.2+) | Local text-to-motion, mapped onto SMPL-X, with a retarget step | Same idea as 2, offline. | Tencent Community licence (not open source), Qwen licence; Motion Gen warns 16 GB Macs crash [C] | **Skip** for now: heavy, licence unclear for selling. |
+
+**Skip:** Moveset on any non-human body (tested). Mixamo for anything we sell until its terms are checked: Adobe allows use in projects but not redistributing the animations themselves [I]. Animator's Glove (finger puppeteering) only matters once a character has finger bones; Joe has none, which is also why peace_sign and heart_hands can never work on him.
+
+Sources: quaternius.com/packs/universalanimationlibrary.html, quaternius.itch.io/universal-animation-library-2, opengameart.org/content/universal-animation-library, developers.tripo3d.com/en/models/animation, docs.meshy.ai/en/api/animation, cascadeur.com/plans, arxiv.org/abs/2512.23464, haseebahmed295.github.io/motion_gen.
+
 ## Rules for add-ons in this repo
 - Scripts must not depend on a paid add-on silently: check `addon_utils.check(<module>)` and fail with a clear message.
 - Record each new add-on here (name, version, date, what it is for) when Will installs it, then mark its claims [T] once used.
