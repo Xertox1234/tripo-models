@@ -24,7 +24,7 @@ The inventory and buying advice are in `kb/blender/addons.md`. This note says **
 | Add-on | Script can drive it? | Survives glTF? | For the character pipeline? |
 |---|---|---|---|
 | Auto-Rig Pro | Yes (operators) | Yes (armature, actions) | Yes, stage 7 for bending bodies. See `rigging/rig-and-clips.md`. |
-| Moveset Free | Yes, all execute (after a manual bone map) [T] | Yes (baked Actions) [T] | Extra clips for humanoid tutors (stage 8 extras), not the standard seven. |
+| Moveset Free | Yes, all execute (after a manual bone map and palm axis) [T] | Yes (baked Actions) [T] | Extra clips for human-proportioned tutors; a stylised body needs the stance fixes (step 6). Not the standard seven. |
 | Quad Remesher | Yes | Yes (mesh) | Yes, stage 6 for deforming parts. Quirk: output unparented, copy `matrix_world`. |
 | Tripo Bridge | Partly (WebSocket from Tripo Studio) | n/a | Fallback import only. |
 | ND | **Partly**: 23 execute, 10 invoke-only (scriptable), 28 modal [T] | Modifiers apply on export; hide or delete cutters | Props and hard-surface parts. |
@@ -40,13 +40,17 @@ The inventory and buying advice are in `kb/blender/addons.md`. This note says **
 
 ### Moveset Free 1.3.14 (installed 2026-12-13, `bl_ext.user_default.moveset`)
 Procedural animation library for humanoid rigs. Every button is an execute operator. Tested on Joe [T] (`kb/tests/2026-12-13_moveset_joe/`):
-1. Select the armature, make it active, then call `bpy.ops.gait.map_guess()` and `bpy.ops.gait.map_use(on=True)`. **Don't skip this:** its auto-detect calls our `upper_arm.L` / `thigh.L` rigs "rigify" and would use the wrong map.
-2. `bpy.ops.gait.create()`.
-3. `bpy.ops.gait.anim_add(item="act|fist_pump")` (or `pack|emotes`, `pack|dance`…). `lib_anim_items` lists the ids: loco, jumps, emotes, dance, fight, and brisk/weary/drunk manners.
-4. `bpy.ops.gait.bake_one()` bakes the current `scene.gait.mode` to an Action named after it (`idle_normal`, `walk_normal`, `fist_pump`). `gait.bake()` bakes everything.
-5. `bpy.ops.gait.export_anim(filepath=..., fmt="GLB")` exports the rig, its meshes and every Action on it. Rename clips before export; then run `optimize.sh` as usual.
+1. Select the armature, make it active, then call `bpy.ops.gait.map_guess()`. **Don't skip this:** its auto-detect calls our `upper_arm.L` / `thigh.L` rigs "rigify" and would use the wrong map.
+2. **Palm axis, rigs with no finger bones:** the automatic guess comes from the rest pose and is wrong on Joe (`-x`/`x`, arms twisted ~75°, palms facing out). Set `gait_map.palm_auto = False` and `palm_L`/`palm_R` by hand, and check each candidate against the character's own idle (on Joe `-z` on both hands, within 1°). Then `bpy.ops.gait.map_use(on=True)`.
+3. `bpy.ops.gait.create()`.
+4. **Stance width:** Moveset builds a human skeleton scaled by leg length and places the ankles at its human stance `width`; it drops any rig measurement outside human ranges (Joe's hips measure 0.58 against 0.09, so all were dropped) and his ankles met. Widen with the character's `build.leg_gap` (in `arm["gait_char"]` via `get_char`/`put_char`): `half_ankle_gap / Retarget(arm).scale - walk.width`. Passing the raw measurements in changed nothing visible.
+5. `bpy.ops.gait.anim_add(item="act|fist_pump")` (or `pack|emotes`, `pack|dance`…), then set `scene.gait.mode` to the action (or `idle` / `walk`) and `bpy.ops.gait.bake_one()`; the Action is named after it (`idle_normal`, `walk_normal`, `fist_pump`).
+6. **Still not his stance** after 2 and 4 (feet turned ~21°, hips swinging, arms hanging into a wide body): rebuild the baked clips on the character's own idle. Clips with no footwork take his idle's legs and hips; walk and dances keep the leg motion as an offset from his stance; arm motion goes on top of his own idle arms (`joe_idle0 @ mv_idle0⁻¹ @ mv(t)` per bone, in `matrix_basis`). Script: `kb/tests/2026-12-13_moveset_joe/fix_clips.py`.
+7. `bpy.ops.gait.export_anim(filepath=..., fmt="GLB")` exports the rig, its meshes and every Action on it. Then run `optimize.sh` as usual.
 
-It does not make the seven standard clips (no wave, nod, think, point). Use it for extras, and pick emotes that don't need finger bones (peace_sign and heart_hands fail on Joe).
+Headless works: `addon_utils.enable("bl_ext.user_default.moveset", default_set=False)` first (in `-b` the extension's operators are not registered otherwise).
+
+It does not make the seven standard clips (no wave, nod, think, point). It assumes human proportions, so on a stylised body expect step 6. Pick emotes that don't need finger bones (peace_sign and heart_hands fail on Joe even after the fixes; fist_pump stays weak).
 
 ### Auto-Rig Pro, Quad Remesher, Tripo Bridge
 Covered where they are used: `rigging/rig-and-clips.md` (ARP, Remap retargeting), `blender/cleanup.md` (Quad Remesher vs Decimate), `tripo/fallback.md`. The project `CLAUDE.md` names all three.
