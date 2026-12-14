@@ -59,3 +59,7 @@ quantize_normal = 8
 [clips]
 template = "biped_long_arm"
 extras = ["chest_tap", "knuckle_lean", "shrug"]
+
+[review]
+app = "joe"            # the app character key: its camera views
+strengths = [0, 0.4, 0.8]

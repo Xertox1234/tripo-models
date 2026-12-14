@@ -60,3 +60,7 @@ quantize_normal = 8
 [clips]
 template = "quadruped"
 extras = ["tail_swirl", "curl_rest", "sit_listen", "ear_flick"]
+
+[review]
+app = "shard"            # the app character key: its camera views
+strengths = [0, 0.4, 0.8]

@@ -4,6 +4,11 @@
   .venv/bin/python scripts/stages/run.py NAME slim|rig|clips|face|export [--out DIR] [--src BLEND] [--ratio R]
       clips also takes [--template T] [--check-only]
   .venv/bin/python scripts/stages/run.py NAME fit-export [--out DIR] [--src BLEND] [--target-mb 0.98]
+  .venv/bin/python scripts/stages/run.py NAME review [--src GLB] [--out DIR]
+
+review draws one sheet (bloom at [review] strengths on dark and light pages, every face, every clip)
+with the app's own tutor code in headless Chrome: inspect/review_sheet.png. [review] app = the app's
+character key for its camera views (leave out for a character not in the app yet).
 
 fit-export bisects the decimate ratio: for each try it runs export.py, then
 `QUANTIZE_NORMAL=<[export] quantize_normal> scripts/optimize.sh --plain` on the reduced GLB, and keeps
@@ -50,6 +55,18 @@ def main() -> None:
     cdir = ROOT / "characters" / a.name
     cfg = tomllib.loads((cdir / "character.toml").read_text())
     file = cfg.get("file", a.name)
+    if a.stage == "review":
+        rv = cfg.get("review", {})
+        glb = a.src or f"characters/{a.name}/export/{file}_web_plain.glb"
+        layout = f"characters/{a.name}/export/{file}.layout.json"
+        out_dir = Path(a.out) if a.out else cdir / "inspect"
+        out_dir.mkdir(parents=True, exist_ok=True)
+        out = out_dir / "review_sheet.png"
+        strengths = ",".join(str(s) for s in rv.get("strengths", [0, 0.4, 0.8]))
+        subprocess.run(["zsh", str(ROOT / "scripts/stages/review/review.sh"), glb, layout,
+                        str(out.relative_to(ROOT) if out.is_absolute() else out), rv.get("app", ""),
+                        cfg.get("prefix", a.name), strengths], check=True, cwd=ROOT)
+        return
     extra: list[str] = []
     if a.out:
         extra += ["--out", a.out]

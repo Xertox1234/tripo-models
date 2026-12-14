@@ -80,3 +80,18 @@ clips), and every approved clip passes the checks. Cross-test: Orb with `biped_s
 behind the helmet), the problems the old Orb really had.
 
 Compare clips: `Blender -b -P scripts/stages/compare_clips.py -- A.blend B.blend PREFIX`.
+
+## Review sheet
+
+`.venv/bin/python scripts/stages/run.py NAME review` writes `characters/NAME/inspect/review_sheet.png`: the
+plain web GLB drawn with the app's own tutor code (room, rim lights, face screen, `tutorBloom`) in
+headless Chrome. One image to approve clips, face and glow together:
+- bloom at `[review] strengths` (default 0, 0.4, 0.8; radius 0.4, face 0.5) on the app's dark and light page;
+- every expression in `faces.ts`, bust view;
+- every clip at 6 moments, full view.
+
+`[review] app` is the app's character key (robot = Alto, shard, joe, orb): its camera views are used;
+leave it out for a character not in the app yet (views framed from the model's height).
+The tutor code comes from `LS_FRONTEND` (default `~/projects/learning_studio-review/frontend`, a detached
+worktree of learning_studio origin/main with main's node_modules symlinked). Runs in about 20 s.
+Remote sessions get blocked by auto mode on headless Chrome: Will runs it in Terminal.
