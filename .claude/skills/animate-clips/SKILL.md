@@ -32,13 +32,12 @@ What each standard clip is for in the tutor:
 
 ### 2. Make each clip
 
-- **A source animation exists** (a mocap or library clip for a bending body): retarget it with Auto-Rig Pro Remap onto the rig, then clean it up and trim it.
-- **No source:** key it by hand on the rig. `characters/orb/work/make_tutor_v3.py` is the worked example:
-  - section 1 renames existing actions to the standard names, along with their NLA tracks and strips (an existing `orb_wave` becomes `wave`);
-  - section 2 keys `happy_hop` and `turn_point_up` as a few poses of world-axis turns per bone, from a standing pose, with the root lifted for the hop.
-- One action per clip, named exactly as listed, each pushed to its own NLA track of the same name (muted), so the glTF exporter writes every clip (`export_animation_mode="ACTIONS"`). Set `idle` as the active action at the end, and reset the pose to rest.
+- **Start from a template (default):** `.venv/bin/python scripts/stages/run.py <name> clips` builds the 7 standard clips and the config's extras from `[clips] template` in `character.toml` (`biped_long_arm` from Joe, `biped_stocky` from Alto2, `biped_chibi` from Orb2, `quadruped` from Shard2; see `scripts/stages/README.md`). Pick the template whose body is nearest: the log names the nearest by head and arm proportions. Tune the personality with `tempo`, `amplitude` and `bounce`; add one-off clips with an `extra` script.
+- **Read the check:** the run writes `work/<file>_clips_check.json`, and warnings appear in the log. They cover rest start and end, the idle loop, an arm through the head or torso, a hand hidden behind the head from the front, and foot slide. Fix every warning before the previews: try another template (`--template`), adjust the pose in an `extra` script, or, if a pose is wrong for this body type, copy the template to a new one.
+- **A source animation exists** (a mocap or library clip for a bending body): retarget it with Auto-Rig Pro Remap onto the rig, then clean it up and trim it. Library clips suit human proportions only (kb/rigging/clip-templates.md).
+- One action per clip, named exactly as listed, each on its own muted NLA track of the same name (the template engine does this), so the glTF exporter writes every clip (`export_animation_mode="ACTIONS"`). `idle` is left active at rest.
 - Loops (`idle`) start and end on the same pose. One-shots start and end near the rest pose, so the tutor can blend between them.
-- Keep the hands and raised arms visible from the front. On Orb a raised arm hid behind the big helmet (145 to 160 degrees vanished), so `turn_point_up` uses a level upper arm with the forearm straight up. Check every pose from the front camera.
+- Keep the hands and raised arms visible from the front. On Orb a raised arm hid behind the big helmet, so the chibi template raises arms out to the side. The check flags hidden hands, but still look at every pose from the front camera.
 - For a rigid rig, key only bone rotations and the root's location; there are no weights to fix.
 
 ### 3. Preview
