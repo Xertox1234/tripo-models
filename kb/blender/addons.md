@@ -70,7 +70,7 @@ Will asked about entries on github.com/agmmnn/awesome-blender. Many entries ther
 Size note for baked wiggle: each extra animated bone adds roughly frames x 16-28 bytes per clip before key reduction [I]; tutors are already at ~0.96-0.98 MB, so bake only the bones that move and drop flat keys (glTF exporter animation optimisation). Zero-byte alternative: a small spring on those bones in the app (the "app additive layers" idea in kb/rigging/clip-templates.md).
 
 ## AI-friendly candidates (researched 2026-12-13)
-"AI-friendly" means Claude can drive the add-on from a script and check the result, with no mouse. Concretely: documented operators that `execute` (or have a Python API), a way to tell when a long job is done, plain output (mesh, weights, images, actions) that survives glTF, and support for Blender 5.3 on macOS. Store pages read 2026-12-13; nothing here is tested yet. extensions.blender.org refuses automated fetches (403), so its listings are unread.
+"AI-friendly" means Claude can drive the add-on from a script and check the result, with no mouse. Concretely: documented operators that `execute` (or have a Python API), a way to tell when a long job is done, plain output (mesh, weights, images, actions) that survives glTF, and support for Blender 5.3 on macOS. Store pages read 2026-12-13; nothing here is tested yet. extensions.blender.org refuses page fetches (403), but its JSON API works (see "Free extensions" below).
 
 | Add-on | Gap it fills | Script API? | Blender / Mac | Price | Verdict |
 |---|---|---|---|---|---|
@@ -81,7 +81,25 @@ Size note for baked wiggle: each extra animated bone adds roughly frames x 16-28
 | Atlas Bake | High-to-low bake, ORM packing ("glTF/Unreal use ORM") | Bakes in a headless subprocess, but **no public API** stated | 4.2-5.2, macOS (Metal) | $9 | Good UI tool; for Claude, Blender's own `bpy.ops.object.bake` is more direct. [V] |
 | Bake Manager | Queue of bake jobs, engine naming, JSON recipes | Not stated | 4.2-5.2, pure Python | $10 | Same verdict as Atlas Bake. [V] |
 | UVPackmaster 4 | Best packing | Embedded Python engine for custom packing logic; no bpy names stated | 2.93-5.3; GPU via CUDA/Vulkan, Mac path not stated | $55 | Only if Blender's Pack Islands falls short. [V] |
-| SimpleBake (buy-next #1) | Baking | **Unknown**: no API found | 5.0+ | $20 | Check for a script API before buying; if none, script `object.bake` ourselves. [C] |
+| SimpleBake (buy-next #1) | Baking | **Probably**: a community script calls `bpy.ops.simplebake.bake_operation_pbrs2a_background()` after setting `SB.bgbake = 'bg'` (about 3 years old, so verify on the current version) | 5.0+ | $20 | Confirm the operator names after buying. [C gist] |
+| UltiBake | Baking, Substance/Marmoset-style | **Yes, documented**: `bpy.ops.api.run_ultibake()` (all Bake Sets) or `bake_set_index=0`; settings are stored per scene. It only *starts* a background bake, so poll for the result. | not checked | not checked | Its docs site is now 404; the API is known only from a search engine's copy dated 2025-04-03. [C] |
+
+### Free extensions, read from their code (2026-12-13)
+extensions.blender.org blocks page fetches, but its JSON API (`https://extensions.blender.org/api/v1/extensions/?blender_version=5.3.0&platform=macos-arm64`) lists 1,505 compatible extensions, each with an `archive_url` and an `archive_hash`. I downloaded the candidates, checked their hashes, and classified their operators from the source without importing it (`execute` = scriptable; `modal` = needs the mouse). All are free and GPL; none is installed or tested yet.
+
+| Extension | Version | Ops (execute / modal) | What a script can do | For us |
+|---|---|---|---|---|
+| **Moveset Free** | 1.3.14 | 57 / 0 | 55 procedural animations for any **humanoid** rig. `gait.create` and `gait.anim_add` add them, `gait.bake` / `gait.bake_one` / `gait.bake_mirror` turn them into Actions, `gait.export_anim` writes a GLB. | Clip ideas and extras for humanoid tutors (Joe, Alto). Not for rigid robots. **Worth a test.** |
+| **Bulletproof Retarget** | 1.3.5 | 11 / 0 | `bpr.use_selected`, `bpr.auto_map`, then `bpr.retarget` bakes the source action onto the target. Also `bpr.create_mixamo` and mappings saved to JSON. Mixamo, Rigify, P2M. | Fully scriptable retargeting; an alternative to ARP Remap. |
+| Humanoid Remap Studio | 0.1.66 (up to 5.3.0) | 5 / 2 | `hrs.auto_guess`, `hrs.init_slots`, then `hrs.execute_retarget`. The mapping figure and the armature picker are modal. | Retargeting; scriptable except picking. |
+| Retarget (KBS) | 6.0.1 | 145 / 22 | Large retargeting and Rigify/CloudRig toolkit. | Heavier; only if the two above fall short. |
+| Game Asset Optimizer | 1.0.2 | 5 / 0 | `mesh.generate_lods`, `mesh.auto_decimate`, `mesh.batch_optimize`, `mesh.dual_uv_unwrap`, `mesh.smart_vertex_merge`. | LOD chains for game packs. |
+| NK Combine & Bake | 1.0.0 | 1 / 0 | `nkbake.combine` joins meshes onto one shared UV map and one material with baked textures. | Single-atlas export for game packs. |
+| PAWS: Bakery | 0.5.1 | 21 / 2 | Texture-set setup is scriptable, but **the bake buttons are modal**. | Use only for setup; bake with `object.bake`. |
+| The Better Baker | 5.1.1 | 2 / 2 | Bake buttons are modal. | Not script-friendly. |
+| Polygraph | 1.1.2 | 17 / 1 | Triangle and LOD budget stats; reads `bpy.app.background`. | Budget checks (we already have check_character.py). |
+| UniV | 4.0.0 | 117 / 2 | Large UV toolset, mostly execute. | UV work for game packs. |
+| EasyWeight, Mio3 Copy Weight, RootMaker, Bake Preflight, FlexForge | — | all execute | Weight-painting helpers, weight copy, root bone baking, bake mistake checks, muscle/helper bones with glTF export. | Small helpers, on demand. |
 
 MCP bridges (blender-mcp, dcc-mcp-blender, BlenderMCP Pro and others) are not needed: the Blender Lab MCP already gives Claude full Python [T].
 

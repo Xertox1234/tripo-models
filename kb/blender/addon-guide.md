@@ -6,7 +6,7 @@ description: For each installed add-on, whether Claude can drive it from a scrip
 
 The inventory and buying advice are in `kb/blender/addons.md`. This note says **what to do** with each add-on: whether a script can drive it, the steps, what survives a glTF export (the tutor's format), and whether it belongs in the character pipeline. Researched 2026-12-13 on Blender 5.3.0: operators and panels read from the running Blender, the add-ons' own code and READMEs, store pages, and a glTF export test of each one that a script can drive. Tests and results: `kb/tests/2026-12-13_addons_gltf/`.
 
-**Not researched yet:** ND's online docs (JavaScript-rendered, not read), and the store pages for Decal Beast, Fluffy Maker, Floaty, Lazy Select and Cartoon VFX (not found). The notes on those come from their code and bundled files.
+**Gaps left:** there is no store page to be found for Floaty or Procedural Cartoon VFX (RUIDO VFX's only listed product is an outline generator), so those notes come from the add-ons' code and bundled README. Lazy Select's store page lists Blender 4.1-4.5 and has one review reporting issues; the installed 1.1.1 is enabled on 5.3 but untested [C].
 
 ## Rules that hold for every add-on
 
@@ -52,7 +52,14 @@ Covered where they are used: `rigging/rig-and-clips.md` (ARP, Remap retargeting)
   - `EXEC_DEFAULT` raises an AttributeError.
 - **Use:** robot parts, props and accessories made by hand (a tutor's tablet or badge). Finish with Triangulate and Weighted Normals, then apply the stack or export with Apply Modifiers, and run the usual check.
 - **Cutters at export:** they stay mesh objects, so export with `use_renderable=True` (they are render-hidden) or delete them first [I: the exporter's renderable filter is not tested here]. `nd.clean_utils` removes *unused* utility objects. Hydrate, per its description, "converts a boolean reference object into solidified geometry"; it is not a way to finish booleans.
-- **Docs:** https://docs.nd.hugemenace.co/ (renders by JavaScript; read it in the browser pane, not with a plain fetch).
+- **Docs:** https://docs.nd.hugemenace.co/ is a Docsify site. The page renders with JavaScript, but every page is a plain Markdown file: fetch `https://docs.nd.hugemenace.co/<path>.md`, with the paths listed in `_sidebar.md` [V 2026-12-13]. Confirmed there:
+  - **Booleans:** "the order of selection matters": select the utility/reference first, **then** the object to be affected (it is active).
+  - **Hydrate:** duplicates a utility object back to a visible, shaded object.
+  - **Triangulate:** preserves custom normals by default.
+  - **Weighted Normals:** adds the modifier with Keep Sharp.
+  - **Clean Utils:** removes unused utility objects and invalid boolean modifiers scene-wide.
+  - **Low / High LOD:** renames the object and its data with `_low` / `_high`.
+- **Apply Modifiers (`nd.apply_modifiers`)** has three modes (REGULAR, SOFT, HARD), chosen only from the keys held down in `invoke`; `apply_mode` is not a property [V code]. A scripted `'INVOKE_DEFAULT'` call is therefore always REGULAR, which **skips bevels** with more than one segment or with harden normals. To apply everything from a script, use Blender's own `object.modifier_apply` per modifier.
 
 ### Fabric Simulation 1.0.0 (3DRedbox, free): cannot run here
 - **Requirements:** Windows 10/11, an NVIDIA RTX GPU, CUDA 12.6+. The engine is a private Python with PyTorch, Triton and NVIDIA Warp (about 4 GB). `config.py` raises "NeDO requires a CUDA GPU" otherwise [V README and code]. Installed on the Mac but left disabled.
@@ -66,6 +73,7 @@ Covered where they are used: `rigging/rig-and-clips.md` (ARP, Remap retargeting)
 - **What:** fur. It runs Blender's own `object.quick_fur` (hair curves plus geometry-node modifiers), then adds its "Color" node group from `assets/GN_FUZZY.blend` and five texture presets (bunny, clumpy, fuzzy, sheep, zebra) [V code]. Operators are `sna.add_fur_*`, `sna.remove_fur_*`, `sna.preset_apply_*`. The hashed suffixes may change between versions, so look them up with `dir(bpy.ops.sna)`.
 - **Scripting:** `bpy.ops.object.quick_fur(density='LOW', radius=0.01, apply_hair_guides=True, use_noise=True, use_frizz=True)` on the selected mesh works headless [T].
 - **glTF:** the fur is a CURVES object and exports as an **empty node with no geometry**; only the body mesh arrives (70 KB test GLB, one mesh) [T 2026-12-13]. Fur for the web would need hair cards or a baked fur texture, which this add-on does not make.
+- **Store:** $8 on Superhive (https://superhivemarket.com/products/fluffy-maker); 80.lv says it takes the fur colour from the object's texture. Blender Market ratings average 4 of 5 from 8 ratings. Reviewers call it heavy, ask how to control hair length, and report that Make/Remove Fluffy misbehave **on several meshes at once**, so run it one mesh at a time [C].
 - **Use:** Cycles renders of a fluffy character for a store page or brief, not the tutor.
 
 ### Decal Beast Free 1.0.1 (Bala)
@@ -75,6 +83,7 @@ Covered where they are used: `rigging/rig-and-clips.md` (ARP, Remap retargeting)
   - That attempt is **inconclusive**: the view layer was not updated after the empty was placed, and the add-on may track decals only through the modal path [T 2026-12-13].
   - Until it is retested, treat placement as a by-hand step.
 - **glTF:** a node-group projection cannot be represented in glTF, so the decal will not export [I, high confidence]. Baking is a full-edition feature ("Upgrade to Beast"), so with the free edition use Blender's own bake: bake Base Color to the character's existing UVs, then rewire the material to the baked image.
+- **Store** [C search summaries of the store pages, 2026-12-13]: the free edition is $0. **Decal Beast V2** ($39 on Superhive, $19+ on Gumroad) adds one-click baking, text decals, wear and animation. The listing gives Blender 4.1-5.0, and the free edition runs here on 5.3.
 - **Use:** a badge or logo on a tutor, only when followed by that bake. Usually simpler: paint the logo into the texture or ask Nano Banana for it in the concept.
 
 ## Render and scene tools (not for the tutor)
@@ -106,6 +115,7 @@ Covered where they are used: `rigging/rig-and-clips.md` (ARP, Remap retargeting)
 
 ## Learning a new add-on (procedure)
 
+0. **Before installing:** an extension on extensions.blender.org can be judged from its code. The web pages return 403 to fetches, but the JSON API (`/api/v1/extensions/?blender_version=5.3.0&platform=macos-arm64`) gives each extension's `archive_url` and `archive_hash`. Download the zip, check the sha256, unzip it into its own folder, and classify its operators without importing it: `python3 -I kb/tools_classify_ops.py <addon_dir> --list`. A Docsify docs site serves its pages as `.md` files.
 1. **Inventory:** list its operators and panels from the running Blender (operator `__module__` starts with the add-on's module, such as `bl_ext.superhivemarket_com.<id>`). Read `bl_description`, the manifest and any README.
 2. **Code:** classify each operator as execute, invoke-only or modal (the rule at the top of this note). Parse the source with `ast`, including base classes; for ND, 28 of 61 classes get their methods from a base class.
 3. **Tutorial:** fetch the author's video with `yt-dlp` (installed 2026-12-13, with deno and ffmpeg): metadata, chapters and captions, then frames with `ffmpeg -vf fps=1` and a contact sheet; crop the add-on's panel to read exact values. With no captions, transcribe with `whisper-cli -ng -m /Volumes/U34Bolt/_shared/caches/whisper/ggml-large-v3-turbo.bin -f audio.wav -l en -otxt` after `ffmpeg -i video -vn -ar 16000 -ac 1 audio.wav`. In the Bash sandbox it crashes at model load unless `-ng` (CPU) is given, because Metal is blocked; on the CPU it ran at about 2x real time [T 2026-12-13]. On a music-only video Whisper invents words ("Let's go." for the whole Fabric Simulation demo) [T], so trust on-screen text over a transcript of music. Keep big files under `/Volumes/U34Bolt/tripo-models/tmp/`.
