@@ -18,6 +18,7 @@ __pycache__/
 *.jpg
 *.jpeg
 *.webp
+*.npy
 
 # Built tutor viewer bundle (bash scripts/viewer/build.sh)
 scripts/viewer/viewer.js
