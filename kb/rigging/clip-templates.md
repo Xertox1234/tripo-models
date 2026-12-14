@@ -54,6 +54,16 @@ Research and design, 2026-12-13. This is item 3 of `workflow/improvements.md`. *
 - Each character's template plus its config rebuilds its shipped clips within about 2° per bone.
 - Cross-test: build Orb from the `biped_stocky` template. It should pass the checks, or fail them in a way that shows which landmark rule is missing.
 
+## Motion from reference video (researched 2026-12-14, not built)
+Will offered videos of real gorillas to make Joe move more naturally, and the same for the other characters. Two ways, in order of risk:
+1. **Movement profile (recommended first).** Measure *how* the animal moves (timing, not poses): step or weight-shift period, sway and bob amplitude, how far the head and arms lag the body (follow-through), overshoot and settle time, rest posture (shoulder height, arm hang, lean). Save it as `[clips.profile]` in character.toml and let the templates use it in place of hand-tuned `tempo`/`amplitude`/`bounce`. Measured from 2D keypoints per frame: an ape model trained on **OpenApePose** (71,868 annotated photos of six ape species including gorillas, 16 landmarks, HRNet-W48, mmpose; paper CC-BY, check the repo's licence for weights) [V eLife 86873], or by hand from frames for a first test. Works from a single phone-camera angle because it needs rhythm and ratios, not depth. Joe stays upright and gentle; the profile only gives his weight and timing.
+2. **Full capture per clip (later, experimental).** **MoCapAnything** (CVPR 2026) takes a monocular video plus our own rigged GLB and outputs joint rotations for that rig [V paper; code said to be on the project page, licence not found]. Needs a CUDA GPU, so not on this Mac without a cloud box [I]. Risks: real gorillas knuckle-walk while Joe stands, one camera hides depth, and Joe has no fingers. Any captured clip would still go through the `fix_clips.py` step (layer on his own idle).
+Gorilla sources Will sent (checked 2026-12-14):
+- Sketchfab "Gorilla Walk Cycle Animation" (Jerome Angeles, 2019, Maya, mech gorilla, 55.7k tris): **view only**, no download button or licence. Usable only as something to watch. [V page]
+- Superhive "Gorilla Skeleton Walking Animated Rigged for Blender" (3D Molier, $299, royalty-free, Blender 3.6): **not an add-on**, a bone-skeleton model with one 6 s quadrupedal walk at 30 fps. Real gait data, but four-legged, so it fits a knuckle-walk clip, not Joe's upright moves. [V page]
+- YouTube "How to Animate a Gorilla Running" (McCoy Buck, 2018 live stream, 1 h 27, 2D Moho): a tutorial, not data. Tips from its captions: keep the body low to look heavy, head tucked between the shoulders, the legs never land at the same time, vary the timing so cycles don't look mechanical. [T captions]
+Sources: elifesciences.org/articles/86873, github.com/desai-nisarg/OpenApePose, animotionlab.github.io/MoCapAnything, arxiv.org/abs/2512.10881.
+
 ## Clip set for the instructor plan (proposal, not built)
 - Keep the 7 standard clips.
 - Add postures: `talk` (2-3 beat-gesture loops), `listen`, `present_left` and `present_right` (gesture toward a UI panel), and `explain` (open arms).
