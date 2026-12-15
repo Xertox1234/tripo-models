@@ -16,7 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import bmesh  # noqa: E402
 import bpy  # noqa: E402
 
-from common import Ctx, activate, log, tidy_weights, tris  # noqa: E402
+from common import Ctx, activate, log, tidy_weights, tris, save_blend  # noqa: E402
 
 ctx = Ctx([("--ratio", {"type": float, "required": True}), ("--src", {"default": None})])
 src = Path(ctx.args.src) if ctx.args.src else ctx.dir / "work" / f"{ctx.file}_face.blend"
@@ -43,7 +43,7 @@ if ratio < 1.0:
     bm.free()
     tidy_weights(body, clean=0.01)
 log("export", f"{body.name} triangles {before} -> {tris(me)} (ratio {ratio})")
-bpy.ops.wm.save_as_mainfile(filepath=str(ctx.out("export.blend")))
+save_blend(str(ctx.out("export.blend")))
 bpy.ops.export_scene.gltf(filepath=str(ctx.out("reduced.glb")), export_format="GLB", export_apply=True,
                           export_animations=True, export_animation_mode="ACTIONS", use_visible=True)
 log("export", "saved", ctx.out("export.blend"), ctx.out("reduced.glb"))

@@ -26,7 +26,7 @@ import numpy as np  # noqa: E402  # pyright: ignore[reportMissingImports]
 from mathutils import Vector  # noqa: E402
 from mathutils.bvhtree import BVHTree  # noqa: E402
 
-from common import Ctx, copy_weights, log, tidy_weights  # noqa: E402
+from common import Ctx, copy_weights, log, tidy_weights, save_blend  # noqa: E402
 
 ctx = Ctx([("--src", {"default": None})])
 cfg = ctx.section("face")
@@ -175,5 +175,5 @@ layout = {"uvAspect": round(A / B, 5), "eyeU": lay["eye_u"], "eyeV": lay["eye_v"
 log("face", f"layout {layout}")
 rig.animation_data.action = bpy.data.actions.get("idle")
 out = ctx.out("face.blend")
-bpy.ops.wm.save_as_mainfile(filepath=str(out))
+save_blend(str(out))
 log("face", "saved", out)

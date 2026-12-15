@@ -12,6 +12,8 @@ from pathlib import Path
 
 import bpy
 
+bpy.context.preferences.filepaths.save_version = 0  # no <file>.blend1 copies when a save overwrites a file (backups: git + scripts/backup.sh)
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from gestures.build import apply_profile, find_rig  # noqa: E402
 from gestures.schema import SchemaError, load_profile  # noqa: E402

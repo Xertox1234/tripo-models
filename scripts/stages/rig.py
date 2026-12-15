@@ -32,7 +32,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import bpy  # noqa: E402
 from mathutils import Vector  # noqa: E402
 
-from common import Ctx, activate, copy_weights, log, sstep  # noqa: E402
+from common import Ctx, activate, copy_weights, log, sstep, save_blend  # noqa: E402
 
 ctx = Ctx([("--src", {"default": None}), ("--template", {"default": None})])
 cfg = ctx.section("rig")
@@ -210,5 +210,5 @@ for vg in body.vertex_groups:
     n = sum(1 for v in mesh.vertices for g in v.groups if g.group == vg.index and g.weight > 0.5)
     log("rig", f"  {vg.name}: {n} verts > 0.5")
 out = ctx.out("rig.blend")
-bpy.ops.wm.save_as_mainfile(filepath=str(out))
+save_blend(str(out))
 log("rig", "saved", out)

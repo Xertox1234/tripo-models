@@ -16,7 +16,7 @@ import bpy
 import numpy as np  # pyright: ignore[reportMissingImports]
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import Ctx, log  # noqa: E402
+from common import Ctx, log, save_blend  # noqa: E402
 from glowtint import tint  # noqa: E402
 
 ctx = Ctx([("--src", {"default": None}), ("--tint", {"default": None}), ("--mix", {"type": float, "default": None}),
@@ -65,5 +65,5 @@ if strength is not None:
     sock.default_value = float(strength)
 log("glow", f"tinted {P}Emissive toward {target} (mix {mix}, push {push}), {users} node(s); emission strength {strength}")
 out = ctx.out("face.blend")
-bpy.ops.wm.save_as_mainfile(filepath=str(out))
+save_blend(str(out))
 log("glow", "saved", out)

@@ -30,7 +30,7 @@ import bpy  # noqa: E402
 from mathutils import Matrix, Quaternion, Vector  # noqa: E402
 
 from cliplib import Poser, X, Y, Z, finish, ik_pass, rig_height, write_clips  # noqa: E402
-from common import Ctx, log  # noqa: E402
+from common import Ctx, log, save_blend  # noqa: E402
 
 ctx = Ctx([("--src", {"default": None}), ("--template", {"default": None}),
            ("--check-only", {"action": "store_true"})])
@@ -248,7 +248,7 @@ if not ctx.args.check_only:
         ik_pass(rig, ik, built["legs"])
     end = finish(rig)
     out = ctx.out("clips.blend")
-    bpy.ops.wm.save_as_mainfile(filepath=str(out))
+    save_blend(str(out))
     log("clips", "saved", out, f"(idle 1-{end})")
 
 report = checks()

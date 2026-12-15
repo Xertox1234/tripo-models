@@ -97,3 +97,10 @@ def copy_weights(src: bpy.types.Object, dst: bpy.types.Object) -> None:
 
 def tris(mesh: bpy.types.Mesh) -> int:
     return sum(p.loop_total - 2 for p in mesh.polygons)
+
+
+def save_blend(path: Path | str) -> None:
+    """Save the open file without Blender's <file>.blend1 copy of the old version (backups: git + scripts/backup.sh).
+    Set here, not once at import: read_factory_settings resets the preference."""
+    bpy.context.preferences.filepaths.save_version = 0
+    bpy.ops.wm.save_as_mainfile(filepath=str(path))

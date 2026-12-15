@@ -22,7 +22,7 @@ import numpy as np  # noqa: E402  # pyright: ignore[reportMissingImports]
 from mathutils import Matrix  # noqa: E402
 from mathutils.kdtree import KDTree  # noqa: E402
 
-from common import Ctx, log, tris  # noqa: E402
+from common import Ctx, log, tris, save_blend  # noqa: E402
 
 ctx = Ctx()
 cfg = ctx.section("slim")
@@ -161,7 +161,7 @@ if glow_cfg:
     bsdf.inputs["Emission Strength"].default_value = float(cast(float, glow_cfg.get("strength", 1.8)))
 
 out = ctx.out("slim.blend")
-bpy.ops.wm.save_as_mainfile(filepath=str(out))
+save_blend(str(out))
 bpy.ops.object.select_all(action="SELECT")
 bpy.ops.export_scene.gltf(filepath=str(ctx.out("slim.glb")), export_format="GLB")
 log("slim", "saved", out)
