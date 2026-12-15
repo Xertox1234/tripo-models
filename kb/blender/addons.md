@@ -45,6 +45,8 @@ Will installed it on 2026-12-15 ("purchased"; the library itself is free, the au
 - **Sellable models and store pages** (best fit) [I]: turntables and promo renders with `G_Exploded View`, `G_Camera Wiggler`, `G_Text Mesh`, `World BG`, falloff-driven reveal and dissolve effects, `S_Gradient Wipe`; procedural greebles/panels on hand-made props (with ND), applied and baked before export. CC0 makes this clean for commercial packs.
 - **Scripting** [I]: assets are node groups, so Claude can append one with `bpy.data.libraries.load(<cached .blend>, link=False)` and add it as a Geometry Nodes modifier or a shader group node. The local cache path of a remote library is not known yet; find it once the Asset Browser has downloaded the library. No operators to call.
 
+**How to use it, demo file, tutorial index, and how his shield VFX is built:** `kb/blender/bradley-node-presets.md`.
+
 **Verdict**: keep installed. No pipeline change for tutors now. First test when we next do a sellable model or store renders: `G_Edge Damage` baked into a robot's base colour, and an `Exploded View` turntable.
 
 ## What a game-character pipeline still lacks
