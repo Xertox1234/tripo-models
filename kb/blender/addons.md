@@ -15,6 +15,8 @@ Blender **5.3.0** on Will's Mac, config in `~/Library/Application Support/Blende
 | MCP (Blender Lab) | 1.0.3 (extension) | yes | Lets Claude drive the open Blender. | [T] |
 | ND (HugeMenace) | 2.2.1 (extension) | yes (on since 2026-12-13) | Non-destructive hard-surface modelling (bevels, booleans, panels). Useful for hand-made robot parts, greebles, weapons/props for a pack. Free. About half its tools are modal; booleans, weighted normals and triangulate work from a script with `'INVOKE_DEFAULT'` (addon-guide.md). | [V blender.org extensions] [T 2026-12-13] |
 | Charge Open Movie Library | 1.0.0 | remote asset library | Hard-surface objects, materials, FX setups from Blender Studio's film, streamed from `cdn.extensions.blender.org` into the Asset Browser; the local folder holds only its manifest. Licence **CC0** (manifest), so kitbash freely. | [V manifest 2026-12-13] |
+| Bradley Node Presets (Bradley_G) | 1.0.0 (remote asset library, Blender 5.3+) | yes | ~240 geometry-node groups and ~45 shader groups for motion graphics and VFX. **Free** on extensions.blender.org, licence **CC0**. See the section below. | [V manifest + asset index 2026-12-15] |
+| Poly Haven Lite, ambientCG Lite, Cartesian Caramel's Everyday Nodes | 1.0.0 each (remote asset libraries, 5.3+) | yes | Found installed on 2026-12-15, not yet looked at. Poly Haven and ambientCG are PBR materials/HDRIs/models; Cartesian Caramel is everyday geometry-node groups. All **CC0** per their manifests. | [V manifests] |
 | Fabric Simulation (3DRedbox) | 1.0.0 (legacy add-on) | **off** | GPU cloth (NeDO solver). **Windows + NVIDIA CUDA only: cannot run on this Mac.** | [V README, code] |
 | Fluffy Maker | 1.0.3 (legacy add-on) | yes | Fur via Quick Fur + presets. Fur does not export to glTF. Renders only. | [T 2026-12-13] |
 | Decal Beast Free (Bala) | 1.0.1 (extension) | yes | Decals as shader projections from an empty; need a bake before export. No decals bundled. | [V code] |
@@ -26,6 +28,24 @@ Blender **5.3.0** on Will's Mac, config in `~/Library/Application Support/Blende
 
 **How to drive each of these (scriptable or modal, recipes, glTF survival):** `kb/blender/addon-guide.md`.
 Bundled and on: glTF 2.0 (5.3.43), FBX (5.15.0), BVH, SVG, UV Layout export, Pose Library, Cycles. Bundled but **off**: Rigify, **Node Wrangler** (turn it on: fast texture/material node setup for PBR work), Hydra Storm, VR preview.
+
+## Bradley Node Presets (checked 2026-12-15)
+Will installed it on 2026-12-15 ("purchased"; the library itself is free, the author sells project files and takes tips on Ko-fi). Read from its manifest in `~/Library/Application Support/Blender/5.3/extensions/blender_org/bradley_nodes_presets/`, the store page, the CDN asset index (`cdn.extensions.blender.org/asset-libraries/bradley-nodes-presets/_v1/`) and its GitHub repo (Gerstmann-Bradley/Bradley-Node-Presets). Nothing tested on a character yet.
+
+**What it is** [V]: a remote asset library (like Charge): the local folder holds only the manifest, and assets stream into the Asset Browser on demand. One `.blend` per Blender version (5.2 and 5.3, about 7 MB each); 288 assets for 5.3: about 240 geometry-node groups (`G_` prefix), about 45 shader node groups (`S_`), one tool group and a `World BG` object. Catalogs: Falloff, Modifier Deformer, Simulations (incl. XPBD), Curves, Distribution, Randomize, Rotation, Volume Grid, Primitive, Index/Math/Attribute utilities; shader side: Falloff, Coordinate, Shader Utility. Author's focus: motion graphics and VFX, C4D-style falloffs. Presets are maintained per Blender version; the old version goes to bug-fix only when the next Blender reaches beta.
+
+**Blender 5.3** [V]: `blender_version_min = "5.3.0"`, and the store lists 5.3 and newer. It is a pure data library (no Python, no permissions), so there is nothing to break on 5.3 except node-tree compatibility, which the author maintains per version.
+
+**Licence** [V]: **CC0 1.0** (manifest and every asset's metadata). We can bake its effects into models we sell, with no attribution and no share-alike. Still credit it in our own notes. Assets in asset libraries are not reviewed by Blender [V store caution]; it is node data only, so the risk is low [I].
+
+**Fit for our pipeline**
+- **Web tutors (glTF, under 1 MB)**: glTF exports only what the Principled BSDF/emission path can express, so the `S_` shader groups (Cartoon, Emissive Alpha BSDF, Gradient Wipe, Star, Venetian Blinds, Parallax Occlusion) do **not** survive export as nodes [I, matches the decal/VFX rows above]. To use one, bake it to the base-colour or emissive texture first; that costs no bytes if it goes into the existing texture. Glow stays as it is: an emissive texture plus app bloom (`kb/export/web-and-app.md`). Low value for tutors today [I].
+- **Geometry nodes on a model**: apply the modifier (or let the glTF exporter apply it) before export; anything time-based (Inertial Deformer, simulations, `Time Info`) exports only as its frame-1 result [I]. Candidates worth a try: `G_Edge Damage` (worn edges on robot plating, then bake), `G_Solidified Outline` (inverted-hull toon outline; it adds a full mesh copy, so check the size budget), `G_Planar Remesh`/`G_Voxel Remesh` (proxy meshes, cf. Shard2's weighting proxy), `G_Mirror Modifier`, `G_Surface Curvature` (curvature attribute to drive an edge-wear or AO bake) [I].
+- **Jiggle**: `G_Inertial Deformer` (C4D Jiggle-style) moves vertices, not bones, so it cannot reach the GLB as a skinned clip [I]. Wiggle Bones (tested above) is still the route if soft parts ever come back.
+- **Sellable models and store pages** (best fit) [I]: turntables and promo renders with `G_Exploded View`, `G_Camera Wiggler`, `G_Text Mesh`, `World BG`, falloff-driven reveal and dissolve effects, `S_Gradient Wipe`; procedural greebles/panels on hand-made props (with ND), applied and baked before export. CC0 makes this clean for commercial packs.
+- **Scripting** [I]: assets are node groups, so Claude can append one with `bpy.data.libraries.load(<cached .blend>, link=False)` and add it as a Geometry Nodes modifier or a shader group node. The local cache path of a remote library is not known yet; find it once the Asset Browser has downloaded the library. No operators to call.
+
+**Verdict**: keep installed. No pipeline change for tutors now. First test when we next do a sellable model or store renders: `G_Edge Damage` baked into a robot's base colour, and an `Exploded View` turntable.
 
 ## What a game-character pipeline still lacks
 Baking (high to low, ORM packing), serious UV tools (seams, texel density, packing), robust skin weights for messy AI meshes, a facial shape-key generator, animation layering. See `kb/game/standards.md`.
