@@ -39,6 +39,7 @@ Every claim carries one:
 | `blender/addons.md` | What is installed in Blender 5.3, what each add-on is for, and what to buy next (prices). |
 | `blender/addon-guide.md` | Before using any add-on: can a script drive it, the recipe, what survives glTF, how to learn a new one (incl. YouTube tutorials). |
 | `blender/bradley-node-presets.md` | Using Bradley Node Presets (CC0 geometry/shader presets): demo file, tooltips, tutorial index, and how his interactive shield VFX is built. |
+| `blender/asset-libraries.md` | Poly Haven, ambientCG and Cartesian Caramel remote libraries: contents, sizes, CC0, where they help (HDRIs for renders, robot surface materials). |
 | `game/standards.md` | Making a character game-ready: topology, retopo, UVs, PBR, baking, LODs, budgets per platform. |
 | `game/engines-and-rigs.md` | Export to Unreal, Unity, Godot; humanoid skeleton rules (Epic, Unity, Mixamo); ARKit 52 and visemes. |
 | `game/deliverables.md` | What buyers and Fab expect in a game character pack; listing facts; pre-sale checklist. |
