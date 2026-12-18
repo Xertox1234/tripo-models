@@ -44,6 +44,7 @@ Every claim carries one:
 | `game/engines-and-rigs.md` | Export to Unreal, Unity, Godot; humanoid skeleton rules (Epic, Unity, Mixamo); ARKit 52 and visemes. |
 | `game/deliverables.md` | What buyers and Fab expect in a game character pack; listing facts; pre-sale checklist. |
 | `workflow/improvements.md` | Ranked backlog of improvements to the 12-stage workflow, from the Joe/Shard2/Alto2 runs. |
+| `tools/sculta.md` | Considering Sculta (pure-Rust headless modeller / MCP for agents): scope, what a GLB round trip drops, where it could fit. |
 | `tripo/fallback.md` | Short note on Tripo, only if Meshy is unavailable. |
 | `tools_render_ortho.py` | Headless ortho renders of a GLB (front/left/back/right) without the Mac's Blender. |
 | `research/orb2-vs-family.md` | Why Orb2 is our best character so far, and the prompt/ref/settings recipe to copy. |
