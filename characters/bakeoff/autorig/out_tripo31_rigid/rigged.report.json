@@ -1,0 +1,312 @@
+{
+ "version": "1.1.0",
+ "input": "characters/bakeoff/autorig/src_tripo31/tripo31.fbx",
+ "output": "/Users/williamtower/projects/tripo-models/characters/bakeoff/autorig/out_tripo31_rigid/rigged.blend",
+ "parts_joined": 1,
+ "vertices": 46987,
+ "faces": 46979,
+ "normalize": {
+  "matrix": [
+   [
+    1.3222627615050442e-07,
+    -1.7513900995254517,
+    0.0,
+    -0.01431403961032629
+   ],
+   [
+    1.7513900995254517,
+    1.3222627615050442e-07,
+    0.0,
+    -0.005459718871861696
+   ],
+   [
+    0.0,
+    0.0,
+    1.7513900995254517,
+    0.8754993081092834
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "scale": 1.7513901222022863,
+  "height": 1.75,
+  "forward_confidence": 0.02369388669988472,
+  "turned_degrees": 270
+ },
+ "metarig": "basic human",
+ "rig": "CharacterRig",
+ "deform_bones": 35,
+ "weights": {
+  "method": "heat",
+  "unweighted": 8,
+  "vertices": 46987,
+  "max_influences": 4,
+  "empty_bones": []
+ },
+ "rigid": {
+  "parts": {
+   "Character.foot.L": "DEF-foot.L",
+   "Character.foot.R": "DEF-foot.R",
+   "Character.forearm.L": "DEF-forearm.L",
+   "Character.forearm.R": "DEF-forearm.R",
+   "Character.hand.L": "DEF-hand.L",
+   "Character.hand.R": "DEF-hand.R",
+   "Character.shin.L": "DEF-shin.L",
+   "Character.shin.R": "DEF-shin.R",
+   "Character.spine.003": "DEF-spine.003",
+   "Character.spine.004": "DEF-spine.004",
+   "Character.spine.006": "DEF-spine.006",
+   "Character.thigh.L": "DEF-thigh.L",
+   "Character.thigh.R": "DEF-thigh.R",
+   "Character.toe.L": "DEF-toe.L",
+   "Character.toe.R": "DEF-toe.R",
+   "Character.upper_arm.L": "DEF-upper_arm.L",
+   "Character.upper_arm.R": "DEF-upper_arm.R"
+  }
+ },
+ "armature_modifiers": 0,
+ "arms": {
+  "L": {
+   "reach_h": 0.536,
+   "kept_h": 0.225,
+   "prop_cut": "flat",
+   "length_from": "other arm"
+  },
+  "R": {
+   "reach_h": 0.376,
+   "kept_h": 0.376,
+   "prop_cut": null
+  }
+ },
+ "check_poses": {
+  "frames": [
+   1,
+   10,
+   20,
+   30,
+   40
+  ],
+  "edge_strain": {},
+  "part_gaps": {
+   "10": {
+    "max_gap_m": 0.2005,
+    "p95_gap_m": 0.1239,
+    "seam_vertices": 1522
+   },
+   "20": {
+    "max_gap_m": 0.1263,
+    "p95_gap_m": 0.0689,
+    "seam_vertices": 1522
+   },
+   "30": {
+    "max_gap_m": 0.1944,
+    "p95_gap_m": 0.1413,
+    "seam_vertices": 1522
+   },
+   "40": {
+    "max_gap_m": 0.1913,
+    "p95_gap_m": 0.1439,
+    "seam_vertices": 1522
+   }
+  }
+ },
+ "landmarks": {
+  "hip.L": [
+   0.0776,
+   -0.0142,
+   0.9811
+  ],
+  "knee.L": [
+   0.0872,
+   -0.0683,
+   0.5518
+  ],
+  "ankle.L": [
+   0.0891,
+   -0.0549,
+   0.105
+  ],
+  "toe.L": [
+   0.0881,
+   -0.1545,
+   0.014
+  ],
+  "toe_tip.L": [
+   0.0881,
+   -0.2206,
+   0.0105
+  ],
+  "heel.L": [
+   0.0891,
+   0.0241,
+   0.0
+  ],
+  "hip.R": [
+   -0.1136,
+   -0.0163,
+   0.9811
+  ],
+  "knee.R": [
+   -0.1246,
+   -0.0753,
+   0.5518
+  ],
+  "ankle.R": [
+   -0.1263,
+   -0.0534,
+   0.105
+  ],
+  "toe.R": [
+   -0.1253,
+   -0.1547,
+   0.014
+  ],
+  "toe_tip.R": [
+   -0.1253,
+   -0.221,
+   0.0105
+  ],
+  "heel.R": [
+   -0.1263,
+   0.0246,
+   0.0
+  ],
+  "armpit.L": [
+   0.1971,
+   0.0,
+   1.2852
+  ],
+  "armpit.R": [
+   -0.2299,
+   0.0,
+   1.0336
+  ],
+  "pelvis": [
+   0.0,
+   -0.0466,
+   0.8936
+  ],
+  "neck_base": [
+   0.0,
+   0.1118,
+   1.2674
+  ],
+  "head_base": [
+   0.0,
+   -0.0467,
+   1.5247
+  ],
+  "head_top": [
+   0.0,
+   -0.0467,
+   1.7469
+  ],
+  "spine1": [
+   0.0,
+   0.026,
+   0.9871
+  ],
+  "spine2": [
+   0.0,
+   0.0241,
+   1.0805
+  ],
+  "spine3": [
+   0.0,
+   0.0239,
+   1.1627
+  ],
+  "neck_mid": [
+   0.0,
+   -0.0496,
+   1.4269
+  ],
+  "shoulder.L": [
+   0.182,
+   0.0368,
+   1.3549
+  ],
+  "elbow.L": [
+   0.3314,
+   -0.0342,
+   1.2219
+  ],
+  "wrist.L": [
+   0.4555,
+   -0.0171,
+   1.0821
+  ],
+  "hand_end.L": [
+   0.4966,
+   0.0524,
+   1.0244
+  ],
+  "hand_tip.L": [
+   0.5359,
+   0.1071,
+   0.9763
+  ],
+  "clavicle.L": [
+   0.0262,
+   0.024,
+   1.3724
+  ],
+  "shoulder.R": [
+   -0.182,
+   0.0285,
+   1.3549
+  ],
+  "elbow.R": [
+   -0.3705,
+   -0.0335,
+   1.2185
+  ],
+  "wrist.R": [
+   -0.5226,
+   -0.0498,
+   1.0274
+  ],
+  "hand_end.R": [
+   -0.5851,
+   -0.0541,
+   0.9482
+  ],
+  "hand_tip.R": [
+   -0.6327,
+   -0.0694,
+   0.886
+  ],
+  "clavicle.R": [
+   -0.0262,
+   0.024,
+   1.3724
+  ]
+ },
+ "landmark_heights": {
+  "crotch": 0.4906,
+  "shoulder_line": 0.8032,
+  "neck_narrowest": 0.8232,
+  "head_top_z": 0.9982,
+  "chest_hw_6": 0.2224,
+  "chest_hw_8": 0.217,
+  "chest_hw_10": 0.1318,
+  "chest_hw_12": 0.1318
+ },
+ "warnings": [
+  "height 0.999 units looked like the wrong scale; scaled to 1.75 m",
+  "arm L: cut 0.31 H of flat geometry past the hand (a held prop?); it follows the hand",
+  "check pose frame 10: parts open up to 0.2005 m at a joint; look at it",
+  "check pose frame 20: parts open up to 0.1263 m at a joint; look at it",
+  "check pose frame 30: parts open up to 0.1944 m at a joint; look at it",
+  "check pose frame 40: parts open up to 0.1913 m at a joint; look at it"
+ ],
+ "seconds": {
+  "rig": 0.47,
+  "total": 4.7
+ },
+ "preview": "/Users/williamtower/projects/tripo-models/characters/bakeoff/autorig/out_tripo31_rigid/rigged.joints.png"
+}

@@ -1,0 +1,282 @@
+{
+ "version": "1.0.1",
+ "input": "characters/bakeoff/autorig/src_trellis2/trellis2.glb",
+ "output": "/Users/williamtower/projects/tripo-models/characters/bakeoff/autorig/out_trellis2/rigged.blend",
+ "parts_joined": 1,
+ "vertices": 49008,
+ "faces": 98066,
+ "normalize": {
+  "matrix": [
+   [
+    1.7470496892929077,
+    0.0,
+    0.0,
+    -0.04428953304886818
+   ],
+   [
+    0.0,
+    1.7470496892929077,
+    0.0,
+    -0.012863505631685257
+   ],
+   [
+    0.0,
+    0.0,
+    1.7470496892929077,
+    0.8752216696739197
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "scale": 1.7470497383922816,
+  "height": 1.75,
+  "forward_confidence": 0.02918150897119548,
+  "turned_degrees": 0
+ },
+ "metarig": "basic human",
+ "rig": "CharacterRig",
+ "deform_bones": 35,
+ "weights": {
+  "method": "heat",
+  "unweighted": 21,
+  "vertices": 49008,
+  "max_influences": 4,
+  "empty_bones": []
+ },
+ "armature_modifiers": 1,
+ "check_poses": {
+  "frames": [
+   1,
+   10,
+   20,
+   30,
+   40
+  ],
+  "edge_strain": {
+   "10": {
+    "min": 0.199,
+    "max": 37.045,
+    "edges_over_2x": 1100,
+    "edges_under_half": 295
+   },
+   "20": {
+    "min": 0.119,
+    "max": 17.533,
+    "edges_over_2x": 505,
+    "edges_under_half": 121
+   },
+   "30": {
+    "min": 0.131,
+    "max": 11.145,
+    "edges_over_2x": 372,
+    "edges_under_half": 400
+   },
+   "40": {
+    "min": 0.04,
+    "max": 19.535,
+    "edges_over_2x": 528,
+    "edges_under_half": 125
+   }
+  }
+ },
+ "landmarks": {
+  "hip.L": [
+   0.0563,
+   0.0448,
+   0.945
+  ],
+  "knee.L": [
+   0.0689,
+   -0.0048,
+   0.5334
+  ],
+  "ankle.L": [
+   0.0611,
+   0.0047,
+   0.105
+  ],
+  "toe.L": [
+   0.0622,
+   -0.1075,
+   0.014
+  ],
+  "toe_tip.L": [
+   0.0622,
+   -0.1647,
+   0.0105
+  ],
+  "heel.L": [
+   0.0611,
+   0.0471,
+   0.0
+  ],
+  "hip.R": [
+   -0.1282,
+   0.046,
+   0.945
+  ],
+  "knee.R": [
+   -0.1485,
+   -0.0068,
+   0.5334
+  ],
+  "ankle.R": [
+   -0.1504,
+   0.0053,
+   0.105
+  ],
+  "toe.R": [
+   -0.1521,
+   -0.1076,
+   0.014
+  ],
+  "toe_tip.R": [
+   -0.1521,
+   -0.1647,
+   0.0105
+  ],
+  "heel.R": [
+   -0.1504,
+   0.0471,
+   0.0
+  ],
+  "armpit.L": [
+   0.1392,
+   0.0,
+   0.9734
+  ],
+  "armpit.R": [
+   -0.2267,
+   0.0,
+   0.9734
+  ],
+  "pelvis": [
+   0.0,
+   0.0072,
+   0.8575
+  ],
+  "neck_base": [
+   0.0,
+   0.0686,
+   1.2842
+  ],
+  "head_base": [
+   0.0,
+   0.0096,
+   1.559
+  ],
+  "head_top": [
+   0.0,
+   0.0096,
+   1.7462
+  ],
+  "spine1": [
+   0.0,
+   0.0072,
+   0.9642
+  ],
+  "spine2": [
+   0.0,
+   0.0099,
+   1.0709
+  ],
+  "spine3": [
+   0.0,
+   0.007,
+   1.1648
+  ],
+  "neck_mid": [
+   0.0,
+   0.0055,
+   1.4546
+  ],
+  "shoulder.L": [
+   0.182,
+   -0.0028,
+   1.3717
+  ],
+  "elbow.L": [
+   0.4241,
+   0.016,
+   1.0336
+  ],
+  "wrist.L": [
+   0.5602,
+   0.0358,
+   0.6869
+  ],
+  "hand_end.L": [
+   0.5612,
+   0.0372,
+   0.5859
+  ],
+  "hand_tip.L": [
+   0.571,
+   0.0952,
+   0.5466
+  ],
+  "clavicle.L": [
+   0.0262,
+   0.0099,
+   1.3892
+  ],
+  "shoulder.R": [
+   -0.182,
+   0.0017,
+   1.3717
+  ],
+  "elbow.R": [
+   -0.3773,
+   0.0088,
+   1.2209
+  ],
+  "wrist.R": [
+   -0.5341,
+   -0.0046,
+   1.0277
+  ],
+  "hand_end.R": [
+   -0.5941,
+   -0.0018,
+   0.9467
+  ],
+  "hand_tip.R": [
+   -0.6507,
+   0.0005,
+   0.8864
+  ],
+  "clavicle.R": [
+   -0.0262,
+   0.0099,
+   1.3892
+  ]
+ },
+ "landmark_heights": {
+  "crotch": 0.47,
+  "shoulder_line": 0.8129,
+  "neck_narrowest": 0.8429,
+  "head_top_z": 0.9979,
+  "chest_hw_6": 0.2247,
+  "chest_hw_8": 0.2378,
+  "chest_hw_10": 0.1453,
+  "chest_hw_12": 0.1453
+ },
+ "warnings": [
+  "height 1.002 units looked like the wrong scale; scaled to 1.75 m",
+  "crotch not found (legs together or long clothing); guessed it at 0.47 H",
+  "21 vertices have no weights",
+  "check pose frame 10: 1100 edges stretch over 2x (max 37.045x); look at it",
+  "check pose frame 20: 505 edges stretch over 2x (max 17.533x); look at it",
+  "check pose frame 30: 372 edges stretch over 2x (max 11.145x); look at it",
+  "check pose frame 40: 528 edges stretch over 2x (max 19.535x); look at it"
+ ],
+ "seconds": {
+  "rig": 0.51,
+  "total": 3.48
+ },
+ "preview": "/Users/williamtower/projects/tripo-models/characters/bakeoff/autorig/out_trellis2/rigged.joints.png"
+}

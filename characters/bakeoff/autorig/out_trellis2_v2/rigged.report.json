@@ -1,0 +1,295 @@
+{
+ "version": "1.1.0",
+ "input": "characters/bakeoff/autorig/src_trellis2/trellis2.glb",
+ "output": "/Users/williamtower/projects/tripo-models/characters/bakeoff/autorig/out_trellis2_v2/rigged.blend",
+ "parts_joined": 1,
+ "vertices": 49008,
+ "faces": 98066,
+ "normalize": {
+  "matrix": [
+   [
+    1.7470496892929077,
+    0.0,
+    0.0,
+    0.0007983691175468266
+   ],
+   [
+    0.0,
+    1.7470496892929077,
+    0.0,
+    -0.017968367785215378
+   ],
+   [
+    0.0,
+    0.0,
+    1.7470496892929077,
+    0.8752216696739197
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "scale": 1.7470497383922816,
+  "height": 1.75,
+  "forward_confidence": 0.02918150897119548,
+  "turned_degrees": 0
+ },
+ "metarig": "basic human",
+ "rig": "CharacterRig",
+ "deform_bones": 35,
+ "weights": {
+  "method": "proxy",
+  "unweighted": 0,
+  "vertices": 49008,
+  "max_influences": 4,
+  "empty_bones": []
+ },
+ "rigid": null,
+ "armature_modifiers": 1,
+ "arms": {
+  "L": {
+   "reach_h": 0.536,
+   "kept_h": 0.224,
+   "prop_cut": "flat",
+   "length_from": "other arm"
+  },
+  "R": {
+   "reach_h": 0.368,
+   "kept_h": 0.368,
+   "prop_cut": null
+  }
+ },
+ "check_poses": {
+  "frames": [
+   1,
+   10,
+   20,
+   30,
+   40
+  ],
+  "edge_strain": {
+   "10": {
+    "min": 0.097,
+    "max": 38.542,
+    "edges_over_2x": 485,
+    "edges_under_half": 192
+   },
+   "20": {
+    "min": 0.062,
+    "max": 14.795,
+    "edges_over_2x": 159,
+    "edges_under_half": 185
+   },
+   "30": {
+    "min": 0.056,
+    "max": 9.295,
+    "edges_over_2x": 382,
+    "edges_under_half": 498
+   },
+   "40": {
+    "min": 0.219,
+    "max": 13.589,
+    "edges_over_2x": 174,
+    "edges_under_half": 116
+   }
+  }
+ },
+ "landmarks": {
+  "hip.L": [
+   0.0888,
+   0.0399,
+   0.9647
+  ],
+  "knee.L": [
+   0.1083,
+   -0.0134,
+   0.5434
+  ],
+  "ankle.L": [
+   0.1062,
+   -0.0004,
+   0.105
+  ],
+  "toe.L": [
+   0.1073,
+   -0.1127,
+   0.014
+  ],
+  "toe_tip.L": [
+   0.1073,
+   -0.1698,
+   0.0105
+  ],
+  "heel.L": [
+   0.1062,
+   0.042,
+   0.0
+  ],
+  "hip.R": [
+   -0.0899,
+   0.0374,
+   0.9647
+  ],
+  "knee.R": [
+   -0.1052,
+   -0.0138,
+   0.5434
+  ],
+  "ankle.R": [
+   -0.1054,
+   0.0002,
+   0.105
+  ],
+  "toe.R": [
+   -0.1071,
+   -0.1127,
+   0.014
+  ],
+  "toe_tip.R": [
+   -0.1071,
+   -0.1698,
+   0.0105
+  ],
+  "heel.R": [
+   -0.1054,
+   0.0419,
+   0.0
+  ],
+  "armpit.L": [
+   0.2103,
+   0.0,
+   0.9844
+  ],
+  "armpit.R": [
+   -0.2103,
+   0.0,
+   0.9844
+  ],
+  "pelvis": [
+   0.0,
+   0.0021,
+   0.8772
+  ],
+  "neck_base": [
+   0.0,
+   0.0634,
+   1.2842
+  ],
+  "head_base": [
+   0.0,
+   0.0045,
+   1.559
+  ],
+  "head_top": [
+   0.0,
+   0.0045,
+   1.7462
+  ],
+  "spine1": [
+   0.0,
+   0.0045,
+   0.979
+  ],
+  "spine2": [
+   0.0,
+   0.0048,
+   1.0807
+  ],
+  "spine3": [
+   0.0,
+   0.0019,
+   1.1703
+  ],
+  "neck_mid": [
+   0.0,
+   0.0004,
+   1.4546
+  ],
+  "shoulder.L": [
+   0.182,
+   -0.0058,
+   1.3717
+  ],
+  "elbow.L": [
+   0.3324,
+   0.0022,
+   1.2342
+  ],
+  "wrist.L": [
+   0.4431,
+   -0.0365,
+   1.0856
+  ],
+  "hand_end.L": [
+   0.4531,
+   -0.0959,
+   1.0082
+  ],
+  "hand_tip.L": [
+   0.4699,
+   -0.1441,
+   0.9432
+  ],
+  "clavicle.L": [
+   0.0262,
+   0.0048,
+   1.3892
+  ],
+  "shoulder.R": [
+   -0.182,
+   -0.0051,
+   1.3717
+  ],
+  "elbow.R": [
+   -0.3558,
+   0.0037,
+   1.2189
+  ],
+  "wrist.R": [
+   -0.4881,
+   -0.0089,
+   1.0268
+  ],
+  "hand_end.R": [
+   -0.5494,
+   -0.0063,
+   0.9468
+  ],
+  "hand_tip.R": [
+   -0.6056,
+   -0.0046,
+   0.8864
+  ],
+  "clavicle.R": [
+   -0.0262,
+   0.0048,
+   1.3892
+  ]
+ },
+ "landmark_heights": {
+  "crotch": 0.4813,
+  "shoulder_line": 0.8129,
+  "neck_narrowest": 0.8429,
+  "head_top_z": 0.9979,
+  "chest_hw_6": 0.2012,
+  "chest_hw_8": 0.2148,
+  "chest_hw_10": 0.1204,
+  "chest_hw_12": 0.1204
+ },
+ "warnings": [
+  "height 1.002 units looked like the wrong scale; scaled to 1.75 m",
+  "arm L: cut 0.31 H of flat geometry past the hand (a held prop?); it follows the hand",
+  "check pose frame 10: 485 edges stretch over 2x (max 38.542x); look at it",
+  "check pose frame 20: 159 edges stretch over 2x (max 14.795x); look at it",
+  "check pose frame 30: 382 edges stretch over 2x (max 9.295x); look at it",
+  "check pose frame 40: 174 edges stretch over 2x (max 13.589x); look at it"
+ ],
+ "seconds": {
+  "rig": 0.54,
+  "total": 5.4
+ },
+ "preview": "/Users/williamtower/projects/tripo-models/characters/bakeoff/autorig/out_trellis2_v2/rigged.joints.png"
+}
